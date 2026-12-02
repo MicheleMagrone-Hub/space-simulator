@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Space Simulator</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="labels"></div>
+
+    <div id="topbar" class="panel">
+      <div class="title">SPACE SIMULATOR</div>
+      <div id="clock"></div>
+      <div id="rates" class="row"></div>
+    </div>
+
+    <div id="dest" class="panel">
+      <h3>Destinations</h3>
+      <div id="destList"></div>
+      <h3>Stars</h3>
+      <input type="search" id="starSearch" placeholder="Search a star by name…" disabled />
+      <div id="starList"></div>
+      <label class="field">Travel time
+        <select id="travelTime">
+          <option value="5">5 seconds</option>
+          <option value="10">10 seconds</option>
+          <option value="20">20 seconds</option>
+          <option value="30">30 seconds</option>
+          <option value="60">1 minute</option>
+          <option value="120">2 minutes</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="tLabels" /> Labels (L)</label>
+      <label class="check"><input type="checkbox" id="tOrbits" /> Orbits (O)</label>
+      <label class="check"><input type="checkbox" id="tSound" /> Sound (M)</label>
+    </div>
+
+    <!-- Navigation overlay: aim point, destination brackets, off-screen pointer -->
+    <div id="reticle"></div>
+    <div id="targetMark"><i></i><i></i><i></i><i></i><span id="targetInfo"></span></div>
+    <div id="targetArrow"></div>
+    <div id="starHover"><i></i><span></span></div>
+
+    <div id="drive" class="panel">
+      <div id="driveStatus">NO DESTINATION</div>
+      <div id="driveDetail"></div>
+      <div id="driveBar"><div id="driveFill"></div></div>
+      <button id="engage">ENGAGE DRIVE &nbsp;<kbd>J</kbd></button>
+    </div>
+
+    <div id="hud" class="panel">
+      <div><span class="k">Speed</span><span id="hudSpeed"></span></div>
+      <div><span class="k">Nearest body</span><span id="hudRef"></span></div>
+      <div><span class="k">Altitude</span><span id="hudAlt"></span></div>
+      <div><span class="k">Destination</span><span id="hudTarget"></span></div>
+    </div>
+
+    <div id="speedbar" class="panel">
+      <div class="field">Top speed: <b id="speedLabel"></b></div>
+      <input type="range" id="speed" step="0.01" />
+      <div class="hint">
+        Click a name to lock a destination, then press J (or click it again) to jump · Esc aborts ·
+        Drag to look around · W/S forward and back · A/D sideways · R/F up and down ·
+        Q/E roll · mouse wheel sets manual speed
+      </div>
+    </div>
+
+    <div id="credits">
+      Textures: Solar System Scope (CC BY 4.0), NASA/JPL/USGS · Stars: HYG database (CC BY-SA 4.0)<span id="creditClouds"></span>
+    </div>
+
+    <div id="loading">Loading…</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

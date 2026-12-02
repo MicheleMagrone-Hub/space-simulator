@@ -1,0 +1,481 @@
+{
+ "convention": "Planet-centred position in ICRF/J2000 equatorial axes (km) at time jd (Julian Date, TDB). dt = jd - epochJD (days). M = M0 + n*dt, where n (deg/day) is the rate of the MEAN ANOMALY (not of the mean longitude), plus for a few resonant moons an optional periodic term: M = M0 + n*dt + lonAmp*sin(lonPhase + lonRate*dt) (lonAmp, lonPhase in deg, lonRate in deg/day; treat a missing lonAmp as 0); w = w0 + wRate*dt; node = node0 + nodeRate*dt (all degrees). Solve Kepler E - e*sin(E) = M (radians). Orbit-plane coordinates: xo = a*(cos E - e), yo = a*sqrt(1-e^2)*sin E. Reference-plane coordinates r = Rz(node)*Rx(i)*Rz(w)*(xo, yo, 0), i.e. xr = (cosO cosw - sinO sinw cosi) xo + (-cosO sinw - sinO cosw cosi) yo; yr = (sinO cosw + cosO sinw cosi) xo + (-sinO sinw + cosO cosw cosi) yo; zr = (sinw sini) xo + (cosw sini) yo. Reference plane = plane normal to the fixed pole (poleRA, poleDec) given in ICRF; its axes in ICRF are Z = (cosDec cosRA, cosDec sinRA, sinDec), X = (-sinRA, cosRA, 0) (ascending node of the reference plane on the ICRF equator), Y = Z x X = (-sinDec cosRA, -sinDec sinRA, cosDec). Position = xr*X + yr*Y + zr*Z. node is thus measured in the reference plane from its ascending node on the ICRF equator; i is the inclination to the reference plane. wRate and nodeRate are signed deg/day.",
+ "moons": {
+  "phobos": {
+   "naif": 401,
+   "parent": "mars",
+   "epochJD": 2462683.5,
+   "a": 9374.9198987448,
+   "e": 0.0151183755,
+   "w": 197.7727573919,
+   "M": 300.8104929018,
+   "i": 1.075194002,
+   "node": 355.116058245,
+   "n": 1128.4097956739,
+   "wRate": 0.8708997306,
+   "nodeRate": -0.4357285997,
+   "poleRA": 317.7,
+   "poleDec": 52.9,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.10853,
+    "rmsAngDeg": 0.05413,
+    "maxDistErrKm": 1.3,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@499, ICRF, TDB"
+   }
+  },
+  "deimos": {
+   "naif": 402,
+   "parent": "mars",
+   "epochJD": 2462683.5,
+   "a": 23457.5456235968,
+   "e": 0.0002996791,
+   "w": 242.382979075,
+   "M": 160.0553814729,
+   "i": 1.7942640684,
+   "node": 212.6513239694,
+   "n": 285.1482496237,
+   "wRate": 0.0315606669,
+   "nodeRate": -0.0179954775,
+   "poleRA": 316.6,
+   "poleDec": 53.5,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.09259,
+    "rmsAngDeg": 0.0298,
+    "maxDistErrKm": 3.8,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@499, ICRF, TDB"
+   }
+  },
+  "mimas": {
+   "naif": 601,
+   "parent": "saturn",
+   "epochJD": 2462683.5,
+   "a": 185533.9476467935,
+   "e": 0.0196610179,
+   "w": 293.8336442486,
+   "M": 31.0828796519,
+   "i": 1.5773575525,
+   "node": 200.2891479546,
+   "n": 380.996080739,
+   "wRate": 2.0004236425,
+   "nodeRate": -0.9994999734,
+   "poleRA": 40.6,
+   "poleDec": 83.5,
+   "lonAmp": 38.7123308764,
+   "lonPhase": 280.1732820694,
+   "lonRate": 0.0139805147,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.2848,
+    "rmsAngDeg": 0.1236,
+    "maxDistErrKm": 56.5,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@699, ICRF, TDB"
+   }
+  },
+  "enceladus": {
+   "naif": 602,
+   "parent": "saturn",
+   "epochJD": 2462683.5,
+   "a": 238035.1341092589,
+   "e": 0.004741594,
+   "w": 150.3633602227,
+   "M": 205.5999584622,
+   "i": 0.0363572674,
+   "node": 185.5378306012,
+   "n": 262.3940760162,
+   "wRate": 0.3371054906,
+   "nodeRate": 0.0007147603,
+   "poleRA": 40.6,
+   "poleDec": 83.5,
+   "lonAmp": 0.257902162,
+   "lonPhase": 350.0101643422,
+   "lonRate": 0.0896023894,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.21639,
+    "rmsAngDeg": 0.1367,
+    "maxDistErrKm": 46.4,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@699, ICRF, TDB"
+   }
+  },
+  "tethys": {
+   "naif": 603,
+   "parent": "saturn",
+   "epochJD": 2462683.5,
+   "a": 294673.519282096,
+   "e": 4.3168e-06,
+   "w": 154.3362661701,
+   "M": 266.7768960205,
+   "i": 1.095000316,
+   "node": 215.9973748911,
+   "n": -5.1194600355,
+   "wRate": 196.0151580403,
+   "nodeRate": -0.1979152779,
+   "poleRA": 40.6,
+   "poleDec": 83.5,
+   "lonAmp": 1.8568546581,
+   "lonPhase": 99.2698219135,
+   "lonRate": 0.0139805147,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.05047,
+    "rmsAngDeg": 0.0295,
+    "maxDistErrKm": 72.4,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@699, ICRF, TDB"
+   }
+  },
+  "dione": {
+   "naif": 604,
+   "parent": "saturn",
+   "epochJD": 2462683.5,
+   "a": 377415.2019573017,
+   "e": 0.002203043,
+   "w": 239.3707712283,
+   "M": 5.8189332427,
+   "i": 0.0384609339,
+   "node": 193.5381693045,
+   "n": 131.4509786963,
+   "wRate": 0.0849390873,
+   "nodeRate": -0.0009852528,
+   "poleRA": 40.6,
+   "poleDec": 83.5,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.0616,
+    "rmsAngDeg": 0.02838,
+    "maxDistErrKm": 84.7,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@699, ICRF, TDB"
+   }
+  },
+  "rhea": {
+   "naif": 605,
+   "parent": "saturn",
+   "epochJD": 2462683.5,
+   "a": 527067.8338912635,
+   "e": 0.0010351133,
+   "w": 171.6340575815,
+   "M": 62.9016875659,
+   "i": 0.3062790888,
+   "node": 45.2071200352,
+   "n": 79.6863572631,
+   "wRate": 0.0346382019,
+   "nodeRate": -0.0309500483,
+   "poleRA": 40.6,
+   "poleDec": 83.5,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.0679,
+    "rmsAngDeg": 0.02326,
+    "maxDistErrKm": 150.2,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@699, ICRF, TDB"
+   }
+  },
+  "titan": {
+   "naif": 606,
+   "parent": "saturn",
+   "epochJD": 2462683.5,
+   "a": 1221866.07770076,
+   "e": 0.0286966338,
+   "w": 214.8918487438,
+   "M": 341.4404537241,
+   "i": 0.3514042421,
+   "node": 9.0453609638,
+   "n": 22.5755531762,
+   "wRate": 0.0027597654,
+   "nodeRate": -0.0013399391,
+   "poleRA": 36.4,
+   "poleDec": 84.0,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.02678,
+    "rmsAngDeg": 0.0137,
+    "maxDistErrKm": 118.1,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@699, ICRF, TDB"
+   }
+  },
+  "iapetus": {
+   "naif": 608,
+   "parent": "saturn",
+   "epochJD": 2462683.5,
+   "a": 3560863.8021958815,
+   "e": 0.0284820832,
+   "w": 282.9460563822,
+   "M": 351.8851787789,
+   "i": 7.582194201,
+   "node": 71.3522899195,
+   "n": 4.5376367998,
+   "wRate": 0.0006193328,
+   "nodeRate": -0.0003290121,
+   "poleRA": 288.7,
+   "poleDec": 78.9,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.09413,
+    "rmsAngDeg": 0.04827,
+    "maxDistErrKm": 1874.1,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@699, ICRF, TDB"
+   }
+  },
+  "ariel": {
+   "naif": 701,
+   "parent": "uranus",
+   "epochJD": 2462683.5,
+   "a": 190929.0987614597,
+   "e": 0.000571053,
+   "w": 176.9177900352,
+   "M": 49.2546564967,
+   "i": 0.0118706684,
+   "node": 111.8398706313,
+   "n": 142.8087596128,
+   "wRate": 0.0303438996,
+   "nodeRate": -0.0034586033,
+   "poleRA": 77.311,
+   "poleDec": 15.175,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.14132,
+    "rmsAngDeg": 0.07006,
+    "maxDistErrKm": 102.2,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@799, ICRF, TDB"
+   }
+  },
+  "umbriel": {
+   "naif": 702,
+   "parent": "uranus",
+   "epochJD": 2462683.5,
+   "a": 265982.2780601139,
+   "e": 0.0038262146,
+   "w": 349.5712604187,
+   "M": 79.8152278722,
+   "i": 0.0800714575,
+   "node": 90.811197541,
+   "n": 86.8602348627,
+   "wRate": 0.0159360504,
+   "nodeRate": -0.0072942104,
+   "poleRA": 77.311,
+   "poleDec": 15.175,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.10523,
+    "rmsAngDeg": 0.0469,
+    "maxDistErrKm": 168.9,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@799, ICRF, TDB"
+   }
+  },
+  "titania": {
+   "naif": 703,
+   "parent": "uranus",
+   "epochJD": 2462683.5,
+   "a": 436283.8603925752,
+   "e": 0.0015125832,
+   "w": 253.5146054359,
+   "M": 166.8042802864,
+   "i": 0.0414444642,
+   "node": 13.980866251,
+   "n": 41.3475610622,
+   "wRate": -0.0037184122,
+   "nodeRate": 0.0075759213,
+   "poleRA": 77.311,
+   "poleDec": 15.175,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.14263,
+    "rmsAngDeg": 0.0709,
+    "maxDistErrKm": 515.8,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@799, ICRF, TDB"
+   }
+  },
+  "oberon": {
+   "naif": 704,
+   "parent": "uranus",
+   "epochJD": 2462683.5,
+   "a": 583446.561464324,
+   "e": 0.0016406726,
+   "w": 176.1095243501,
+   "M": 273.2951556755,
+   "i": 0.1958055604,
+   "node": 20.8796844246,
+   "n": 26.7368082544,
+   "wRate": 0.0044215987,
+   "nodeRate": -0.0017417678,
+   "poleRA": 77.311,
+   "poleDec": 15.175,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.13175,
+    "rmsAngDeg": 0.06949,
+    "maxDistErrKm": 648.9,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@799, ICRF, TDB"
+   }
+  },
+  "miranda": {
+   "naif": 705,
+   "parent": "uranus",
+   "epochJD": 2462683.5,
+   "a": 129847.6993453067,
+   "e": 0.001352303,
+   "w": 303.7654507999,
+   "M": 253.2114565811,
+   "i": 4.4274743557,
+   "node": 203.6380425043,
+   "n": 254.6357328435,
+   "wRate": 0.1103400833,
+   "nodeRate": -0.0554184564,
+   "poleRA": 77.311,
+   "poleDec": 15.175,
+   "lonAmp": 1.4458584317,
+   "lonPhase": 112.1472131748,
+   "lonRate": 0.0788501027,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.22918,
+    "rmsAngDeg": 0.12154,
+    "maxDistErrKm": 23.3,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@799, ICRF, TDB"
+   }
+  },
+  "triton": {
+   "naif": 801,
+   "parent": "neptune",
+   "epochJD": 2462683.5,
+   "a": 354759.0323511556,
+   "e": 0.0001251769,
+   "w": 105.8815718409,
+   "M": 83.0496162513,
+   "i": 157.3126557986,
+   "node": 194.1951669046,
+   "n": 61.2601991113,
+   "wRate": -0.0014735349,
+   "nodeRate": 0.0014628103,
+   "poleRA": 299.3337389588,
+   "poleDec": 42.9503590218,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.01582,
+    "rmsAngDeg": 0.00581,
+    "maxDistErrKm": 12.2,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@899, ICRF, TDB"
+   }
+  },
+  "charon": {
+   "naif": 901,
+   "parent": "pluto",
+   "epochJD": 2462683.5,
+   "a": 19595.7643748952,
+   "e": 0.0001608452,
+   "w": 143.9941424562,
+   "M": 102.7870885631,
+   "i": 0.0821465979,
+   "node": 11.3864967788,
+   "n": 56.3625246023,
+   "wRate": -0.0001465451,
+   "nodeRate": 0.0001526752,
+   "poleRA": 132.993,
+   "poleDec": -6.163,
+   "source": "fitted-to-horizons",
+   "fitStats": {
+    "samples": 808,
+    "maxAngDeg": 0.0004,
+    "rmsAngDeg": 0.00012,
+    "maxDistErrKm": 0.0,
+    "poleFitted": false,
+    "fitSpanJD": [
+     2458848.5,
+     2466521.5
+    ],
+    "horizonsSource": "JPL Horizons API vectors, CENTER 500@999, ICRF, TDB"
+   }
+  }
+ }
+}

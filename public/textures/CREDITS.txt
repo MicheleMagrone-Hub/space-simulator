@@ -1,0 +1,54 @@
+Planet, moon, sun, ring and Milky Way textures in this folder are from
+Solar System Scope (https://www.solarsystemscope.com/textures/).
+
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+2k_earth_specular_map.jpg was converted from the original 2k_earth_specular_map.tif
+(JPEG, quality 90); no other changes were made.
+
+----------------------------------------------------------------------------
+Moon and Pluto textures (2k_<id>.jpg / 4k_<id>.jpg), added by
+tools/fetch_moon_textures.py + tools/build_moon_textures.py.
+All were re-projected to: equirectangular, north up, longitude 0 at the
+image centre, east longitude increasing to the right. Unmapped areas were
+filled with the mean colour of the mapped area (feathered edge). Saturnian
+moon colour maps were desaturated to 30% (Iapetus 80%) of the published
+enhanced colour. Format: body | source title | URL | credit | licence/status
+io | Io Galileo SSI/Voyager Merged Color Global Mosaic 1 km (USGS WMS layer SSI_VGR_color) | https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/jupiter/io_simp_cyl.map | NASA/JPL/USGS | public domain (US Government work)
+europa | Europa Voyager-Galileo SSI Global Mosaic 500 m (USGS WMS layer GALILEO_VOYAGER) | https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/jupiter/europa_simp_cyl.map | NASA/JPL/USGS | public domain (US Government work)
+ganymede | Ganymede Voyager-Galileo SSI Global Mosaic 1 km (USGS WMS layer GALILEO_VOYAGER) | https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/jupiter/ganymede_simp_cyl.map | NASA/JPL/USGS | public domain (US Government work)
+callisto | Callisto Voyager-Galileo SSI Global Mosaic 1 km (USGS WMS layer GALILEO_VOYAGER) | https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/jupiter/callisto_simp_cyl.map | NASA/JPL/USGS | public domain (US Government work)
+pluto | PIA11707 "Pluto Color Map" (New Horizons MVIC) | https://photojournal.jpl.nasa.gov/catalog/PIA11707 | NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute | NASA image, not copyrighted (NASA media usage guidelines)
+charon | Charon New Horizons LORRI/MVIC Global Mosaic 300 m, Jul 2017 (USGS WMS layer NEWHORIZONS_CHARON_MOSAIC) | https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/charon_simp_cyl.map | NASA/JHUAPL/SwRI/LPI, distributed by USGS | public domain per USGS distribution (NASA mission data)
+triton | Triton Voyager 2 Color Global Mosaic 600 m (PIA18668, Schenk/LPI; USGS WMS layer TRITON_VOYAGER2) | https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/neptune/triton_simp_cyl.map ; https://photojournal.jpl.nasa.gov/catalog/PIA18668 | NASA/JPL-Caltech/Lunar & Planetary Institute | NASA image, not copyrighted (NASA media usage guidelines)
+mimas | PIA18437 "Color Maps of Mimas - 2014" | https://photojournal.jpl.nasa.gov/catalog/PIA18437 | NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute | NASA image, not copyrighted (NASA media usage guidelines)
+enceladus | PIA18435 "Color Maps of Enceladus - 2014" | https://photojournal.jpl.nasa.gov/catalog/PIA18435 | NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute | NASA image, not copyrighted (NASA media usage guidelines)
+tethys | PIA18439 "Color Maps of Tethys - 2014" | https://photojournal.jpl.nasa.gov/catalog/PIA18439 | NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute | NASA image, not copyrighted (NASA media usage guidelines)
+dione | PIA18434 "Color Maps of Dione - 2014" | https://photojournal.jpl.nasa.gov/catalog/PIA18434 | NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute | NASA image, not copyrighted (NASA media usage guidelines)
+rhea | PIA18438 "Color Maps of Rhea - 2014" | https://photojournal.jpl.nasa.gov/catalog/PIA18438 | NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute | NASA image, not copyrighted (NASA media usage guidelines)
+iapetus | PIA18436 "Color Maps of Iapetus - 2014" | https://photojournal.jpl.nasa.gov/catalog/PIA18436 | NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute | NASA image, not copyrighted (NASA media usage guidelines)
+miranda | NASA 3D Resources "Uranus - Miranda" texture (Voyager mosaic) | https://science.nasa.gov/3d-resources/uranus-miranda/ | USGS/Tammy Becker & JPL/Caltech | NASA/USGS work, not copyrighted (NASA media usage guidelines)
+ariel | NASA 3D Resources "Uranus - Ariel" texture (Voyager mosaic) | https://science.nasa.gov/3d-resources/uranus-ariel/ | USGS/Tammy Becker & JPL/Caltech | NASA/USGS work, not copyrighted (NASA media usage guidelines)
+umbriel | NASA 3D Resources "Uranus - Umbriel" texture (Voyager mosaic) | https://science.nasa.gov/3d-resources/uranus-umbriel/ | USGS/Tammy Becker & JPL/Caltech | NASA/USGS work, not copyrighted (NASA media usage guidelines)
+titania | NASA 3D Resources "Uranus - Titania" texture (Voyager mosaic) | https://science.nasa.gov/3d-resources/uranus-titania/ | USGS/Tammy Becker & JPL/Caltech | NASA/USGS work, not copyrighted (NASA media usage guidelines)
+oberon | NASA 3D Resources "Uranus - Oberon" texture (Voyager mosaic) | https://science.nasa.gov/3d-resources/uranus-oberon/ | USGS/Tammy Becker & JPL/Caltech | NASA/USGS work, not copyrighted (NASA media usage guidelines)
+phobos | Phobos Viking Global Mosaic 40 ppd, DLR control (USGS mosaic Phobos_Viking_Mosaic_40ppd_DLRcontrol) | https://planetarymaps.usgs.gov/mosaic/Phobos_Viking_Mosaic_40ppd_DLRcontrol.tif | NASA/JPL (Viking); mosaic Phil Stooke (Univ. Western Ontario); control DLR; distributed by USGS | NASA mission data distributed by USGS; producer is not a US Government agency - copyright status of the mosaic not explicitly stated
+deimos | NASA 3D Resources "Mars - Deimos" texture (Viking images processed at USGS) | https://science.nasa.gov/3d-resources/mars-deimos/ | NASA/JPL/Solar System Simulator | NASA work, not copyrighted (NASA media usage guidelines)
+NASA media usage guidelines: https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+----------------------------------------------------------------------------
+Uranian moons - SYNTHESISED (NOT REAL) TERRAIN, added by
+tools/synthesize_unmapped.py.
+For miranda, ariel, umbriel, titania and oberon (2k_<id>.jpg), the areas
+never imaged by any spacecraft (roughly the northern 60-70% of each globe;
+Voyager 2 saw only the southern hemisphere in 1986) are artistically
+synthesised from the imaged terrain of the same moon: pieces of the real
+Voyager mosaic are rotated/mirrored on the sphere, blended and given random
+large-scale brightness variation. This invented terrain is NOT real data
+and does not show what those regions actually look like. The imaged part is
+the real mosaic (unchanged apart from a feathered blend zone a few degrees
+wide along its edge, a removed dark artefact column at longitude 180, and a
+smooth brightness-step fix across longitude 180). The honest versions with
+the unimaged area left as flat grey are kept as
+data-raw/textures/<id>/2k_<id>_real_only.jpg.

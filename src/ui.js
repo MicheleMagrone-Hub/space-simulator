@@ -1,0 +1,408 @@
+// HUD, destination list, time controls and the floating body labels.
+import * as THREE from 'three';
+import { formatDistance, formatSpeed, formatSpeedShort, formatDate } from './format.js';
+import { MIN_SPEED, MAX_SPEED } from './ship.js';
+import { PC_KM } from './constants.js';
+import { catalogScenePosition } from './render/stars.js';
+
+const $ = (id) => document.getElementById(id);
+
+const TIME_RATES = [
+  { label: 'Pause', rate: 0 },
+  { label: 'Real time', rate: 1 },
+  { label: '1 min/s', rate: 60 },
+  { label: '1 hour/s', rate: 3600 },
+  { label: '1 day/s', rate: 86400 },
+  { label: '1 month/s', rate: 86400 * 30 },
+];
+
+export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
+  // Clicking a destination locks it; clicking the locked one again engages the drive.
+  function pick(b) {
+    if (drive.busy) return;
+    if (ship.target === b) drive.engage();
+    else ship.selectTarget(b);
+  }
+  $('engage').addEventListener('click', () => drive.engage());
+
+  // --- destinations ---
+  const list = $('destList');
+  // Planets get a full-width row; their moons sit underneath as compact chips.
+  const moonBoxes = {};
+  for (const b of bodies) {
+    const row = document.createElement('button');
+    row.textContent = b.name;
+    row.addEventListener('click', () => pick(b));
+    if (b.parent && moonBoxes[b.parent]) {
+      row.className = 'dest moon';
+      moonBoxes[b.parent].appendChild(row);
+    } else {
+      row.className = 'dest';
+      list.appendChild(row);
+      const box = document.createElement('div');
+      box.className = 'moons';
+      list.appendChild(box);
+      moonBoxes[b.id] = box;
+    }
+    b._row = row;
+  }
+
+  const travel = $('travelTime');
+  travel.value = String(ship.travelTime);
+  travel.addEventListener('change', () => { ship.travelTime = Number(travel.value); });
+
+  // --- speed slider (logarithmic) ---
+  const speed = $('speed');
+  speed.min = String(Math.log10(MIN_SPEED));
+  speed.max = String(Math.log10(MAX_SPEED));
+  const showSpeed = (v) => {
+    speed.value = String(Math.log10(v));
+    $('speedLabel').textContent = formatSpeed(v);
+  };
+  speed.addEventListener('input', () => ship.setMaxSpeed(Math.pow(10, Number(speed.value))));
+  ship.onSpeedChange = showSpeed;
+  showSpeed(ship.maxSpeed);
+
+  // --- time controls ---
+  const rates = $('rates');
+  const rateButtons = TIME_RATES.map((r) => {
+    const btn = document.createElement('button');
+    btn.textContent = r.label;
+    btn.addEventListener('click', () => { sim.rate = r.rate; refreshRates(); });
+    rates.appendChild(btn);
+    return btn;
+  });
+  const now = document.createElement('button');
+  now.textContent = 'Now';
+  now.addEventListener('click', () => { sim.timeMs = Date.now(); sim.rate = 1; refreshRates(); });
+  rates.appendChild(now);
+  function refreshRates() {
+    rateButtons.forEach((btn, i) => btn.classList.toggle('on', TIME_RATES[i].rate === sim.rate));
+  }
+  refreshRates();
+
+  // --- toggles ---
+  const bindToggle = (id, key, code) => {
+    const el = $(id);
+    el.checked = toggles[key];
+    el.addEventListener('change', () => { toggles[key] = el.checked; });
+    window.addEventListener('keydown', (e) => {
+      if (e.code !== code || e.target instanceof HTMLInputElement) return;
+      toggles[key] = !toggles[key];
+      el.checked = toggles[key];
+    });
+  };
+  bindToggle('tLabels', 'labels', 'KeyL');
+  bindToggle('tOrbits', 'orbits', 'KeyO');
+
+  // Sound on/off
+  const soundBox = $('tSound');
+  soundBox.checked = audio.enabled;
+  const setSound = (on) => { soundBox.checked = on; audio.setEnabled(on); };
+  soundBox.addEventListener('change', () => setSound(soundBox.checked));
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'KeyM' && !(e.target instanceof HTMLInputElement)) setSound(!audio.enabled);
+  });
+
+  // --- credits ---
+  window.addEventListener('sim:liveclouds', (e) => {
+    $('creditClouds').textContent = e.detail.ok
+      ? ' · Earth clouds: live, contains modified EUMETSAT data'
+      : '';
+  });
+
+  // --- labels ---
+  const layer = $('labels');
+  function addBody(b) {
+    const el = document.createElement('div');
+    el.className = b.kind === 'star' ? 'label star' : 'label';
+    el.textContent = b.name;
+    el.addEventListener('click', () => pick(b));
+    layer.appendChild(el);
+    b._label = el;
+  }
+  function removeBody(b) {
+    b._label?.remove();
+    b._label = null;
+  }
+  for (const b of bodies) addBody(b);
+
+  // --- stars: point at one in the sky to pick it, or search by name ---
+  const canvas = $('view');
+  const hoverEl = $('starHover');
+  const pointer = { x: 0, y: 0, inside: false, downX: 0, downY: 0, moved: false };
+  let navStars = [];
+  let pickStar = null;
+  let hovered = null;
+  canvas.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.inside = true;
+    if ((e.buttons & 1) && Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY) > 5) pointer.moved = true;
+  });
+  canvas.addEventListener('pointerleave', () => { pointer.inside = false; });
+  canvas.addEventListener('pointerdown', (e) => {
+    pointer.downX = e.clientX;
+    pointer.downY = e.clientY;
+    pointer.moved = false;
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    // A click without dragging on a highlighted star locks it as the destination.
+    if (e.button === 0 && !pointer.moved && hovered && !drive.busy) pickStar?.(hovered);
+  });
+
+  const camPc = new THREE.Vector3();
+  const starDir = new THREE.Vector3();
+  const starView = new THREE.Vector3();
+  const LY_PER_PC = 3.26156;
+
+  function updateStarHover(camera, width, height) {
+    hovered = null;
+    let hx = 0;
+    let hy = 0;
+    let hd = 0;
+    if (pointer.inside && !drive.busy && navStars.length) {
+      camPc.copy(ship.worldPos(tmp)).multiplyScalar(1 / PC_KM);
+      invQ.copy(camera.quaternion).invert();
+      const f = 1 / Math.tan((camera.fov * Math.PI) / 360);
+      let best = Infinity;
+      for (const s of navStars) {
+        starDir.copy(s._pc).sub(camPc);
+        const d = starDir.length();
+        if (d < 1e-5) continue; // the star we are parked at
+        const mag = s.absmag + 5 * Math.log10(d) - 5;
+        if (mag > 7.5) continue; // too faint to see from here
+        starView.copy(starDir).applyQuaternion(invQ);
+        if (starView.z >= 0) continue;
+        const x = ((((starView.x / -starView.z) * f) / camera.aspect) * 0.5 + 0.5) * width;
+        const y = (1 - ((starView.y / -starView.z) * f * 0.5 + 0.5)) * height;
+        const dist2 = (x - pointer.x) ** 2 + (y - pointer.y) ** 2;
+        if (dist2 > 18 * 18) continue;
+        const score = dist2 + Math.max(0, mag) * 8; // when two are close, prefer the brighter
+        if (score < best) { best = score; hovered = s; hx = x; hy = y; hd = d; }
+      }
+      if (hovered) {
+        // Not if a planet or the Sun is in the way.
+        starDir.copy(hovered._pc).sub(camPc);
+        for (const b of bodies) {
+          const bd = b.rel.length();
+          const angle = Math.atan2(cross.crossVectors(starDir, b.rel).length(), starDir.dot(b.rel));
+          if (angle < Math.asin(Math.min(1, b.radius / bd))) { hovered = null; break; }
+        }
+      }
+    }
+    if (hovered) {
+      const ly = hd * LY_PER_PC;
+      hoverEl.style.display = 'block';
+      hoverEl.style.transform = `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px)`;
+      hoverEl.lastElementChild.textContent = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly`;
+      canvas.style.cursor = 'pointer';
+    } else {
+      hoverEl.style.display = 'none';
+      canvas.style.cursor = '';
+    }
+  }
+
+  // --- stars: search by name, nearest first ---
+  function setStars(list, onPick) {
+    const stars = list
+      .filter((s) => s.name && Number.isFinite(s.dist) && s.dist > 0 && s.dist < 50000)
+      .sort((a, b) => a.dist - b.dist);
+    for (const s of stars) s._pc = catalogScenePosition(s.x, s.y, s.z, new THREE.Vector3());
+    navStars = stars;
+    pickStar = onPick;
+    const box = $('starList');
+    const search = $('starSearch');
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const found = (q ? stars.filter((s) => s.name.toLowerCase().includes(q)) : stars).slice(0, 8);
+      box.replaceChildren(...found.map((s) => {
+        const row = document.createElement('button');
+        row.className = 'dest starRow';
+        const ly = s.dist * LY_PER_PC;
+        row.innerHTML = '<span></span><span class="ly"></span>';
+        row.firstChild.textContent = s.name;
+        row.lastChild.textContent = `${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly`;
+        row.addEventListener('click', () => onPick(s));
+        return row;
+      }));
+      if (!found.length) box.textContent = 'No star with that name';
+    }
+    search.addEventListener('input', render);
+    search.disabled = false;
+    render();
+  }
+
+  const view = new THREE.Vector3();
+  const cross = new THREE.Vector3();
+  const invQ = new THREE.Quaternion();
+  const screen = new Map();
+  const placed = [];
+
+  /** True when a nearer body's disc covers this body's centre. */
+  function isOccluded(b, relOf) {
+    const rb = relOf(b);
+    const db = rb.length();
+    for (const o of bodies) {
+      if (o === b) continue;
+      const ro = relOf(o);
+      const d = ro.length();
+      if (d >= db) continue;
+      // atan2 of cross and dot stays accurate for the tiny angles you get
+      // when looking back at the solar system from light-years away.
+      const angle = Math.atan2(cross.crossVectors(rb, ro).length(), rb.dot(ro));
+      if (angle < Math.asin(Math.min(1, o.radius / d))) return true;
+    }
+    return false;
+  }
+
+  function labelPlacement(b, width, height, relOf, discPxOf) {
+    const p = screen.get(b);
+    if (!p || p.x < -50 || p.x > width + 50 || p.y < -30 || p.y > height + 30) return null;
+    const disc = discPxOf(b);
+    if (disc > height * 0.2) return null; // the body fills the view: no label needed
+    if (isOccluded(b, relOf)) return null;
+    if (b.parent) {
+      // Hide a moon's label while it is visually on top of its planet.
+      const pp = screen.get(byId[b.parent]);
+      if (pp && Math.hypot(pp.x - p.x, pp.y - p.y) < 28) return null;
+    }
+    const pos = { x: p.x, y: p.y + Math.min(disc, 400) + 8 };
+    for (const q of placed) {
+      if (Math.abs(q.x - pos.x) < 56 && Math.abs(q.y - pos.y) < 15) return null;
+    }
+    return pos;
+  }
+
+  /** Position the labels. `relOf` gives each body's camera-relative position. */
+  function updateLabels(camera, width, height, relOf, discPxOf) {
+    invQ.copy(camera.quaternion).invert();
+    const f = 1 / Math.tan((camera.fov * Math.PI) / 360);
+    screen.clear();
+    placed.length = 0;
+    if (toggles.labels) {
+      for (const b of bodies) {
+        view.copy(relOf(b)).applyQuaternion(invQ);
+        if (view.z >= 0) continue; // behind the camera
+        const x = ((view.x / -view.z) * f) / camera.aspect;
+        const y = (view.y / -view.z) * f;
+        screen.set(b, { x: (x * 0.5 + 0.5) * width, y: (1 - (y * 0.5 + 0.5)) * height });
+      }
+    }
+    const place = (b) => {
+      const pos = labelPlacement(b, width, height, relOf, discPxOf);
+      const el = b._label;
+      if (pos) {
+        placed.push(pos);
+        el.style.display = 'block';
+        el.style.transform = `translate(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px) translateX(-50%)`;
+      } else {
+        el.style.display = 'none';
+      }
+    };
+    // The destination gets first pick, then stars and planets, then moons.
+    if (ship.target?._label) place(ship.target);
+    for (const b of bodies) if (!b.parent && b !== ship.target) place(b);
+    for (const b of bodies) if (b.parent && b !== ship.target) place(b);
+  }
+
+  // --- navigation overlay: destination brackets, off-screen pointer, drive panel ---
+  const mark = $('targetMark');
+  const arrow = $('targetArrow');
+  const info = $('targetInfo');
+  const drivePanel = $('drive');
+  const engageBtn = $('engage');
+  const navView = new THREE.Vector3();
+  const navTmp = new THREE.Vector3();
+
+  function updateNav(camera, width, height) {
+    const target = ship.target;
+    updateStarHover(camera, width, height);
+    // Labels get out of the way while the stars are streaking.
+    layer.style.opacity = String(Math.max(0, 1 - drive.warp * 3 - drive.tunnel * 3));
+
+    // Drive panel
+    drivePanel.classList.toggle('active', drive.busy);
+    $('driveStatus').textContent = drive.status;
+    let detail = '';
+    let fill = 0;
+    if (drive.state === 'aligning') {
+      detail = `${((drive.alignAngle ?? 0) * 180 / Math.PI).toFixed(0)}° off target`;
+    } else if (drive.state === 'charging') {
+      detail = `${Math.round(drive.charge * 100)}%`;
+      fill = drive.charge;
+    } else if (drive.state === 'jump') {
+      detail = formatSpeedShort(ship.measuredSpeed);
+      fill = drive.progress;
+    } else if (target && drive.atDestination) {
+      detail = target.name;
+    } else if (target) {
+      const d = Math.max(0, ship.distanceTo(target) - target.radius);
+      detail = `${target.name} · ${formatDistance(d)}`;
+    }
+    $('driveDetail').textContent = detail;
+    $('driveFill').style.width = `${(fill * 100).toFixed(1)}%`;
+    const canEngage = !!target && !drive.busy && !drive.atDestination;
+    engageBtn.disabled = !canEngage;
+    engageBtn.classList.toggle('ready', canEngage);
+
+    if (!target || drive.tunnel > 0.5 || drive.atDestination) {
+      mark.style.display = 'none';
+      arrow.style.display = 'none';
+      return;
+    }
+
+    // Where is the destination on screen?
+    invQ.copy(camera.quaternion).invert();
+    navView.copy(navTmp.copy(target.pos).sub(ship.worldPos(tmp))).applyQuaternion(invQ);
+    const f = 1 / Math.tan((camera.fov * Math.PI) / 360);
+    const inFront = navView.z < 0;
+    const nx = inFront ? ((navView.x / -navView.z) * f) / camera.aspect : 0;
+    const ny = inFront ? (navView.y / -navView.z) * f : 0;
+    const onScreen = inFront && Math.abs(nx) < 0.96 && Math.abs(ny) < 0.96;
+
+    if (onScreen) {
+      const x = (nx * 0.5 + 0.5) * width;
+      const y = (1 - (ny * 0.5 + 0.5)) * height;
+      const size = Math.max(30, target.discPx * 2 + 18);
+      if (size > Math.min(width, height) * 0.85) {
+        mark.style.display = 'none'; // we have arrived: the body fills the view
+      } else {
+        mark.style.display = 'block';
+        mark.style.width = mark.style.height = `${size.toFixed(1)}px`;
+        mark.style.transform = `translate(${(x - size / 2).toFixed(1)}px, ${(y - size / 2).toFixed(1)}px)`;
+        mark.classList.toggle('aligned', drive.aligned);
+        const d = Math.max(0, navView.length() - target.radius);
+        info.textContent = formatDistance(d);
+      }
+      arrow.style.display = 'none';
+    } else {
+      // Off screen: an arrow on a ring around the aim point shows which way to turn.
+      mark.style.display = 'none';
+      const ang = Math.atan2(navView.x, navView.y); // 0 = up, clockwise positive
+      const ring = Math.min(width, height) * 0.32;
+      const ax = width / 2 + Math.sin(ang) * ring;
+      const ay = height / 2 - Math.cos(ang) * ring;
+      arrow.style.display = 'block';
+      arrow.style.transform = `translate(${ax.toFixed(1)}px, ${ay.toFixed(1)}px) rotate(${ang.toFixed(3)}rad)`;
+    }
+  }
+
+  const tmp = new THREE.Vector3();
+  function updateHud() {
+    $('clock').textContent = formatDate(sim.timeMs);
+    $('hudSpeed').textContent = formatSpeed(ship.measuredSpeed);
+    $('hudRef').textContent = ship.nearest ? ship.nearest.name : '—';
+    $('hudAlt').textContent = formatDistance(Math.max(0, ship.altitude));
+    if (ship.target) {
+      const d = ship.worldPos(tmp).distanceTo(ship.target.pos) - ship.target.radius;
+      const state = ship.auto ? ' — travelling' : '';
+      $('hudTarget').textContent = `${ship.target.name}, ${formatDistance(Math.max(0, d))}${state}`;
+    } else {
+      $('hudTarget').textContent = '—';
+    }
+    for (const b of bodies) b._row?.classList.toggle('on', b === ship.target);
+  }
+
+  return { updateLabels, updateHud, updateNav, addBody, removeBody, setStars, pick };
+}
