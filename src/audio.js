@@ -13,6 +13,7 @@
 
 const MASTER_VOLUME = 0.5;
 const PIP_FREQS = [480, 640, 860, 1150];
+const ENGINE_HZ = 110; // fundamental of the engine drone
 
 function makeNoise(ctx, brown) {
   const buffer = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
@@ -48,22 +49,22 @@ export function buildVoices(ctx) {
   // --- engine drone: stacked low oscillators through a filter, with a throb ---
   const engFilter = ctx.createBiquadFilter();
   engFilter.type = 'lowpass';
-  engFilter.frequency.value = 180;
-  engFilter.Q.value = 0.8;
+  engFilter.frequency.value = 320;
+  engFilter.Q.value = 0.9;
   const engThrob = ctx.createGain();
   const engGain = ctx.createGain();
   engGain.gain.value = 0;
   const engOscs = [
     { type: 'sawtooth', ratio: 1, level: 0.5 },
     { type: 'sawtooth', ratio: 1.007, level: 0.5 },
-    { type: 'square', ratio: 1.994, level: 0.22 },
-    { type: 'sawtooth', ratio: 4.02, level: 0.12 },
-    { type: 'sine', ratio: 0.5, level: 0.7 },
+    { type: 'square', ratio: 1.994, level: 0.3 },
+    { type: 'sawtooth', ratio: 3.01, level: 0.16 },
+    { type: 'sine', ratio: 0.5, level: 0.28 },
   ].map((o) => {
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = o.type;
-    osc.frequency.value = 58 * o.ratio;
+    osc.frequency.value = ENGINE_HZ * o.ratio;
     g.gain.value = o.level;
     osc.connect(g).connect(engFilter);
     osc.start();
@@ -80,7 +81,7 @@ export function buildVoices(ctx) {
   // --- rumble: brown noise, very low ---
   const rumbleFilter = ctx.createBiquadFilter();
   rumbleFilter.type = 'lowpass';
-  rumbleFilter.frequency.value = 160;
+  rumbleFilter.frequency.value = 220;
   const rumbleGain = ctx.createGain();
   rumbleGain.gain.value = 0;
   loop(ctx, brown).connect(rumbleFilter).connect(rumbleGain).connect(master);
@@ -89,7 +90,10 @@ export function buildVoices(ctx) {
   const rushFilter = ctx.createBiquadFilter();
   rushFilter.type = 'bandpass';
   rushFilter.frequency.value = 1600;
-  rushFilter.Q.value = 1.1;
+  rushFilter.Q.value = 1.7;
+  const rushTop = ctx.createBiquadFilter(); // keeps the rush from turning into hiss
+  rushTop.type = 'lowpass';
+  rushTop.frequency.value = 3000;
   const rushFlutter = ctx.createGain();
   const rushGain = ctx.createGain();
   rushGain.gain.value = 0;
@@ -101,7 +105,7 @@ export function buildVoices(ctx) {
     lfo.connect(depth).connect(rushFlutter.gain);
     lfo.start();
   }
-  loop(ctx, white).connect(rushFilter).connect(rushFlutter).connect(rushGain).connect(master);
+  loop(ctx, white).connect(rushFilter).connect(rushTop).connect(rushFlutter).connect(rushGain).connect(master);
 
   // --- tunnel tone: two close sines beating slowly ---
   const toneGain = ctx.createGain();
@@ -146,28 +150,28 @@ export function buildVoices(ctx) {
 
   return {
     master,
-    /** Continuous layers. charge, warp, tunnel are 0..1. */
-    setLevels(t, charge, warp, tunnel) {
-      const drive = Math.max(Math.pow(charge, 1.3), 0.75 * warp);
-      engGain.gain.setTargetAtTime(0.42 * drive, t, 0.12);
-      engFilter.frequency.setTargetAtTime(170 + 330 * drive, t, 0.15);
-      const pitch = 58 * (1 + 0.3 * charge + 0.12 * warp);
+    /** Continuous layers. charge, warp, tunnel are 0..1; idle is a floor while the trip lasts. */
+    setLevels(t, charge, warp, tunnel, idle = 0) {
+      const drive = Math.max(Math.pow(charge, 1.3), 0.75 * warp, idle);
+      engGain.gain.setTargetAtTime(0.5 * drive, t, 0.12);
+      engFilter.frequency.setTargetAtTime(300 + 520 * drive, t, 0.15);
+      const pitch = ENGINE_HZ * (1 + 0.3 * charge + 0.12 * warp);
       for (const o of engOscs) o.osc.frequency.setTargetAtTime(pitch * o.ratio, t, 0.2);
       throbLfo.frequency.setTargetAtTime(5 + 6 * charge + 2 * warp, t, 0.2);
       throbDepth.gain.setTargetAtTime(0.18 + 0.4 * charge + 0.15 * warp, t, 0.2);
-      rumbleGain.gain.setTargetAtTime(0.5 * Math.max(charge * 0.6, warp), t, 0.15);
-      rushGain.gain.setTargetAtTime(0.05 * warp + 0.3 * tunnel, t, 0.2);
+      rumbleGain.gain.setTargetAtTime(0.3 * Math.max(charge * 0.6, warp), t, 0.15);
+      rushGain.gain.setTargetAtTime(0.1 * warp + 0.85 * tunnel, t, 0.2);
       rushFilter.frequency.setTargetAtTime(1300 + 500 * tunnel, t, 0.3);
-      toneGain.gain.setTargetAtTime(0.035 * tunnel, t, 0.3);
+      toneGain.gain.setTargetAtTime(0.07 * tunnel, t, 0.3);
     },
     /** Count-up pip number 0..3 during the charge. */
     pip(t, index) {
       tone(t, 'sine', PIP_FREQS[index], PIP_FREQS[index], 0.22, 0.09);
     },
     jump(t) {
-      tone(t, 'sine', 165, 32, 1.8, 0.9); // the thump
-      tone(t, 'sawtooth', 820, 190, 1.7, 0.16, 0.02); // the note that slides down
-      burst(t, 6500, 220, 1.3, 0.5);
+      tone(t, 'sine', 180, 40, 1.8, 0.8); // the thump
+      tone(t, 'sawtooth', 820, 190, 1.7, 0.3, 0.02); // the note that slides down
+      burst(t, 3800, 300, 1.5, 0.75);
     },
     chirp(t) {
       const f = 3200 + Math.random() * 1500;
@@ -175,7 +179,7 @@ export function buildVoices(ctx) {
     },
     dropOut(t) {
       tone(t, 'sine', 230, 42, 1.1, 0.6);
-      burst(t, 7000, 260, 0.9, 0.42);
+      burst(t, 3500, 260, 0.9, 0.5);
     },
     arrive(t) {
       tone(t, 'sine', 85, 36, 0.9, 0.4);
@@ -210,7 +214,8 @@ export function createSequencer(voices) {
       voices.chirp(t);
       nextChirp = t + 0.7 + Math.random() * 1.6;
     }
-    voices.setLevels(t, charging ? drive.charge : 0, drive.warp, drive.tunnel);
+    // A low hum stays on for the whole trip, including the quiet final approach.
+    voices.setLevels(t, charging ? drive.charge : 0, drive.warp, drive.tunnel, drive.state === 'jump' ? 0.22 : 0);
   };
 }
 
