@@ -294,6 +294,48 @@ export function createSequencer(voices, chargeTime = CHARGE_TIME) {
   };
 }
 
+const READY_LINE_SECONDS = 1.7; // how long "Warp drive initialized" takes to say
+
+/**
+ * The ship computer's voice, using the speech synthesiser built into the
+ * browser. No sound files: the voice is whichever English voice the player's
+ * system offers, so it differs from one device to another.
+ */
+function createShipVoice() {
+  const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
+  // Preferred voices, best first; anything English will do as a last resort.
+  const PREFERRED = [/Google UK English Female/i, /Microsoft (Sonia|Libby|Aria|Jenny)/i, /Samantha|Karen|Serena/i, /Zira|Hazel/i];
+  let voice = null;
+  function pickVoice() {
+    const all = synth.getVoices().filter((v) => /^en[-_]/i.test(v.lang));
+    for (const pattern of PREFERRED) {
+      const found = all.find((v) => pattern.test(v.name));
+      if (found) return found;
+    }
+    return all.find((v) => /en[-_]GB/i.test(v.lang)) ?? all[0] ?? null;
+  }
+  if (synth) {
+    voice = pickVoice();
+    synth.addEventListener?.('voiceschanged', () => { voice = pickVoice(); });
+  }
+  return {
+    say(text) {
+      if (!synth) return;
+      synth.cancel(); // never let lines queue up behind each other
+      const line = new SpeechSynthesisUtterance(text);
+      if (voice) line.voice = voice;
+      line.lang = voice?.lang ?? 'en-GB';
+      line.rate = 0.95;
+      line.pitch = 0.85;
+      line.volume = 0.9;
+      synth.speak(line);
+    },
+    hush() {
+      synth?.cancel();
+    },
+  };
+}
+
 /** Live audio for the game. Starts on the first click or key press (browser rule). */
 export function createDriveAudio() {
   let ctx = null;
@@ -314,13 +356,32 @@ export function createDriveAudio() {
     if (ctx.state === 'suspended') ctx.resume();
   }
 
+  const computer = createShipVoice();
+  let voiceState = 'idle';
+  let announcedReady = false;
+
   function update(drive) {
+    // The ship's computer calls out the two key moments.
+    if (drive.state !== voiceState) {
+      if (drive.state === 'aligning' && enabled) computer.say('Target engaged');
+      if (drive.state === 'charging') announcedReady = false;
+      if (drive.state === 'idle' && voiceState !== 'jump') computer.hush(); // drive aborted
+      voiceState = drive.state;
+    }
+    // Spoken a moment early, so the sentence ends as the ship jumps.
+    if (drive.state === 'charging' && !announcedReady && enabled
+        && drive.charge >= 1 - READY_LINE_SECONDS / CHARGE_TIME) {
+      computer.say('Warp drive initialized');
+      announcedReady = true;
+    }
+
     if (!ctx || !enabled || ctx.state !== 'running') return;
     step(drive, ctx.currentTime);
   }
 
   function setEnabled(on) {
     enabled = on;
+    if (!on) computer.hush();
     if (voices) voices.master.gain.setTargetAtTime(on ? MASTER_VOLUME : 0, ctx.currentTime, 0.05);
     if (on) unlock();
   }
