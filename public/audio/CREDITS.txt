@@ -14,5 +14,3 @@ dropout.mp3          "Fast Warp In" by GammaGool
                      https://freesound.org/people/GammaGool/sounds/735062/
 arrive.mp3           "Low Thud" by Qvantor
                      https://freesound.org/people/Qvantor/sounds/879272/
-pip.mp3              "Sci Fi button beep" by peepholecircus
-                     https://freesound.org/people/peepholecircus/sounds/196979/

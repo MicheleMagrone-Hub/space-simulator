@@ -85,4 +85,3 @@ write_wav('hyperspace_loop.wav', level(seamless(cut(decode('hyperspace'), 0.15, 
 write_mp3('jump.mp3', level(fade_out(cut(decode('jump'), 0.25), 0.4)))
 write_mp3('dropout.mp3', level(trim_silence(decode('dropout'))))
 write_mp3('arrive.mp3', level(trim_silence(decode('arrive'))))
-write_mp3('pip.mp3', level(fade_out(trim_silence(decode('pip'))[:int(0.22 * SR)], 0.03), 0.8))

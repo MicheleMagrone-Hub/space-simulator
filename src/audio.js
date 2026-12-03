@@ -13,7 +13,6 @@
 import { CHARGE_TIME } from './drive.js';
 
 const MASTER_VOLUME = 0.5;
-const PIP_FREQS = [480, 640, 860, 1150];
 const ENGINE_HZ = 110; // fundamental of the engine drone
 
 const AUDIO_BASE = `${import.meta.env.BASE_URL}audio/`;
@@ -24,11 +23,9 @@ const SOUND_FILES = {
   jump: 'jump.mp3',
   dropOut: 'dropout.mp3',
   arrive: 'arrive.mp3',
-  pip: 'pip.mp3',
 };
 // In jump.mp3 a quiet whoosh leads up to the boom; this is how far in the boom lands.
 const JUMP_BOOM_AT = 0.65;
-const PIP_RATES = [1, 1.19, 1.41, 1.68]; // each pip a little higher than the last
 
 /** Fetches and decodes the recordings; a file that fails is simply left out. */
 export async function loadSamples(ctx) {
@@ -240,11 +237,6 @@ export function buildVoices(ctx) {
       rushFilter.frequency.setTargetAtTime(1300 + 500 * tunnel, t, 0.3);
       toneGain.gain.setTargetAtTime(0.07 * tunnel, t, 0.3);
     },
-    /** Count-up pip number 0..3 during the charge. */
-    pip(t, index) {
-      if (samples.pip) shot(t, samples.pip, 0.35, PIP_RATES[index]);
-      else tone(t, 'sine', PIP_FREQS[index], PIP_FREQS[index], 0.22, 0.09);
-    },
     jump(t) {
       if (samples.jump) { shot(t, samples.jump, 1.0); return; }
       tone(t, 'sine', 180, 40, 1.8, 0.8); // the thump
@@ -272,21 +264,17 @@ export function buildVoices(ctx) {
 export function createSequencer(voices, chargeTime = CHARGE_TIME) {
   let lastState = 'idle';
   let jumpPlayed = false;
-  let lastPip = -1;
   let lastDropped = false;
   let nextChirp = 0;
   return function step(drive, t) {
     const charging = drive.state === 'charging';
     if (drive.state !== lastState) {
-      if (charging) { lastPip = -1; jumpPlayed = false; }
+      if (charging) jumpPlayed = false;
       if (drive.state === 'jump' && lastState === 'charging' && !jumpPlayed) voices.jump(t);
       if (drive.state === 'idle' && lastState === 'jump') voices.arrive(t);
       lastState = drive.state;
     }
     if (charging) {
-      // Four pips, evenly spaced, the last one just before the jump.
-      const index = Math.min(PIP_FREQS.length - 1, Math.floor(drive.charge * (PIP_FREQS.length + 1)) - 1);
-      if (index > lastPip) { voices.pip(t, index); lastPip = index; }
       // The recording's boom comes a little after its start: begin it early
       // so the boom lands exactly on the jump.
       if (!jumpPlayed && voices.jumpLead > 0 && drive.charge >= 1 - voices.jumpLead / chargeTime) {
