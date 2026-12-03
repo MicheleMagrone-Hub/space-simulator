@@ -1,7 +1,8 @@
 // HUD, destination list, time controls and the floating body labels.
 import * as THREE from 'three';
-import { formatDistance, formatSpeed, formatSpeedShort, formatDate } from './format.js';
+import { formatDistance, formatSpeed, formatSpeedShort, formatDate, typingInField } from './format.js';
 import { MIN_SPEED, MAX_SPEED } from './ship.js';
+import { describeBody } from './info.js';
 import { PC_KM } from './constants.js';
 import { catalogScenePosition } from './render/stars.js';
 
@@ -10,13 +11,17 @@ const $ = (id) => document.getElementById(id);
 const TIME_RATES = [
   { label: 'Pause', rate: 0 },
   { label: 'Real time', rate: 1 },
-  { label: '1 min/s', rate: 60 },
+  { label: '5 min/s', rate: 300 },
   { label: '1 hour/s', rate: 3600 },
   { label: '1 day/s', rate: 86400 },
   { label: '1 month/s', rate: 86400 * 30 },
 ];
 
 export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
+  // Distances are quoted to a planet's or star's surface, but to the centre of
+  // a nebula or galaxy (which is what its catalogued distance means).
+  const surfaceOf = (b) => (b.cloud ? 0 : b.radius);
+
   // Clicking a destination locks it; clicking the locked one again engages the drive.
   function pick(b) {
     if (drive.busy) return;
@@ -33,7 +38,15 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     const row = document.createElement('button');
     row.textContent = b.name;
     row.addEventListener('click', () => pick(b));
-    if (b.parent && moonBoxes[b.parent]) {
+    if (b.cloud) {
+      row.className = 'dest starRow';
+      row.innerHTML = '<span></span><span class="ly"></span>';
+      row.firstChild.textContent = b.name;
+      row.lastChild.textContent = b.distanceLy >= 1e6
+        ? `${(b.distanceLy / 1e6).toLocaleString('en-GB', { maximumSignificantDigits: 3 })} million ly`
+        : `${Math.round(b.distanceLy).toLocaleString('en-GB')} ly`;
+      $(b.kind === 'galaxy' ? 'galaxyList' : 'nebulaList').appendChild(row);
+    } else if (b.parent && moonBoxes[b.parent]) {
       row.className = 'dest moon';
       moonBoxes[b.parent].appendChild(row);
     } else {
@@ -87,7 +100,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     el.checked = toggles[key];
     el.addEventListener('change', () => { toggles[key] = el.checked; });
     window.addEventListener('keydown', (e) => {
-      if (e.code !== code || e.target instanceof HTMLInputElement) return;
+      if (e.code !== code || typingInField(e)) return;
       toggles[key] = !toggles[key];
       el.checked = toggles[key];
     });
@@ -101,10 +114,64 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
   const setSound = (on) => { soundBox.checked = on; audio.setEnabled(on); };
   soundBox.addEventListener('change', () => setSound(soundBox.checked));
   window.addEventListener('keydown', (e) => {
-    if (e.code === 'KeyM' && !(e.target instanceof HTMLInputElement)) setSound(!audio.enabled);
+    if (e.code === 'KeyM' && !typingInField(e)) setSound(!audio.enabled);
   });
 
-  // --- credits ---
+  // --- information card for the locked destination ---
+  const infoBox = $('tInfo');
+  // On until the player turns it off (the choice is remembered).
+  let infoOn = localStorage.getItem('spacesim.info2') !== 'off';
+  let infoBody = null;
+  let infoLive = [];
+  infoBox.checked = infoOn;
+  const setInfo = (on) => {
+    infoOn = on;
+    infoBox.checked = on;
+    localStorage.setItem('spacesim.info2', on ? 'on' : 'off');
+    updateInfo();
+  };
+  infoBox.addEventListener('change', () => setInfo(infoBox.checked));
+  $('infoClose').addEventListener('click', () => setInfo(false));
+  $('infoBtn').addEventListener('click', () => setInfo(!infoOn));
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'KeyI' && !typingInField(e)) setInfo(!infoOn);
+  });
+  function updateInfo() {
+    // Out of the way while the drive is running: that is a moment to watch.
+    const body = infoOn && !drive.busy ? ship.target : null;
+    $('infoBtn').classList.toggle('on', infoOn);
+    $('infoBtn').disabled = !ship.target;
+    $('info').classList.toggle('show', !!body);
+    if (body !== infoBody) {
+      infoBody = body;
+      infoLive = [];
+      if (body) {
+        const card = describeBody(body, { ship, byId });
+        $('infoTitle').textContent = card.title;
+        $('infoSub').textContent = card.subtitle;
+        $('infoNote').textContent = card.note;
+        const box = $('infoRows');
+        box.textContent = '';
+        const addRow = (label, value) => {
+          const row = document.createElement('div');
+          row.appendChild(document.createElement('span')).textContent = label;
+          const cell = row.appendChild(document.createElement('span'));
+          cell.textContent = value;
+          box.appendChild(row);
+          return cell;
+        };
+        for (const [label, read] of card.live) infoLive.push([addRow(label, read()), read]);
+        for (const [label, value] of card.rows) addRow(label, value);
+      }
+    }
+    for (const [cell, read] of infoLive) cell.textContent = read();
+  }
+
+  // --- credits: hidden behind a small button ---
+  $('creditsBtn').addEventListener('click', () => {
+    const open = $('credits').classList.toggle('show');
+    $('creditsBtn').classList.toggle('on', open);
+  });
   window.addEventListener('sim:liveclouds', (e) => {
     $('creditClouds').textContent = e.detail.ok
       ? ' · Earth clouds: live, contains modified EUMETSAT data'
@@ -115,7 +182,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
   const layer = $('labels');
   function addBody(b) {
     const el = document.createElement('div');
-    el.className = b.kind === 'star' ? 'label star' : 'label';
+    el.className = b.kind === 'star' ? 'label star' : b.cloud ? `label ${b.kind}` : 'label';
     el.textContent = b.name;
     el.addEventListener('click', () => pick(b));
     layer.appendChild(el);
@@ -134,6 +201,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
   let navStars = [];
   let pickStar = null;
   let hovered = null;
+  let constellationName = null; // (star) => name of its constellation, when its figure is being drawn
   canvas.addEventListener('pointermove', (e) => {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
@@ -185,6 +253,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
         // Not if a planet or the Sun is in the way.
         starDir.copy(hovered._pc).sub(camPc);
         for (const b of bodies) {
+          if (b.cloud) continue;
           const bd = b.rel.length();
           const angle = Math.atan2(cross.crossVectors(starDir, b.rel).length(), starDir.dot(b.rel));
           if (angle < Math.asin(Math.min(1, b.radius / bd))) { hovered = null; break; }
@@ -195,7 +264,8 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
       const ly = hd * LY_PER_PC;
       hoverEl.style.display = 'block';
       hoverEl.style.transform = `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px)`;
-      hoverEl.lastElementChild.textContent = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly`;
+      const figure = constellationName?.(hovered);
+      hoverEl.lastElementChild.textContent = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly${figure ? ` · ${figure}` : ''}`;
       canvas.style.cursor = 'pointer';
     } else {
       hoverEl.style.display = 'none';
@@ -244,7 +314,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     const rb = relOf(b);
     const db = rb.length();
     for (const o of bodies) {
-      if (o === b) continue;
+      if (o === b || o.cloud) continue; // you can see through a nebula or a galaxy
       const ro = relOf(o);
       const d = ro.length();
       if (d >= db) continue;
@@ -261,6 +331,9 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     if (!p || p.x < -50 || p.x > width + 50 || p.y < -30 || p.y > height + 30) return null;
     const disc = discPxOf(b);
     if (disc > height * 0.2) return null; // the body fills the view: no label needed
+    // Distant nebulae and galaxies are tiny smudges: name them only once they
+    // are a visible patch.
+    if (b.cloud && b !== ship.target && disc < 8) return null;
     if (isOccluded(b, relOf)) return null;
     if (b.parent) {
       // Hide a moon's label while it is visually on top of its planet.
@@ -337,7 +410,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     } else if (target && drive.atDestination) {
       detail = target.name;
     } else if (target) {
-      const d = Math.max(0, ship.distanceTo(target) - target.radius);
+      const d = Math.max(0, ship.distanceTo(target) - surfaceOf(target));
       detail = `${target.name} · ${formatDistance(d)}`;
     }
     $('driveDetail').textContent = detail;
@@ -372,7 +445,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
         mark.style.width = mark.style.height = `${size.toFixed(1)}px`;
         mark.style.transform = `translate(${(x - size / 2).toFixed(1)}px, ${(y - size / 2).toFixed(1)}px)`;
         mark.classList.toggle('aligned', drive.aligned);
-        const d = Math.max(0, navView.length() - target.radius);
+        const d = Math.max(0, navView.length() - surfaceOf(target));
         info.textContent = formatDistance(d);
       }
       arrow.style.display = 'none';
@@ -395,14 +468,20 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     $('hudRef').textContent = ship.nearest ? ship.nearest.name : '—';
     $('hudAlt').textContent = formatDistance(Math.max(0, ship.altitude));
     if (ship.target) {
-      const d = ship.worldPos(tmp).distanceTo(ship.target.pos) - ship.target.radius;
+      const d = ship.worldPos(tmp).distanceTo(ship.target.pos) - surfaceOf(ship.target);
       const state = ship.auto ? ' — travelling' : '';
       $('hudTarget').textContent = `${ship.target.name}, ${formatDistance(Math.max(0, d))}${state}`;
     } else {
       $('hudTarget').textContent = '—';
     }
     for (const b of bodies) b._row?.classList.toggle('on', b === ship.target);
+    updateInfo();
   }
 
-  return { updateLabels, updateHud, updateNav, addBody, removeBody, setStars, pick };
+  return {
+    updateLabels, updateHud, updateNav, addBody, removeBody, setStars, pick,
+    /** The named star under the pointer, if any. */
+    get hoveredStar() { return hovered; },
+    setConstellationNames(fn) { constellationName = fn; },
+  };
 }

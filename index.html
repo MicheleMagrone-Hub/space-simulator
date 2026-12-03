@@ -5,6 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Space Simulator</title>
     <link rel="stylesheet" href="/src/style.css" />
+    <!-- Anonymous visit log. When an address is written in ENDPOINT below, the page
+         sends a few short notes to a private spreadsheet of the site owner's: that a
+         visit began, what was opened, and how long the visit lasted. No cookies,
+         nothing stored in the browser, no name or account: only the device type,
+         language and screen size the browser reports. Empty ENDPOINT = nothing is
+         sent. It never runs on a developer's own machine. -->
+    <script>
+    (function () {
+      var ENDPOINT = ''; // address of the spreadsheet's web app (https://script.google.com/macros/s/.../exec)
+      var SITE = 'simulator';
+      window.countEvent = function () {};
+      if (!ENDPOINT || /^(localhost|127[.]|[[]::1[]])/.test(location.hostname) || location.protocol === 'file:') return;
+      var visit = Math.random().toString(36).slice(2, 8); // tells one visit's lines apart; not kept anywhere
+      var seen = 0; // seconds the page has actually been on screen
+      function send(event, detail) {
+        var note = {
+          site: SITE, visit: visit, event: event, detail: detail || '', seconds: seen,
+          device: /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) ? 'phone or tablet' : 'computer',
+          lang: navigator.language || '', screen: screen.width + 'x' + screen.height,
+          from: document.referrer ? document.referrer.split('/')[2] : ''
+        };
+        try { navigator.sendBeacon(ENDPOINT, JSON.stringify(note)); } catch (err) { /* never get in the page's way */ }
+      }
+      window.countEvent = send;
+      send('visit began');
+      var marks = [30, 60, 180, 300, 600, 1200, 2400];
+      setInterval(function () {
+        if (document.hidden) return; // the clock stops while the tab is in the background
+        seen += 5;
+        if (marks.length && seen >= marks[0]) { marks.shift(); send('still here'); }
+      }, 5000);
+      window.addEventListener('pagehide', function () { send('left'); });
+    })();
+    </script>
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -14,6 +48,7 @@
       <div class="title">SPACE SIMULATOR</div>
       <div id="clock"></div>
       <div id="rates" class="row"></div>
+      <button id="mapBtn">Map &nbsp;<kbd>N</kbd></button>
     </div>
 
     <div id="dest" class="panel">
@@ -22,6 +57,10 @@
       <h3>Stars</h3>
       <input type="search" id="starSearch" placeholder="Search a star by name…" disabled />
       <div id="starList"></div>
+      <h3>Nebulae</h3>
+      <div id="nebulaList"></div>
+      <h3>Galaxies</h3>
+      <div id="galaxyList"></div>
       <label class="field">Travel time
         <select id="travelTime">
           <option value="5">5 seconds</option>
@@ -35,6 +74,7 @@
       <label class="check"><input type="checkbox" id="tLabels" /> Labels (L)</label>
       <label class="check"><input type="checkbox" id="tOrbits" /> Orbits (O)</label>
       <label class="check"><input type="checkbox" id="tSound" /> Sound (M)</label>
+      <label class="check"><input type="checkbox" id="tInfo" /> Info card (I)</label>
     </div>
 
     <!-- Navigation overlay: aim point, destination brackets, off-screen pointer -->
@@ -48,6 +88,16 @@
       <div id="driveDetail"></div>
       <div id="driveBar"><div id="driveFill"></div></div>
       <button id="engage">ENGAGE DRIVE &nbsp;<kbd>J</kbd></button>
+      <button id="infoBtn" title="Facts about the locked destination">INFO &nbsp;<kbd>I</kbd></button>
+    </div>
+
+    <!-- Information card for the locked destination (I shows and hides it) -->
+    <div id="info" class="panel">
+      <button id="infoClose" title="Hide (I)">×</button>
+      <div id="infoTitle"></div>
+      <div id="infoSub"></div>
+      <div id="infoRows"></div>
+      <div id="infoNote"></div>
     </div>
 
     <div id="hud" class="panel">
@@ -67,8 +117,46 @@
       </div>
     </div>
 
-    <div id="credits">
-      Textures: Solar System Scope (CC BY 4.0), NASA/JPL/USGS · Stars: HYG database (CC BY-SA 4.0)<span id="creditClouds"></span>
+    <!-- Credits: one small button; the text opens on a click. -->
+    <button id="creditsBtn" title="Sources of the images and data">Credits</button>
+    <div id="credits" class="panel">
+      <b>Planet and moon textures</b>: Solar System Scope (CC BY 4.0), NASA/JPL/USGS.<br />
+      <b>Stars</b>: HYG database (CC BY-SA 4.0).<br />
+      <b>Constellation figures</b>: Stellarium, modern IAU sky culture (CC BY-SA 4.0).<br />
+      <b>Nebula and galaxy photographs</b>: ESO, NOIRLab, ESA/Hubble, ESA/Webb, Wikimedia Commons
+      (CC BY / CC BY-SA / public domain). Each photograph's author is on its information card.<br />
+      <b>Milky Way map</b>: NASA/JPL-Caltech/R. Hurt.<br />
+      <b>Sounds</b>: CC0 recordings.<span id="creditClouds"></span><br />
+      Full list: <a href="./textures/CREDITS.txt" target="_blank" rel="noopener">textures/CREDITS.txt</a>
+    </div>
+
+    <!-- 3D map (opened with N) -->
+    <div id="mapLayer">
+      <div id="mapLabels"></div>
+      <div id="mapPanel" class="panel">
+        <div class="title">3D MAP</div>
+        <div id="mapScale"></div>
+        <div class="row">
+          <button id="mapFocusShip">Centre on ship</button>
+          <button id="mapFocusSun">Centre on Sun</button>
+          <button id="mapFocusTarget">Centre on destination</button>
+          <button id="mapClose">Close &nbsp;<kbd>N</kbd></button>
+        </div>
+        <div class="row" id="mapZoom">
+          <span class="rowLabel">Zoom to</span>
+          <button data-range="1.2e-5" data-sun="1">Inner planets</button>
+          <button data-range="2.2e-4" data-sun="1">Solar System</button>
+          <button data-range="6">Nearby stars</button>
+          <button data-range="700">Nebulae</button>
+          <button data-range="2.5e4">Milky Way</button>
+          <button data-range="2e6">Galaxies</button>
+        </div>
+        <div class="hint">
+          Drag to turn · W/A/S/D to move, R/F up and down · wheel to zoom from planets to other
+          galaxies · click an object
+          to lock it as destination, double-click to centre on it · J to jump
+        </div>
+      </div>
     </div>
 
     <div id="loading">Loading…</div>

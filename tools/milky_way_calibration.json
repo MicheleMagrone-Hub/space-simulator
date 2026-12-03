@@ -1,0 +1,7 @@
+{
+ "note": "Measured on NASA PIA10748 (R. Hurt's face-on map, 5600 x 5600 px) and its annotated version: the galactic centre is the centroid of the bright core; the Sun is the centre of the 'Sun' marker, at the crossing of the 0-180 and 90-270 degree longitude lines. The map's distance rings are 205.7 px apart per 5,000 ly (24.31 ly/px), which puts the Sun 26,110 ly from the centre; the game stretches the map by 2% so that the Sun's place in the picture falls exactly on the real Sun, 26,670 ly out (GRAVITY 2019). The view is from the north galactic pole: longitude 0 is up from the Sun, 90 to the left.",
+ "imageSizePx": [5600, 5600],
+ "centrePx": [2799.3, 2799.2],
+ "sunPx": [2799.0, 3873.0],
+ "sunDistanceLy": 26670
+}

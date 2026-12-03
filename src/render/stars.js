@@ -1,4 +1,6 @@
-// Real stars from the HYG catalogue, each at its true 3D position.
+// Real stars from the HYG catalogue, each at its true 3D position. Only stars
+// with a measured distance are included (tools/build_stars.py leaves out the
+// ones the catalogue files at a placeholder distance).
 // The shader works out direction and brightness from the ship's position,
 // so constellations genuinely change shape as you travel between stars.
 import * as THREE from 'three';

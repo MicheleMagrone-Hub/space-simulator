@@ -52,3 +52,134 @@ wide along its edge, a removed dark artefact column at longitude 180, and a
 smooth brightness-step fix across longitude 180). The honest versions with
 the unimaged area left as flat grey are kept as
 data-raw/textures/<id>/2k_<id>_real_only.jpg.
+
+Shapes of small moons (public/shapes/<id>.png: the distance of the surface from
+the centre, as a greyscale map; tools/build_moon_shapes.py). These are measured
+shapes, from spacecraft images:
+phobos.png | Phobos shape: Willner, Shi & Oberst (2014), DLR / ESA Mars Express HRSC; via NASA NAIF / ESA SPICE Service
+deimos.png | Deimos shape: P. C. Thomas (Cornell), Viking Orbiter images, NASA PDS; via ESA SPICE Service / NASA NAIF
+amalthea.png | Amalthea shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)
+thebe.png | Thebe shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)
+hyperion.png | Hyperion shape: P. Thomas, J. Joseph & T. Ansty, Saturn Small Moon Shape Models V1.0, NASA Planetary Data System (2018), doi:10.26033/ewy3-jy61; mesh via the Celestia project (CC0)
+janus.png | Janus shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)
+epimetheus.png | Epimetheus shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)
+prometheus.png | Prometheus shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)
+pandora.png | Pandora shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)
+phoebe.png | Phoebe shape: R. W. Gaskell, Gaskell Phoebe Shape Model V2.0, NASA Planetary Data System (2013); Cassini ISS
+Himalia has no measured shape and is drawn as a sphere.
+
+Small moons with INVENTED surfaces (2k_thebe.jpg, 2k_himalia.jpg, 2k_hyperion.jpg,
+2k_janus.jpg, 2k_prometheus.jpg, 2k_pandora.jpg, and for now also
+2k_amalthea.jpg, 2k_epimetheus.jpg and 2k_phoebe.jpg). No global map of these
+moons was available: they were seen in only a few frames, or as a handful of
+pixels (Himalia), and Hyperion tumbles chaotically so its pictures cannot be
+laid on fixed longitudes. Their textures are ARTISTIC, NOT REAL: cratered
+terrain generated from random numbers by tools/synthesize_small_moons.py, in
+each moon's known overall colour and brightness. No feature shown is real.
+Real maps do exist for Amalthea, Epimetheus and Phoebe and are meant to
+replace those three stand-ins. Sizes, shapes (see above), orbits and
+the facts on the information cards are real (JPL, NASA).
+
+Nebula photographs (public/textures/nebulae/). Each is shown whole, as a flat
+picture at the nebula's real place on the sky (tools/build_photo_textures.py):
+the full frame, uncropped, only made smaller where its long side exceeded 4096
+pixels, with the sky background subtracted so that empty sky is black. Dark
+nebulae keep their background (except the Horsehead, which is photographed
+against glowing gas). atlas.jpg in each folder is a sheet of thumbnails of the
+pictures listed. The game blends the picture's border into its
+own sky; nothing about a nebula's depth is invented.
+Format: file | object | credit | licence | source page
+orion.webp | Orion Nebula | ESO/G. Beccari | CC BY 4.0 | https://www.eso.org/public/images/eso1723a/
+lagoon.webp | Lagoon Nebula | ESO/VPHAS+ team | CC BY 4.0 | https://www.eso.org/public/images/eso1403a/
+eagle.webp | Eagle Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso0926a/
+omega.webp | Omega / Swan Nebula | ESO/INAF-VST/OmegaCAM. Acknowledgement: OmegaCen/Astro-WISE/Kapteyn Institute | CC BY 4.0 | https://www.eso.org/public/images/eso1119a/
+trifid.webp | Trifid Nebula | NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2521ah/
+carina.webp | Carina Nebula | ESO/Digitized Sky Survey 2. Acknowledgment: Davide De Martin. | CC BY 4.0 | https://www.eso.org/public/images/eso0905b/
+rosette.webp | Rosette Nebula | CTIO/NOIRLab/DOE/NSF/AURA Image Processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M. Zamani (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2424a/
+north-america.webp | North America Nebula | KPNO/NOIRLab/NSF/AURA/Adam Block | CC BY 4.0 | https://noirlab.edu/public/images/noao-n7000mosblock/
+tarantula.webp | Tarantula Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1816a/
+heart.webp | Heart Nebula | Ram samudrala (Wikimedia Commons) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Heart_Nebula_(2020-08-11).jpg
+cats-paw.webp | Cat's Paw Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1003a/
+lobster.webp | Lobster / War and Peace Nebula | CTIO/NOIRLab/DOE/NSF/AURA T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), J. Miller (Gemini Observatory/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2221a/
+flame.webp | Flame Nebula | Gianni.lacroce (Wikimedia Commons) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Horsehead_Nebula_and_Flame_Nebula.jpg
+california.webp | California Nebula | KPNO/NOIRLab/NSF/AURA/Adam Block | CC BY 4.0 | https://noirlab.edu/public/images/noao-n1499block/
+running-chicken.webp | Running Chicken Nebula | ESO/VPHAS+ team. Acknowledgement: CASU | CC BY 4.0 | https://www.eso.org/public/images/eso2320a/
+elephant-trunk.webp | IC 1396 / Elephant's Trunk | WIYN/KPNO/NOIRLab/ NSF /AURA/T. A. Rector (University of Alaska Anchorage) | CC BY 4.0 | https://noirlab.edu/public/images/noao-ic1396/
+bubble.webp | Bubble Nebula | T.A. Rector (University of Alaska Anchorage), WIYN ODI team & WIYN/NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao1207a/
+pleiades.webp | Pleiades reflection nebulosity | NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN | CC BY 4.0 | https://noirlab.edu/public/images/noao-m45/
+witch-head.webp | Witch Head Nebula | KPNO/NOIRLab/NSF/AURA/Fred Calvert/Adam Block | CC BY 4.0 | https://noirlab.edu/public/images/noao-ic2118calvert/
+m78.webp | Messier 78 | ESO/Igor Chekalin | CC BY 4.0 | https://www.eso.org/public/images/eso1105a/
+iris.webp | Iris Nebula | T.A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-ngc7023/
+rho-oph.webp | Rho Ophiuchi Nebula | ESO/Digitized Sky Survey 2 Acknowledgement: Davide De Martin | CC BY 4.0 | https://www.eso.org/public/images/eso1604d/
+ring.webp | Ring Nebula | NASA, ESA, and C. Robert O’Dell (Vanderbilt University). | CC BY 4.0 | https://esahubble.org/images/heic1310a/
+helix.webp | Helix Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso0907a/
+dumbbell.webp | Dumbbell Nebula | T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/ NSF /AURA) | CC BY 4.0 | https://noirlab.edu/public/images/noao-m27-kpno-mayall-4-m/
+cats-eye.webp | Cat's Eye Nebula | Nordic Optical Telescope and Romano Corradi (Isaac Newton Group of Telescopes, Spain) | CC BY 4.0 | https://esahubble.org/images/heic0414b/
+owl.webp | Owl Nebula | International Gemini Observatory/NOIRLab/ NSF /AURA/Émilie Storer (Collège Charlemagne, QUE)/André-Nicolas Chené (HIA/NRCof Canada)/T. Rector (U.Alaska, Anchorage). | CC BY 4.0 | https://noirlab.edu/public/images/geminiann10008a/
+butterfly.webp | Butterfly / Bug Nebula | International Gemini Observatory/NOIRLab/NSF/AURA Image Processing: J. Miller & M. Rodriguez (International Gemini Observatory/NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2530a/
+southern-ring.webp | Southern Ring Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/ngc3132-cc/
+eskimo.webp | Eskimo / Clown-face Nebula | NASA , ESA , Andrew Fruchter ( STScI ), and the ERO team (STScI + ST-ECF ) | CC BY 4.0 | https://esahubble.org/images/heic9910a/
+ant.webp | Ant Nebula | NASA , ESA and the Hubble Heritage Team ( STScI / AURA ) | CC BY 4.0 | https://esahubble.org/images/heic0101a/
+crab.webp | Crab Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso9948f/
+veil.webp | Veil Nebula / Cygnus Loop | T.A. Rector (University of Alaska Anchorage) and WIYN/NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao1209a/
+vela.webp | Vela Supernova Remnant | ESO/J. Pérez | CC BY 4.0 | https://www.eso.org/public/images/velasnrlasilla/
+cas-a.webp | Cassiopeia A | NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: R. A. Fesen (Dartmouth College, USA) and J. Long (ESA/Hubble | CC BY 4.0 | https://esawebb.org/images/weic2311c/
+simeis-147.webp | Simeis 147 / Spaghetti Nebula | Rogelio Bernal Andreo (Wikimedia Commons) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Simeis_147.jpg
+horsehead.webp | Horsehead Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso0202a/
+coalsack.webp | Coalsack Nebula | ESO/ Y. Beletsky | CC BY 4.0 | https://www.eso.org/public/images/yb_southern_cross_cc/
+pipe.webp | Pipe Nebula | ESO/ Y. Beletsky | CC BY 4.0 | https://www.eso.org/public/images/yb/
+barnard-68.webp | Barnard 68 | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso0102a/
+
+Galaxy photographs (public/textures/galaxies/). As for the nebulae: the full
+frame, uncropped, background-subtracted. In addition the picture is faded out
+where the galaxy's own glow ends, because the stars around it in the photograph
+belong to our own galaxy and would otherwise hang as a rectangle in the empty
+space between galaxies. M32's picture is a square cut from the Andromeda
+photograph of NOIRLab (noao0001a). The Milky Way seen from outside is not a
+photograph but an artist's map, laid on a disc.
+Format: file | object | credit | licence | source page
+lmc.webp | Large Magellanic Cloud | CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University) Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2030a/
+smc.webp | Small Magellanic Cloud | CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University) Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2030b/
+andromeda.webp | Andromeda Galaxy | Giuseppe Donatiello (Oria Amateur Astrophysical Observatory - OAAO) | CC0 1.0 (public domain dedication) | https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(M31)_(46971926721).jpg | placed on the sky by fitting the positions of M31, M32 and M110
+m32.webp | M32 | Bill Schoening, Vanessa Harvey/REU program/NOIRLab/ NSF /AURA/ | CC BY 4.0 | https://noirlab.edu/public/images/noao0001a/
+m110.webp | M110 | NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-m110/
+triangulum.webp | Triangulum Galaxy | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1424a/
+bodes.webp | Bode's Galaxy | N.A.Sharp/NOIRLab/ NSF /AURA/ | CC BY 4.0 | https://noirlab.edu/public/images/noao-m81/
+cigar.webp | Cigar Galaxy | T.A. Rector (University of Alaska Anchorage) and NOIRLab/ NSF /AURA/ | CC BY 4.0 | https://noirlab.edu/public/images/noao-m81m82/
+whirlpool.webp | Whirlpool Galaxy | NASA , ESA , S. Beckwith ( STScI ), and The Hubble Heritage Team ( STScI / AURA ) | CC BY 4.0 | https://esahubble.org/images/heic0506a/
+pinwheel.webp | Pinwheel Galaxy | T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/ NSF /AURA) | CC BY 4.0 | https://noirlab.edu/public/images/noao-m101ubviha/
+sombrero.webp | Sombrero Galaxy | NASA / ESA and The Hubble Heritage Team ( STScI / AURA ) | CC BY 4.0 | https://esahubble.org/images/opo0328a/
+m87.webp | Virgo A | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1907b/
+centaurus-a.webp | Centaurus A | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1221a/
+sculptor.webp | Sculptor Galaxy | ESO/INAF-VST Acknowledgement: A. Grado/L. Limatola/INAF-Capodimonte Observatory | CC BY 4.0 | https://www.eso.org/public/images/eso1152a/
+southern-pinwheel.webp | Southern Pinwheel Galaxy | CTIO/NOIRLab/DOE/NSF/AURA Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin (NSF NOIRLab) & M. Zamani (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2429a/
+sunflower.webp | Sunflower Galaxy | N.A.Sharp/NOIRLab/ NSF /AURA/ | CC BY 4.0 | https://noirlab.edu/public/images/noao-m63/
+black-eye.webp | Black Eye Galaxy | NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-02330/
+phantom.webp | Phantom Galaxy | NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-02276/
+m77.webp | Cetus A | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1720a/
+cats-eye.webp | Cat's Eye Galaxy | Hillary Mathis, N.A.Sharp/NOIRLab/ NSF /AURA/ | CC BY 4.0 | https://noirlab.edu/public/images/noao-m94/
+m106.webp | M106 | KPNO/NOIRLab/NSF/AURA Acknowledgment: PI: M.T. Patterson (New Mexico State University) Image processing: T.A. Rector (University of Alaska Anchorage), M. Zamani & D. de Martin | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2112b/
+m100.webp | M100 | N.A.Sharp/NOIRLab/ NSF /AURA/ | CC BY 4.0 | https://noirlab.edu/public/images/noao-m100/
+m61.webp | M61 | NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2521ak/
+m66.webp | M66 | NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-m66/
+ngc1300.webp | NGC 1300 | Hillary Mathis/NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-ngc1300/
+ngc1365.webp | Great Barred Spiral Galaxy | Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA Image processing: Travis Rector (University of Alaska Anchorage/NSF NOIRLab), Jen Miller (Gemini Observatory/NSF NOIRLab), Mahdi Zamani & Davide de Martin (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/iotw2127a/
+ngc891.webp | NGC 891 | KPNO/NOIRLab/ NSF /AURA Acknowledgments: PI: M.T. Patterson (New Mexico State University) Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin | CC BY 4.0 | https://noirlab.edu/public/images/iotw2023a/
+needle.webp | Needle Galaxy | NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-02286/
+ngc6744.webp | NGC 6744 | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1118a/
+ngc2903.webp | NGC 2903 | Jschulman555 / Wikimedia Commons | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:NGC_2903_spiral_galaxy.jpg
+ic342.webp | IC 342 | NOIRLab/ NSF /AURA/T.A. Rector (NSF NOIRLab/University of Alaska Anchorage) & H. Schweiker (WIYN/NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/noao0703a/
+ngc1232.webp | NGC 1232 | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso9845d/
+whale.webp | Whale Galaxy | KPNO/NOIRLab/NSF/AURA/John Vickery and Jim Matthes/Adam Block | CC BY 4.0 | https://noirlab.edu/public/images/noao-n4631vickery/
+antennae.webp | Antennae Galaxies | Credit: NASA , ESA , and the Hubble Heritage Team ( STScI / AURA )- ESA / Hubble Collaboration. Acknowledgement: B. Whitmore ( Space Telescope Science Institute ) and James Long (ESA/Hubble). | CC BY 4.0 | https://esahubble.org/images/heic0615a/
+cartwheel.webp | Cartwheel Galaxy | ESA/Hubble & NASA | CC BY 4.0 | https://esahubble.org/images/potw1036a/
+hoags-object.webp | Hoag's Object | NASA / ESA and The Hubble Heritage Team ( STScI / AURA ) | CC BY 4.0 | https://esahubble.org/images/opo0221a/
+barnards.webp | Barnard's Galaxy | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso0938a/
+ngc2403.webp | NGC 2403 | KPNO/NOIRLab/NSF/AURA/M. T. Patterson (New Mexico State University) Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/iotw2221a/
+tadpole.webp | Tadpole Galaxy | NASA , Holland Ford (JHU), the ACS Science Team and ESA | CC BY 4.0 | https://esahubble.org/images/heic0206a/
+ngc1097.webp | NGC 1097 | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso0438d/
+m49.webp | M49 | NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-02275/
+m60.webp | M60 | NASA, ESA | CC BY 4.0 | https://esahubble.org/images/heic1213a/
+ngc300.webp | NGC 300 | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1037a/
+ngc7331.webp | NGC 7331 | NOIRLab/ NSF /AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-02325/
+milky-way.jpg | Milky Way seen from outside (artist's concept based on survey data, not a photograph) | NASA/JPL-Caltech/R. Hurt (SSC/Caltech) | Public domain (NASA) | https://science.nasa.gov/photojournal/our-milky-way-gets-a-makeover-artist-concept

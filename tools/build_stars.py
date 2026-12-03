@@ -36,6 +36,12 @@ def open_csv(path):
     return open(path, "r", encoding="utf-8", newline="")
 
 
+# Spectral types the catalogue gives in a form that reads wrongly on the card.
+# Capella: the catalogue has "M1: comp" (a composite spectrum); it is a pair of
+# yellow giants, G8III and G0III.
+SPECT_FIXES = {"Capella": "G8III+G0III"}
+
+
 def main():
     src, out_dir = sys.argv[1], sys.argv[2]
     os.makedirs(out_dir, exist_ok=True)
@@ -53,13 +59,19 @@ def main():
             if None in (x, y, z, absmag):
                 skipped += 1
                 continue
-            ci = fnum(row.get("ci"))
-            if ci is None:
-                ci = DEFAULT_CI
+            # No measured distance: the catalogue files such stars at a
+            # placeholder 100,000 parsecs. Their true place is unknown, so they
+            # are left out rather than drawn somewhere they are not.
+            if dist is None or dist >= 100000:
+                placeholder += 1
+                continue
+            # A star with no measured colour is drawn with a Sun-like one, but
+            # the named list keeps the gap (None) so the information card does
+            # not show a temperature and radius worked out from a made-up colour.
+            raw_ci = fnum(row.get("ci"))
+            ci = DEFAULT_CI if raw_ci is None else raw_ci
             out.write(pack(x, y, z, absmag, ci))
             count += 1
-            if dist is not None and dist >= 100000:
-                placeholder += 1
             if proper:
                 named.append({
                     "name": proper,
@@ -67,14 +79,14 @@ def main():
                     "dist": dist,
                     "mag": fnum(row.get("mag")),
                     "absmag": absmag,
-                    "ci": ci,
-                    "spect": (row.get("spect") or "").strip(),
+                    "ci": raw_ci,
+                    "spect": SPECT_FIXES.get(proper, (row.get("spect") or "").strip()),
                     "con": (row.get("con") or "").strip(),
                 })
     with open(os.path.join(out_dir, "stars-named.json"), "w", encoding="utf-8") as f:
         json.dump(named, f, ensure_ascii=False, separators=(",", ":"))
     print(f"stars written: {count}  skipped (missing data): {skipped}  "
-          f"placeholder-distance kept: {placeholder}  named: {len(named)}")
+          f"left out (no measured distance): {placeholder}  named: {len(named)}")
     for s in named:
         if s["name"] in ("Sirius", "Vega", "Polaris", "Betelgeuse"):
             print(f"  {s['name']}: dist={s['dist']} mag={s['mag']} absmag={s['absmag']} "

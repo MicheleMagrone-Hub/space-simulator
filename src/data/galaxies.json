@@ -1,0 +1,2036 @@
+{
+ "galaxies": [
+  {
+   "id": "lmc",
+   "name": "Large Magellanic Cloud",
+   "catalog": [
+    "LMC",
+    "ESO 56-115"
+   ],
+   "type": "irregular",
+   "morphology": "SB(s)m",
+   "raDeg": 80.89417,
+   "decDeg": -69.75611,
+   "distanceLy": 162000,
+   "distanceUncertaintyLy": 7700,
+   "sizeLy": 30400,
+   "inclinationDeg": 35.0,
+   "notes": "Largest satellite of the Milky Way and home of the Tarantula Nebula, the most active star-forming region in the Local Group.",
+   "inPanorama": true,
+   "companionOf": null,
+   "image": "lmc.webp",
+   "thumbRect": [
+    0.00049,
+    0.83398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     561.0,
+     544.26
+    ],
+    "centreRaDeg": 78.79568,
+    "centreDecDeg": -71.56648,
+    "northAngleDeg": 16.9,
+    "texW": 4000,
+    "texH": 3881,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 1.0
+   },
+   "photo": {
+    "credit": "CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University) Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noirlab2030a/",
+    "colourNote": "near-natural colour (g, i, r, z)"
+   }
+  },
+  {
+   "id": "smc",
+   "name": "Small Magellanic Cloud",
+   "catalog": [
+    "SMC",
+    "NGC 292"
+   ],
+   "type": "irregular",
+   "morphology": "SB(s)m pec",
+   "raDeg": 13.18667,
+   "decDeg": -72.82861,
+   "distanceLy": 203000,
+   "distanceUncertaintyLy": 9700,
+   "sizeLy": 18700,
+   "inclinationDeg": 58.0,
+   "notes": "Dwarf irregular satellite of the Milky Way, joined to the LMC by the gaseous Magellanic Bridge.",
+   "inPanorama": true,
+   "companionOf": null,
+   "image": "smc.webp",
+   "thumbRect": [
+    0.12549,
+    0.83398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     318.69,
+     265.64
+    ],
+    "centreRaDeg": 13.6617,
+    "centreDecDeg": -72.86882,
+    "northAngleDeg": -30.1,
+    "texW": 3827,
+    "texH": 3190,
+    "detailPx": 3827,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University) Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noirlab2030b/",
+    "colourNote": "near-natural colour (g, r, i, z)"
+   }
+  },
+  {
+   "id": "barnards",
+   "name": "Barnard's Galaxy",
+   "catalog": [
+    "NGC 6822"
+   ],
+   "type": "irregular",
+   "morphology": "IB(s)m",
+   "raDeg": 296.24042,
+   "decDeg": -14.80333,
+   "distanceLy": 1547000,
+   "distanceUncertaintyLy": 84000,
+   "sizeLy": 7000,
+   "inclinationDeg": 33.0,
+   "notes": "Dwarf barred irregular member of the Local Group with bright H II regions and bubbles.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "barnards.webp",
+   "thumbRect": [
+    0.50049,
+    0.16732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     25.7,
+     23.27
+    ],
+    "centreRaDeg": 296.22783,
+    "centreDecDeg": -14.79705,
+    "northAngleDeg": -90.0,
+    "texW": 4096,
+    "texH": 3709,
+    "detailPx": 4096,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso0938a/",
+    "colourNote": "near-natural colour with H-alpha added in red (B, V, R, H-alpha)"
+   }
+  },
+  {
+   "id": "andromeda",
+   "name": "Andromeda Galaxy",
+   "catalog": [
+    "M31",
+    "NGC 224"
+   ],
+   "type": "spiral",
+   "morphology": "SA(s)b",
+   "raDeg": 10.68479,
+   "decDeg": 41.26906,
+   "distanceLy": 2549000,
+   "distanceUncertaintyLy": 131000,
+   "sizeLy": 141300,
+   "inclinationDeg": 78.0,
+   "notes": "The nearest large spiral galaxy and the largest member of the Local Group, on course to merge with the Milky Way.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "andromeda.webp",
+   "thumbRect": [
+    0.25049,
+    0.83398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     346.09,
+     224.13
+    ],
+    "centreRaDeg": 10.57134,
+    "centreDecDeg": 41.2183,
+    "northAngleDeg": -91.813,
+    "texW": 4096,
+    "texH": 2653,
+    "detailPx": 4096,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "Giuseppe Donatiello (Oria Amateur Astrophysical Observatory - OAAO)",
+    "licence": "CC0 1.0 (public domain dedication)",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(M31)_(46971926721).jpg",
+    "colourNote": "natural colour (DSLR), with faint red hydrogen glow"
+   }
+  },
+  {
+   "id": "m32",
+   "name": "M32",
+   "catalog": [
+    "M32",
+    "NGC 221"
+   ],
+   "type": "elliptical",
+   "morphology": "cE2",
+   "raDeg": 10.67438,
+   "decDeg": 40.86539,
+   "distanceLy": 2561000,
+   "distanceUncertaintyLy": 248000,
+   "sizeLy": 6500,
+   "inclinationDeg": null,
+   "notes": "Compact elliptical satellite of Andromeda, probably the tidally stripped remnant of a larger galaxy.",
+   "inPanorama": false,
+   "companionOf": "andromeda",
+   "image": "m32.webp",
+   "thumbRect": [
+    0.37549,
+    0.83398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     26.1439,
+     26.103
+    ],
+    "centreRaDeg": 10.67438,
+    "centreDecDeg": 40.86539,
+    "northAngleDeg": 0.0,
+    "texW": 792,
+    "texH": 791,
+    "detailPx": 792,
+    "dark": false,
+    "edgeLight": 1.0
+   },
+   "photo": {
+    "credit": "Bill Schoening, Vanessa Harvey/REU program/NOIRLab/ NSF /AURA/",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao0001a/",
+    "colourNote": "near-natural colour (B, g, r)"
+   }
+  },
+  {
+   "id": "m110",
+   "name": "M110",
+   "catalog": [
+    "M110",
+    "NGC 205"
+   ],
+   "type": "elliptical",
+   "morphology": "E5 pec",
+   "raDeg": 10.09195,
+   "decDeg": 41.68539,
+   "distanceLy": 2663000,
+   "distanceUncertaintyLy": 145000,
+   "sizeLy": 17000,
+   "inclinationDeg": null,
+   "notes": "Dwarf elliptical (spheroidal) satellite of Andromeda with dust patches and a few young stars.",
+   "inPanorama": false,
+   "companionOf": "andromeda",
+   "image": "m110.webp",
+   "thumbRect": [
+    0.50049,
+    0.83398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     19.28,
+     22.68
+    ],
+    "centreRaDeg": 10.0932,
+    "centreDecDeg": 41.68749,
+    "northAngleDeg": -0.1,
+    "texW": 1700,
+    "texH": 2000,
+    "detailPx": 1700,
+    "dark": false,
+    "edgeLight": 0.777
+   },
+   "photo": {
+    "credit": "NOIRLab/ NSF /AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-m110/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "triangulum",
+   "name": "Triangulum Galaxy",
+   "catalog": [
+    "M33",
+    "NGC 598"
+   ],
+   "type": "spiral",
+   "morphology": "SA(s)cd",
+   "raDeg": 23.46204,
+   "decDeg": 30.66022,
+   "distanceLy": 2802000,
+   "distanceUncertaintyLy": 172000,
+   "sizeLy": 57700,
+   "inclinationDeg": 54.0,
+   "notes": "Third-largest Local Group member, a loosely wound spiral rich in giant H II regions such as NGC 604.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "triangulum.webp",
+   "thumbRect": [
+    0.62549,
+    0.83398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     68.01,
+     57.04
+    ],
+    "centreRaDeg": 23.46713,
+    "centreDecDeg": 30.67394,
+    "northAngleDeg": -90.0,
+    "texW": 4000,
+    "texH": 3355,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso1424a/",
+    "colourNote": "near-natural colour with H-alpha added in red (g, r, H-alpha)"
+   }
+  },
+  {
+   "id": "ngc300",
+   "name": "NGC 300",
+   "catalog": [
+    "NGC 300"
+   ],
+   "type": "spiral",
+   "morphology": "SA(s)d",
+   "raDeg": 13.7227,
+   "decDeg": -37.68421,
+   "distanceLy": 6130000,
+   "distanceUncertaintyLy": 377000,
+   "sizeLy": 39000,
+   "inclinationDeg": 45.0,
+   "notes": "Southern face-on flocculent spiral in the Sculptor Group, an important Cepheid distance calibrator.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc300.webp",
+   "thumbRect": [
+    0.25049,
+    0.00065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     30.22,
+     30.22
+    ],
+    "centreRaDeg": 13.72535,
+    "centreDecDeg": -37.68299,
+    "northAngleDeg": -0.1,
+    "texW": 4000,
+    "texH": 4000,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso1037a/",
+    "colourNote": "near-natural colour with H-alpha added in red (B, OIII, V, R, H-alpha)"
+   }
+  },
+  {
+   "id": "ngc2403",
+   "name": "NGC 2403",
+   "catalog": [
+    "NGC 2403"
+   ],
+   "type": "spiral",
+   "morphology": "SX(s)cd",
+   "raDeg": 114.21374,
+   "decDeg": 65.60268,
+   "distanceLy": 10314000,
+   "distanceUncertaintyLy": 546000,
+   "sizeLy": 65600,
+   "inclinationDeg": 57.0,
+   "notes": "Flocculent intermediate spiral in the M81 group outskirts, similar to M33, with large H II regions.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc2403.webp",
+   "thumbRect": [
+    0.62549,
+    0.16732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     28.9,
+     20.32
+    ],
+    "centreRaDeg": 114.21129,
+    "centreDecDeg": 65.59118,
+    "northAngleDeg": -0.3,
+    "texW": 4000,
+    "texH": 2812,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "KPNO/NOIRLab/NSF/AURA/M. T. Patterson (New Mexico State University) Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/iotw2221a/",
+    "colourNote": "near-natural colour with H-alpha added in red (U, B, R, H-alpha)"
+   }
+  },
+  {
+   "id": "ic342",
+   "name": "IC 342",
+   "catalog": [
+    "IC 342"
+   ],
+   "type": "barred spiral",
+   "morphology": "SX(rs)cd",
+   "raDeg": 56.70209,
+   "decDeg": 68.09637,
+   "distanceLy": 10800000,
+   "distanceUncertaintyLy": 647000,
+   "sizeLy": 67200,
+   "inclinationDeg": 25.0,
+   "notes": "Large face-on spiral hidden behind the dust of the Milky Way plane, so it appears dimmer than it would otherwise.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ic342.webp",
+   "thumbRect": [
+    0.75049,
+    0.33398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     35.52,
+     35.18
+    ],
+    "centreRaDeg": 56.76915,
+    "centreDecDeg": 68.10286,
+    "northAngleDeg": -90.2,
+    "texW": 4000,
+    "texH": 3962,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.468
+   },
+   "photo": {
+    "credit": "NOIRLab/ NSF /AURA/T.A. Rector (NSF NOIRLab/University of Alaska Anchorage) & H. Schweiker (WIYN/NSF NOIRLab)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao0703a/",
+    "colourNote": "near-natural colour with H-alpha added in red (B, V, I, H-alpha)"
+   }
+  },
+  {
+   "id": "sculptor",
+   "name": "Sculptor Galaxy",
+   "catalog": [
+    "NGC 253"
+   ],
+   "type": "barred spiral",
+   "morphology": "SX(s)c",
+   "raDeg": 11.88804,
+   "decDeg": -25.28808,
+   "distanceLy": 11309000,
+   "distanceUncertaintyLy": 309000,
+   "sizeLy": 90600,
+   "inclinationDeg": 85.0,
+   "notes": "Dusty, highly inclined starburst spiral, the brightest member of the Sculptor Group.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "sculptor.webp",
+   "thumbRect": [
+    0.62549,
+    0.66732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     40.58,
+     32.09
+    ],
+    "centreRaDeg": 11.88114,
+    "centreDecDeg": -25.30102,
+    "northAngleDeg": 0.0,
+    "texW": 4096,
+    "texH": 3238,
+    "detailPx": 4096,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO/INAF-VST Acknowledgement: A. Grado/L. Limatola/INAF-Capodimonte Observatory",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso1152a/",
+    "colourNote": "near-natural colour (g, r, i)"
+   }
+  },
+  {
+   "id": "cigar",
+   "name": "Cigar Galaxy",
+   "catalog": [
+    "M82",
+    "NGC 3034"
+   ],
+   "type": "irregular",
+   "morphology": "I0 sp",
+   "raDeg": 148.9705,
+   "decDeg": 69.67948,
+   "distanceLy": 11519000,
+   "distanceUncertaintyLy": 239000,
+   "sizeLy": 37600,
+   "inclinationDeg": null,
+   "notes": "Edge-on starburst galaxy whose superwind blows red filaments of hydrogen out of the disc, triggered by its encounter with M81.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "cigar.webp",
+   "thumbRect": [
+    0.87549,
+    0.83398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     58.87,
+     32.87
+    ],
+    "centreRaDeg": 148.82377,
+    "centreDecDeg": 69.31915,
+    "northAngleDeg": 90.2,
+    "texW": 4096,
+    "texH": 2287,
+    "detailPx": 4096,
+    "dark": false,
+    "edgeLight": 0.269
+   },
+   "photo": {
+    "credit": "T.A. Rector (University of Alaska Anchorage) and NOIRLab/ NSF /AURA/",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-m81m82/",
+    "colourNote": "near-natural colour with H-alpha added in red (B, V, R, I, Ha)"
+   }
+  },
+  {
+   "id": "bodes",
+   "name": "Bode's Galaxy",
+   "catalog": [
+    "M81",
+    "NGC 3031"
+   ],
+   "type": "spiral",
+   "morphology": "SA(s)ab",
+   "raDeg": 148.88822,
+   "decDeg": 69.06529,
+   "distanceLy": 11869000,
+   "distanceUncertaintyLy": 246000,
+   "sizeLy": 92900,
+   "inclinationDeg": 62.0,
+   "notes": "Bright grand-design spiral at the heart of the M81 group, tidally interacting with M82 and NGC 3077.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "bodes.webp",
+   "thumbRect": [
+    0.75049,
+    0.83398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     23.19,
+     23.19
+    ],
+    "centreRaDeg": 148.9457,
+    "centreDecDeg": 69.0679,
+    "northAngleDeg": -0.3,
+    "texW": 4090,
+    "texH": 4090,
+    "detailPx": 4090,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "N.A.Sharp/NOIRLab/ NSF /AURA/",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-m81/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "centaurus-a",
+   "name": "Centaurus A",
+   "catalog": [
+    "NGC 5128"
+   ],
+   "type": "lenticular",
+   "morphology": "S0 pec",
+   "raDeg": 201.36506,
+   "decDeg": -43.01911,
+   "distanceLy": 12174000,
+   "distanceUncertaintyLy": 1413000,
+   "sizeLy": 91000,
+   "inclinationDeg": 45.0,
+   "notes": "Nearest giant radio galaxy: an elliptical-like galaxy crossed by a warped dust lane left over from a merger.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "centaurus-a.webp",
+   "thumbRect": [
+    0.50049,
+    0.66732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     33.87,
+     33.12
+    ],
+    "centreRaDeg": 201.38706,
+    "centreDecDeg": -43.00085,
+    "northAngleDeg": 0.0,
+    "texW": 4000,
+    "texH": 3912,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso1221a/",
+    "colourNote": "near-natural colour with H-alpha added in red (B, OIII, V, R, H-alpha)"
+   }
+  },
+  {
+   "id": "southern-pinwheel",
+   "name": "Southern Pinwheel Galaxy",
+   "catalog": [
+    "M83",
+    "NGC 5236"
+   ],
+   "type": "barred spiral",
+   "morphology": "SX(s)c",
+   "raDeg": 204.25396,
+   "decDeg": -29.86542,
+   "distanceLy": 15046000,
+   "distanceUncertaintyLy": 901000,
+   "sizeLy": 56400,
+   "inclinationDeg": 28.0,
+   "notes": "Bright face-on barred grand-design spiral with many supernovae recorded.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "southern-pinwheel.webp",
+   "thumbRect": [
+    0.75049,
+    0.66732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     32.71,
+     27.53
+    ],
+    "centreRaDeg": 204.24613,
+    "centreDecDeg": -29.87514,
+    "northAngleDeg": 0.0,
+    "texW": 4096,
+    "texH": 3447,
+    "detailPx": 4096,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "CTIO/NOIRLab/DOE/NSF/AURA Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin (NSF NOIRLab) & M. Zamani (NSF NOIRLab)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noirlab2429a/",
+    "colourNote": "near-natural colour with H-alpha added in red (g, r, i, N662)"
+   }
+  },
+  {
+   "id": "cats-eye",
+   "name": "Cat's Eye Galaxy",
+   "catalog": [
+    "M94",
+    "NGC 4736"
+   ],
+   "type": "spiral",
+   "morphology": "(R)SA(r)ab",
+   "raDeg": 192.72109,
+   "decDeg": 41.12046,
+   "distanceLy": 15185000,
+   "distanceUncertaintyLy": 1084000,
+   "sizeLy": 49600,
+   "inclinationDeg": 38.0,
+   "notes": "Spiral with a bright inner ring of star formation around a compact core and a faint outer ring.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "cats-eye.webp",
+   "thumbRect": [
+    0.37549,
+    0.50065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     16.94,
+     17.01
+    ],
+    "centreRaDeg": 192.71861,
+    "centreDecDeg": 41.12072,
+    "northAngleDeg": -1.4,
+    "texW": 3000,
+    "texH": 3000,
+    "detailPx": 3000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "Hillary Mathis, N.A.Sharp/NOIRLab/ NSF /AURA/",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-m94/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "black-eye",
+   "name": "Black Eye Galaxy",
+   "catalog": [
+    "M64",
+    "NGC 4826"
+   ],
+   "type": "spiral",
+   "morphology": "(R)SA(rs)ab",
+   "raDeg": 194.18196,
+   "decDeg": 21.68299,
+   "distanceLy": 16194000,
+   "distanceUncertaintyLy": 995000,
+   "sizeLy": 47100,
+   "inclinationDeg": 63.0,
+   "notes": "Spiral with a dark dust band in front of its nucleus; its outer gas rotates opposite to the inner disc.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "black-eye.webp",
+   "thumbRect": [
+    0.00049,
+    0.50065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     12.01,
+     9.49
+    ],
+    "centreRaDeg": 194.18607,
+    "centreDecDeg": 21.67984,
+    "northAngleDeg": 0.3,
+    "texW": 2500,
+    "texH": 2000,
+    "detailPx": 2500,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NOIRLab/ NSF /AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-02330/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "pinwheel",
+   "name": "Pinwheel Galaxy",
+   "catalog": [
+    "M101",
+    "NGC 5457"
+   ],
+   "type": "spiral",
+   "morphology": "SX(rs)cd",
+   "raDeg": 210.80227,
+   "decDeg": 54.34895,
+   "distanceLy": 21950000,
+   "distanceUncertaintyLy": 450000,
+   "sizeLy": 184100,
+   "inclinationDeg": 22.0,
+   "notes": "Large, nearly face-on, lopsided spiral with prominent H II regions; host of the nearby type Ia supernova SN 2011fe.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "pinwheel.webp",
+   "thumbRect": [
+    0.12549,
+    0.66732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     31.65,
+     31.81
+    ],
+    "centreRaDeg": 210.84229,
+    "centreDecDeg": 54.35173,
+    "northAngleDeg": -89.9,
+    "texW": 3969,
+    "texH": 4000,
+    "detailPx": 3969,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/ NSF /AURA)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-m101ubviha/",
+    "colourNote": "near-natural colour with H-alpha added in red (U, B, V, I, Ha)"
+   }
+  },
+  {
+   "id": "whale",
+   "name": "Whale Galaxy",
+   "catalog": [
+    "NGC 4631"
+   ],
+   "type": "barred spiral",
+   "morphology": "SB(s)d sp",
+   "raDeg": 190.53218,
+   "decDeg": 32.54169,
+   "distanceLy": 24067000,
+   "distanceUncertaintyLy": 665000,
+   "sizeLy": 108400,
+   "inclinationDeg": 86.0,
+   "notes": "Edge-on spiral distorted into a whale-like wedge by interaction with neighbouring NGC 4656 and NGC 4627.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "whale.webp",
+   "thumbRect": [
+    0.00049,
+    0.16732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     12.33,
+     8.34
+    ],
+    "centreRaDeg": 190.53106,
+    "centreDecDeg": 32.54019,
+    "northAngleDeg": -29.3,
+    "texW": 1966,
+    "texH": 1325,
+    "detailPx": 1966,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "KPNO/NOIRLab/NSF/AURA/John Vickery and Jim Matthes/Adam Block",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-n4631vickery/",
+    "colourNote": "near-natural colour (B, G, R, Broad Band)"
+   }
+  },
+  {
+   "id": "m106",
+   "name": "M106",
+   "catalog": [
+    "M106",
+    "NGC 4258"
+   ],
+   "type": "barred spiral",
+   "morphology": "SX(s)bc",
+   "raDeg": 184.7396,
+   "decDeg": 47.30397,
+   "distanceLy": 24178000,
+   "distanceUncertaintyLy": 1156000,
+   "sizeLy": 131000,
+   "inclinationDeg": 71.0,
+   "notes": "Spiral with an active nucleus whose water masers give a precise geometric distance; shows anomalous jet-driven arms in H-alpha and X-rays.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "m106.webp",
+   "thumbRect": [
+    0.50049,
+    0.50065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     32.37,
+     31.06
+    ],
+    "centreRaDeg": 184.73322,
+    "centreDecDeg": 47.30502,
+    "northAngleDeg": 90.0,
+    "texW": 4096,
+    "texH": 3931,
+    "detailPx": 4096,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "KPNO/NOIRLab/NSF/AURA Acknowledgment: PI: M.T. Patterson (New Mexico State University) Image processing: T.A. Rector (University of Alaska Anchorage), M. Zamani & D. de Martin",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noirlab2112b/",
+    "colourNote": "near-natural colour with H-alpha added in red (U, B, R, H-alpha)"
+   }
+  },
+  {
+   "id": "ngc6744",
+   "name": "NGC 6744",
+   "catalog": [
+    "NGC 6744"
+   ],
+   "type": "barred spiral",
+   "morphology": "SX(r)bc",
+   "raDeg": 287.44241,
+   "decDeg": -63.8575,
+   "distanceLy": 25670000,
+   "distanceUncertaintyLy": 4669000,
+   "sizeLy": 149000,
+   "inclinationDeg": 51.0,
+   "notes": "Large southern spiral often cited as one of the most Milky Way-like galaxies nearby.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc6744.webp",
+   "thumbRect": [
+    0.50049,
+    0.33398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     21.07,
+     17.74
+    ],
+    "centreRaDeg": 287.4412,
+    "centreDecDeg": -63.84628,
+    "northAngleDeg": 90.0,
+    "texW": 4000,
+    "texH": 3367,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso1118a/",
+    "colourNote": "near-natural colour with H-alpha added in red (B, V, 665/12, H-alpha)"
+   }
+  },
+  {
+   "id": "ngc2903",
+   "name": "NGC 2903",
+   "catalog": [
+    "NGC 2903"
+   ],
+   "type": "barred spiral",
+   "morphology": "SX(rs)bc",
+   "raDeg": 143.04213,
+   "decDeg": 21.50083,
+   "distanceLy": 27968000,
+   "distanceUncertaintyLy": 6233000,
+   "sizeLy": 102400,
+   "inclinationDeg": 64.0,
+   "notes": "Bright barred spiral with a circumnuclear star-forming ring.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc2903.webp",
+   "thumbRect": [
+    0.62549,
+    0.33398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     13.849,
+     11.5044
+    ],
+    "centreRaDeg": 143.04213,
+    "centreDecDeg": 21.50083,
+    "northAngleDeg": 0.0,
+    "texW": 3544,
+    "texH": 2944,
+    "detailPx": 3544,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "Jschulman555 / Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:NGC_2903_spiral_galaxy.jpg",
+    "colourNote": "visible light colour (filters not stated)"
+   }
+  },
+  {
+   "id": "whirlpool",
+   "name": "Whirlpool Galaxy",
+   "catalog": [
+    "M51",
+    "NGC 5194",
+    "NGC 5195"
+   ],
+   "type": "interacting",
+   "morphology": "SA(s)bc pec",
+   "raDeg": 202.46963,
+   "decDeg": 47.19521,
+   "distanceLy": 28017000,
+   "distanceUncertaintyLy": 645000,
+   "sizeLy": 91400,
+   "inclinationDeg": 53.0,
+   "notes": "Classic grand-design spiral pulled into shape by its interaction with the smaller companion NGC 5195 at the end of one arm.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "whirlpool.webp",
+   "thumbRect": [
+    0.00049,
+    0.66732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     9.56,
+     6.64
+    ],
+    "centreRaDeg": 202.4681,
+    "centreDecDeg": 47.21315,
+    "northAngleDeg": 91.9,
+    "texW": 4000,
+    "texH": 2776,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.422
+   },
+   "photo": {
+    "credit": "NASA , ESA , S. Beckwith ( STScI ), and The Hubble Heritage Team ( STScI / AURA )",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/heic0506a/",
+    "colourNote": "near-natural colour with H-alpha added in red (B, V, H-alpha + Nii, I)"
+   }
+  },
+  {
+   "id": "sunflower",
+   "name": "Sunflower Galaxy",
+   "catalog": [
+    "M63",
+    "NGC 5055"
+   ],
+   "type": "spiral",
+   "morphology": "SA(rs)bc",
+   "raDeg": 198.95537,
+   "decDeg": 42.02932,
+   "distanceLy": 29677000,
+   "distanceUncertaintyLy": 1114000,
+   "sizeLy": 108700,
+   "inclinationDeg": 58.0,
+   "notes": "Flocculent spiral with many short arm segments, giving the look of a sunflower head.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "sunflower.webp",
+   "thumbRect": [
+    0.87549,
+    0.66732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     20.41,
+     15.49
+    ],
+    "centreRaDeg": 198.93894,
+    "centreDecDeg": 42.03705,
+    "northAngleDeg": -1.2,
+    "texW": 1800,
+    "texH": 1366,
+    "detailPx": 1800,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "N.A.Sharp/NOIRLab/ NSF /AURA/",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-m63/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "ngc891",
+   "name": "NGC 891",
+   "catalog": [
+    "NGC 891"
+   ],
+   "type": "spiral",
+   "morphology": "SA(s)b? sp",
+   "raDeg": 35.63711,
+   "decDeg": 42.34832,
+   "distanceLy": 29746000,
+   "distanceUncertaintyLy": 1233000,
+   "sizeLy": 116700,
+   "inclinationDeg": 82.0,
+   "notes": "Edge-on spiral often taken as a twin of the Milky Way seen side-on, with dust filaments rising above the disc.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc891.webp",
+   "thumbRect": [
+    0.25049,
+    0.33398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     18.23,
+     14.38
+    ],
+    "centreRaDeg": 35.63357,
+    "centreDecDeg": 42.34726,
+    "northAngleDeg": 90.0,
+    "texW": 4096,
+    "texH": 3230,
+    "detailPx": 4096,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "KPNO/NOIRLab/ NSF /AURA Acknowledgments: PI: M.T. Patterson (New Mexico State University) Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/iotw2023a/",
+    "colourNote": "near-natural colour with H-alpha added in red (U, B, R, H-alpha)"
+   }
+  },
+  {
+   "id": "sombrero",
+   "name": "Sombrero Galaxy",
+   "catalog": [
+    "M104",
+    "NGC 4594"
+   ],
+   "type": "spiral",
+   "morphology": "SA(s)a sp",
+   "raDeg": 189.99763,
+   "decDeg": -11.62309,
+   "distanceLy": 31148000,
+   "distanceUncertaintyLy": 1092000,
+   "sizeLy": 78900,
+   "inclinationDeg": null,
+   "notes": "Nearly edge-on spiral with a huge bulge and a sharp dust lane, often classed between spiral and lenticular.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "sombrero.webp",
+   "thumbRect": [
+    0.25049,
+    0.66732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     9.57,
+     5.36
+    ],
+    "centreRaDeg": 189.99706,
+    "centreDecDeg": -11.6228,
+    "northAngleDeg": 5.0,
+    "texW": 4000,
+    "texH": 2242,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NASA / ESA and The Hubble Heritage Team ( STScI / AURA )",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/opo0328a/",
+    "colourNote": "near-natural colour (B, V, R)"
+   }
+  },
+  {
+   "id": "phantom",
+   "name": "Phantom Galaxy",
+   "catalog": [
+    "M74",
+    "NGC 628"
+   ],
+   "type": "spiral",
+   "morphology": "SA(s)c",
+   "raDeg": 24.17414,
+   "decDeg": 15.78369,
+   "distanceLy": 31873000,
+   "distanceUncertaintyLy": 1959000,
+   "sizeLy": 97100,
+   "inclinationDeg": 20.0,
+   "notes": "Archetypal face-on grand-design spiral with low surface brightness, hard to see visually.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "phantom.webp",
+   "thumbRect": [
+    0.12549,
+    0.50065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     18.75,
+     15.12
+    ],
+    "centreRaDeg": 24.13617,
+    "centreDecDeg": 15.78072,
+    "northAngleDeg": 179.6,
+    "texW": 2500,
+    "texH": 2000,
+    "detailPx": 2500,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NOIRLab/ NSF /AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-02276/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "m77",
+   "name": "Cetus A",
+   "catalog": [
+    "M77",
+    "NGC 1068"
+   ],
+   "type": "barred spiral",
+   "morphology": "(R)SA(rs)b",
+   "raDeg": 40.6696,
+   "decDeg": -0.01329,
+   "distanceLy": 32942000,
+   "distanceUncertaintyLy": 9661000,
+   "sizeLy": 67800,
+   "inclinationDeg": 32.0,
+   "notes": "Barred spiral hosting one of the nearest and best-studied Seyfert 2 active nuclei.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "m77.webp",
+   "thumbRect": [
+    0.25049,
+    0.50065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     7.21,
+     7.2
+    ],
+    "centreRaDeg": 40.6709,
+    "centreDecDeg": -0.01502,
+    "northAngleDeg": 0.0,
+    "texW": 1718,
+    "texH": 1716,
+    "detailPx": 1718,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso1720a/",
+    "colourNote": "near-natural colour with H-alpha added in red (b, v, R, H-alpha)"
+   }
+  },
+  {
+   "id": "m66",
+   "name": "M66",
+   "catalog": [
+    "M66",
+    "NGC 3627"
+   ],
+   "type": "barred spiral",
+   "morphology": "SX(s)b",
+   "raDeg": 170.06254,
+   "decDeg": 12.99161,
+   "distanceLy": 35353000,
+   "distanceUncertaintyLy": 1058000,
+   "sizeLy": 93800,
+   "inclinationDeg": 66.0,
+   "notes": "Member of the Leo Triplet whose arms are distorted by tidal interaction with its neighbours.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "m66.webp",
+   "thumbRect": [
+    0.87549,
+    0.50065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     7.94,
+     9.92
+    ],
+    "centreRaDeg": 170.06348,
+    "centreDecDeg": 12.97969,
+    "northAngleDeg": 0.4,
+    "texW": 1600,
+    "texH": 2000,
+    "detailPx": 1600,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NOIRLab/ NSF /AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-m66/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "needle",
+   "name": "Needle Galaxy",
+   "catalog": [
+    "NGC 4565"
+   ],
+   "type": "spiral",
+   "morphology": "SA(s)b? sp",
+   "raDeg": 189.08655,
+   "decDeg": 25.98769,
+   "distanceLy": 38853000,
+   "distanceUncertaintyLy": 1610000,
+   "sizeLy": 179100,
+   "inclinationDeg": 90.0,
+   "notes": "Thin, perfectly edge-on spiral with a bulging centre and a dust lane - one of the most famous edge-on galaxies.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "needle.webp",
+   "thumbRect": [
+    0.37549,
+    0.33398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     18.75,
+     14.88
+    ],
+    "centreRaDeg": 189.07201,
+    "centreDecDeg": 25.99435,
+    "northAngleDeg": -1.4,
+    "texW": 2500,
+    "texH": 2000,
+    "detailPx": 2500,
+    "dark": false,
+    "edgeLight": 1.0
+   },
+   "photo": {
+    "credit": "NOIRLab/ NSF /AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-02286/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "m61",
+   "name": "M61",
+   "catalog": [
+    "M61",
+    "NGC 4303"
+   ],
+   "type": "barred spiral",
+   "morphology": "SX(rs)bc",
+   "raDeg": 185.47884,
+   "decDeg": 4.47379,
+   "distanceLy": 39954000,
+   "distanceUncertaintyLy": 23881000,
+   "sizeLy": 75100,
+   "inclinationDeg": 28.0,
+   "notes": "Barred spiral in the Virgo Cluster with an unusually high rate of observed supernovae.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "m61.webp",
+   "thumbRect": [
+    0.75049,
+    0.50065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     17.39,
+     13.22
+    ],
+    "centreRaDeg": 185.50952,
+    "centreDecDeg": 4.50033,
+    "northAngleDeg": -0.5,
+    "texW": 2380,
+    "texH": 1810,
+    "detailPx": 2380,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noirlab2521ak/",
+    "colourNote": "near-natural colour (u, g, r, i)"
+   }
+  },
+  {
+   "id": "ngc1300",
+   "name": "NGC 1300",
+   "catalog": [
+    "NGC 1300"
+   ],
+   "type": "barred spiral",
+   "morphology": "SB(rs)bc",
+   "raDeg": 49.92094,
+   "decDeg": -19.41115,
+   "distanceLy": 47293000,
+   "distanceUncertaintyLy": 13826000,
+   "sizeLy": 84900,
+   "inclinationDeg": 50.0,
+   "notes": "Textbook barred spiral with a long straight bar and two sweeping arms.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc1300.webp",
+   "thumbRect": [
+    0.00049,
+    0.33398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     9.1,
+     9.14
+    ],
+    "centreRaDeg": 49.9227,
+    "centreDecDeg": -19.40857,
+    "northAngleDeg": -3.0,
+    "texW": 1800,
+    "texH": 1800,
+    "detailPx": 1800,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "Hillary Mathis/NOIRLab/ NSF /AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-ngc1300/",
+    "colourNote": "near-natural colour (B, R)"
+   }
+  },
+  {
+   "id": "ngc1232",
+   "name": "NGC 1232",
+   "catalog": [
+    "NGC 1232"
+   ],
+   "type": "spiral",
+   "morphology": "SX(rs)c",
+   "raDeg": 47.4393,
+   "decDeg": -20.57901,
+   "distanceLy": 47293000,
+   "distanceUncertaintyLy": 12368000,
+   "sizeLy": 101900,
+   "inclinationDeg": 30.0,
+   "notes": "Grand-design spiral with many arms, distorted by a small barred companion (NGC 1232A).",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc1232.webp",
+   "thumbRect": [
+    0.87549,
+    0.33398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     6.78,
+     6.83
+    ],
+    "centreRaDeg": 47.45499,
+    "centreDecDeg": -20.57625,
+    "northAngleDeg": -0.1,
+    "texW": 3969,
+    "texH": 4000,
+    "detailPx": 3969,
+    "dark": false,
+    "edgeLight": 0.509
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso9845d/",
+    "colourNote": "near-natural colour (B, U, R)"
+   }
+  },
+  {
+   "id": "ngc7331",
+   "name": "NGC 7331",
+   "catalog": [
+    "NGC 7331"
+   ],
+   "type": "spiral",
+   "morphology": "SA(s)b",
+   "raDeg": 339.26693,
+   "decDeg": 34.41576,
+   "distanceLy": 48465000,
+   "distanceUncertaintyLy": 2232000,
+   "sizeLy": 147600,
+   "inclinationDeg": 73.0,
+   "notes": "Large inclined spiral sometimes called the Milky Way twin, near Stephan's Quintet on the sky.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc7331.webp",
+   "thumbRect": [
+    0.37549,
+    0.00065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     10.24,
+     12.64
+    ],
+    "centreRaDeg": 339.27412,
+    "centreDecDeg": 34.41314,
+    "northAngleDeg": -1.9,
+    "texW": 2000,
+    "texH": 2500,
+    "detailPx": 2000,
+    "dark": false,
+    "edgeLight": 0.075
+   },
+   "photo": {
+    "credit": "NOIRLab/ NSF /AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-02325/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "m100",
+   "name": "M100",
+   "catalog": [
+    "M100",
+    "NGC 4321"
+   ],
+   "type": "spiral",
+   "morphology": "SX(s)bc",
+   "raDeg": 185.72859,
+   "decDeg": 15.82164,
+   "distanceLy": 51218000,
+   "distanceUncertaintyLy": 6295000,
+   "sizeLy": 110400,
+   "inclinationDeg": 32.0,
+   "notes": "Large grand-design spiral in the Virgo Cluster, a key Hubble Key Project Cepheid galaxy.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "m100.webp",
+   "thumbRect": [
+    0.62549,
+    0.50065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     13.4,
+     13.4
+    ],
+    "centreRaDeg": 185.73272,
+    "centreDecDeg": 15.83268,
+    "northAngleDeg": 0.4,
+    "texW": 2700,
+    "texH": 2700,
+    "detailPx": 2700,
+    "dark": false,
+    "edgeLight": 0.023
+   },
+   "photo": {
+    "credit": "N.A.Sharp/NOIRLab/ NSF /AURA/",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-m100/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "ngc1097",
+   "name": "NGC 1097",
+   "catalog": [
+    "NGC 1097"
+   ],
+   "type": "barred spiral",
+   "morphology": "SB(s)b",
+   "raDeg": 41.57941,
+   "decDeg": -30.27491,
+   "distanceLy": 52022000,
+   "distanceUncertaintyLy": 18666000,
+   "sizeLy": 141200,
+   "inclinationDeg": 49.0,
+   "notes": "Barred spiral with a bright circumnuclear star-forming ring, an active nucleus and faint optical jets; has a small elliptical companion.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc1097.webp",
+   "thumbRect": [
+    0.87549,
+    0.16732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     6.85,
+     7.74
+    ],
+    "centreRaDeg": 41.5754,
+    "centreDecDeg": -30.27712,
+    "northAngleDeg": -0.1,
+    "texW": 3413,
+    "texH": 4000,
+    "detailPx": 3413,
+    "dark": false,
+    "edgeLight": 0.279
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso0438d/",
+    "colourNote": "near-natural colour (B, V, R)"
+   }
+  },
+  {
+   "id": "m87",
+   "name": "Virgo A",
+   "catalog": [
+    "M87",
+    "NGC 4486"
+   ],
+   "type": "elliptical",
+   "morphology": "E+0 pec",
+   "raDeg": 187.70593,
+   "decDeg": 12.39112,
+   "distanceLy": 53018000,
+   "distanceUncertaintyLy": 3296000,
+   "sizeLy": 128300,
+   "inclinationDeg": null,
+   "notes": "Giant elliptical at the centre of the Virgo Cluster whose black hole was the first ever imaged (EHT, 2019) and which launches a relativistic jet.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "m87.webp",
+   "thumbRect": [
+    0.37549,
+    0.66732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     6.92,
+     7.0
+    ],
+    "centreRaDeg": 187.70536,
+    "centreDecDeg": 12.39149,
+    "northAngleDeg": 0.0,
+    "texW": 1646,
+    "texH": 1666,
+    "detailPx": 1646,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso1907b/",
+    "colourNote": "near-natural colour (b, v, R)"
+   }
+  },
+  {
+   "id": "m49",
+   "name": "M49",
+   "catalog": [
+    "M49",
+    "NGC 4472"
+   ],
+   "type": "elliptical",
+   "morphology": "E2",
+   "raDeg": 187.44484,
+   "decDeg": 8.00048,
+   "distanceLy": 53509000,
+   "distanceUncertaintyLy": 2464000,
+   "sizeLy": 159200,
+   "inclinationDeg": null,
+   "notes": "Brightest galaxy of the Virgo Cluster, a giant elliptical with a large population of globular clusters.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "m49.webp",
+   "thumbRect": [
+    0.00049,
+    0.00065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     8.09,
+     10.21
+    ],
+    "centreRaDeg": 187.44343,
+    "centreDecDeg": 7.99922,
+    "northAngleDeg": 1.0,
+    "texW": 2000,
+    "texH": 2500,
+    "detailPx": 2000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NOIRLab/ NSF /AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-02275/",
+    "colourNote": "visible light colour (filters not listed on the page)"
+   }
+  },
+  {
+   "id": "m60",
+   "name": "M60",
+   "catalog": [
+    "M60",
+    "NGC 4649"
+   ],
+   "type": "elliptical",
+   "morphology": "E2",
+   "raDeg": 190.91665,
+   "decDeg": 11.55261,
+   "distanceLy": 54881000,
+   "distanceUncertaintyLy": 2780000,
+   "sizeLy": 118300,
+   "inclinationDeg": null,
+   "notes": "Giant elliptical in Virgo forming the pair Arp 116 with the spiral NGC 4647; hosts the ultra-compact dwarf M60-UCD1.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "m60.webp",
+   "thumbRect": [
+    0.12549,
+    0.00065,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     6.14,
+     5.18
+    ],
+    "centreRaDeg": 190.91776,
+    "centreDecDeg": 11.5543,
+    "northAngleDeg": -0.3,
+    "texW": 4000,
+    "texH": 3374,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NASA, ESA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/heic1213a/",
+    "colourNote": "near-natural colour (B, V, Z, I)"
+   }
+  },
+  {
+   "id": "ngc1365",
+   "name": "Great Barred Spiral Galaxy",
+   "catalog": [
+    "NGC 1365"
+   ],
+   "type": "barred spiral",
+   "morphology": "SB(s)b",
+   "raDeg": 53.4017,
+   "decDeg": -36.14019,
+   "distanceLy": 59078000,
+   "distanceUncertaintyLy": 1632000,
+   "sizeLy": 192800,
+   "inclinationDeg": 59.0,
+   "notes": "Great Barred Spiral in the Fornax Cluster, with a Seyfert nucleus and strong dust lanes along the bar.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc1365.webp",
+   "thumbRect": [
+    0.12549,
+    0.33398,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     14.82,
+     14.3
+    ],
+    "centreRaDeg": 53.40418,
+    "centreDecDeg": -36.14562,
+    "northAngleDeg": 0.0,
+    "texW": 3383,
+    "texH": 3263,
+    "detailPx": 3383,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA Image processing: Travis Rector (University of Alaska Anchorage/NSF NOIRLab), Jen Miller (Gemini Observatory/NSF NOIRLab), Mahdi Zamani & Davide de Martin (NSF NOIRLab)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/iotw2127a/",
+    "colourNote": "near-natural colour (g, r, i)"
+   }
+  },
+  {
+   "id": "antennae",
+   "name": "Antennae Galaxies",
+   "catalog": [
+    "NGC 4038",
+    "NGC 4039"
+   ],
+   "type": "interacting",
+   "morphology": "SB(s)m pec",
+   "raDeg": 180.47192,
+   "decDeg": -18.87691,
+   "distanceLy": 70053000,
+   "distanceUncertaintyLy": 1613000,
+   "sizeLy": 107000,
+   "inclinationDeg": null,
+   "notes": "Pair of colliding spirals with long tidal tails and intense bursts of star formation in the overlap region.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "antennae.webp",
+   "thumbRect": [
+    0.12549,
+    0.16732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     3.27,
+     3.25
+    ],
+    "centreRaDeg": 180.47036,
+    "centreDecDeg": -18.88048,
+    "northAngleDeg": 30.6,
+    "texW": 3915,
+    "texH": 3885,
+    "detailPx": 3915,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "Credit: NASA , ESA , and the Hubble Heritage Team ( STScI / AURA )- ESA / Hubble Collaboration. Acknowledgement: B. Whitmore ( Space Telescope Science Institute ) and James Long (ESA/Hubble).",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/heic0615a/",
+    "colourNote": "near-natural colour with H-alpha added in red (B, V, I, H-alpha + Nii)"
+   }
+  },
+  {
+   "id": "cartwheel",
+   "name": "Cartwheel Galaxy",
+   "catalog": [
+    "ESO 350-40",
+    "PGC 2248"
+   ],
+   "type": "interacting",
+   "morphology": "ring galaxy",
+   "raDeg": 9.4214,
+   "decDeg": -33.71631,
+   "distanceLy": 421665000,
+   "distanceUncertaintyLy": 42167000,
+   "sizeLy": 141100,
+   "inclinationDeg": 42.0,
+   "notes": "Ring galaxy formed when a smaller galaxy plunged through its disc, sending a ring of star formation outward.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "cartwheel.webp",
+   "thumbRect": [
+    0.25049,
+    0.16732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     2.13,
+     1.64
+    ],
+    "centreRaDeg": 9.42459,
+    "centreDecDeg": -33.71051,
+    "northAngleDeg": -40.4,
+    "texW": 1282,
+    "texH": 983,
+    "detailPx": 1282,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESA/Hubble & NASA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/potw1036a/",
+    "colourNote": "visible light, approximate natural colour (B, synthetic B+I green, I)"
+   }
+  },
+  {
+   "id": "tadpole",
+   "name": "Tadpole Galaxy",
+   "catalog": [
+    "UGC 10214",
+    "Arp 188"
+   ],
+   "type": "interacting",
+   "morphology": "SB(s)c pec",
+   "raDeg": 241.51631,
+   "decDeg": 55.42548,
+   "distanceLy": 434587000,
+   "distanceUncertaintyLy": 43459000,
+   "sizeLy": 458900,
+   "inclinationDeg": 83.0,
+   "notes": "Disrupted barred spiral with a long tidal tail of blue star clusters, drawn out by a passing intruder galaxy.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "tadpole.webp",
+   "thumbRect": [
+    0.75049,
+    0.16732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     3.61,
+     3.15
+    ],
+    "centreRaDeg": 241.54947,
+    "centreDecDeg": 55.431,
+    "northAngleDeg": -144.7,
+    "texW": 4096,
+    "texH": 3568,
+    "detailPx": 4096,
+    "dark": false,
+    "edgeLight": 0.814
+   },
+   "photo": {
+    "credit": "NASA , Holland Ford (JHU), the ACS Science Team and ESA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/heic0206a/",
+    "colourNote": "near-natural colour (B, V, I)"
+   }
+  },
+  {
+   "id": "hoags-object",
+   "name": "Hoag's Object",
+   "catalog": [
+    "PGC 54559"
+   ],
+   "type": "ring",
+   "morphology": null,
+   "raDeg": 229.31005,
+   "decDeg": 21.58554,
+   "distanceLy": 592590000,
+   "distanceUncertaintyLy": 59259000,
+   "sizeLy": 148200,
+   "inclinationDeg": null,
+   "notes": "Rare ring galaxy: a near-perfect ring of young blue stars around a round yellow core with a dark gap between.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "hoags-object.webp",
+   "thumbRect": [
+    0.37549,
+    0.16732,
+    0.12402,
+    0.16536
+   ],
+   "frame": {
+    "fovArcmin": [
+     1.26,
+     1.23
+    ],
+    "centreRaDeg": 229.31064,
+    "centreDecDeg": 21.58555,
+    "northAngleDeg": -19.3,
+    "texW": 1521,
+    "texH": 1489,
+    "detailPx": 1521,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NASA / ESA and The Hubble Heritage Team ( STScI / AURA )",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/opo0221a/",
+    "colourNote": "near-natural colour (B, V, I)"
+   }
+  }
+ ],
+ "milkyWay": {
+  "centreRaDeg": 266.41683,
+  "centreDecDeg": -29.0078,
+  "centreDistanceLy": 26670,
+  "poleRaDeg": 192.85948,
+  "poleDecDeg": 27.12825,
+  "sunAngleDeg": -90.016,
+  "spanLy": 180762,
+  "image": "milky-way.jpg",
+  "thumbRect": [
+   0.50049,
+   0.00065,
+   0.12402,
+   0.16536
+  ],
+  "detailPx": 4096,
+  "extent": 0.769,
+  "photo": {
+   "credit": "NASA/JPL-Caltech/R. Hurt (SSC/Caltech)",
+   "licence": "Public domain (NASA)",
+   "pageUrl": "https://science.nasa.gov/photojournal/our-milky-way-gets-a-makeover-artist-concept",
+   "colourNote": "artist's concept based on survey data"
+  }
+ }
+}

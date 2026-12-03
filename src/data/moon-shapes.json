@@ -1,0 +1,82 @@
+{
+  "phobos": {
+    "file": "shapes/phobos.png",
+    "minKm": 8.194,
+    "maxKm": 13.932,
+    "meanKm": 11.108,
+    "source": "PHOBOS_K275_DLR_V02.OBJ, export of the SPICE shape kernel (NAIF, Mars Express archive): https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/dsk/PHOBOS_K275_DLR_V02.OBJ",
+    "credit": "Phobos shape: Willner, Shi & Oberst (2014), DLR / ESA Mars Express HRSC; via NASA NAIF / ESA SPICE Service"
+  },
+  "deimos": {
+    "file": "shapes/deimos.png",
+    "minKm": 3.583,
+    "maxKm": 8.691,
+    "meanKm": 6.232,
+    "source": "DEIMOS_K005_THO_V02.OBJ, export of the SPICE shape kernel (NAIF, Mars Express archive): https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/dsk/DEIMOS_K005_THO_V02.OBJ",
+    "credit": "Deimos shape: P. C. Thomas (Cornell), Viking Orbiter images, NASA PDS; via ESA SPICE Service / NASA NAIF"
+  },
+  "amalthea": {
+    "file": "shapes/amalthea.png",
+    "minKm": 51.842,
+    "maxKm": 148.681,
+    "meanKm": 81.859,
+    "source": "j5amalthea.tab, Stooke Small Body Shape Models V2.0 (NASA PDS EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0), Internet Archive copy: https://web.archive.org/web/20240810104733id_/https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0.zip",
+    "credit": "Amalthea shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)"
+  },
+  "thebe": {
+    "file": "shapes/thebe.png",
+    "minKm": 33.758,
+    "maxKm": 56.865,
+    "meanKm": 45.61,
+    "source": "j14thebe.tab, Stooke Small Body Shape Models V2.0 (NASA PDS EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0), Internet Archive copy: https://web.archive.org/web/20240810104733id_/https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0.zip",
+    "credit": "Thebe shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)"
+  },
+  "hyperion": {
+    "file": "shapes/hyperion.png",
+    "minKm": 93.863,
+    "maxKm": 184.573,
+    "meanKm": 136.253,
+    "source": "hyperion.cmod (Celestia project, CC0), made from the NASA PDS Cassini model: https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/master/models/hyperion.cmod",
+    "credit": "Hyperion shape: P. Thomas, J. Joseph & T. Ansty, Saturn Small Moon Shape Models V1.0, NASA Planetary Data System (2018), doi:10.26033/ewy3-jy61; mesh via the Celestia project (CC0)"
+  },
+  "janus": {
+    "file": "shapes/janus.png",
+    "minKm": 69.305,
+    "maxKm": 111.347,
+    "meanKm": 89.097,
+    "source": "s10janus.tab, Stooke Small Body Shape Models V2.0 (NASA PDS EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0), Internet Archive copy: https://web.archive.org/web/20240810104733id_/https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0.zip",
+    "credit": "Janus shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)"
+  },
+  "epimetheus": {
+    "file": "shapes/epimetheus.png",
+    "minKm": 42.715,
+    "maxKm": 79.42,
+    "meanKm": 57.506,
+    "source": "s11epimetheus.tab, Stooke Small Body Shape Models V2.0 (NASA PDS EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0), Internet Archive copy: https://web.archive.org/web/20240810104733id_/https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0.zip",
+    "credit": "Epimetheus shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)"
+  },
+  "prometheus": {
+    "file": "shapes/prometheus.png",
+    "minKm": 28.268,
+    "maxKm": 75.16,
+    "meanKm": 45.3,
+    "source": "s16prometheus.tab, Stooke Small Body Shape Models V2.0 (NASA PDS EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0), Internet Archive copy: https://web.archive.org/web/20240810104733id_/https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0.zip",
+    "credit": "Prometheus shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)"
+  },
+  "pandora": {
+    "file": "shapes/pandora.png",
+    "minKm": 31.491,
+    "maxKm": 57.705,
+    "meanKm": 42.01,
+    "source": "s17pandora.tab, Stooke Small Body Shape Models V2.0 (NASA PDS EAR-A-5-DDR-STOOKE-SHAPE-MODELS-V2.0), Internet Archive copy: https://web.archive.org/web/20240810104733id_/https://sbnarchive.psi.edu/pds3/non_mission/EAR_A_5_DDR_STOOKE_SHAPE_MODELS_V2_0.zip",
+    "credit": "Pandora shape: P. Stooke, Stooke Small Body Shape Models V2.0, NASA Planetary Data System (2016)"
+  },
+  "phoebe": {
+    "file": "shapes/phoebe.png",
+    "minKm": 93.138,
+    "maxKm": 122.175,
+    "meanKm": 106.568,
+    "source": "phoebe_quad128q.tab from the Gaskell Phoebe Shape Model bundle (NASA PDS), Internet Archive copy: https://web.archive.org/web/20240728111318id_/https://sbnarchive.psi.edu/pds4/non_mission/gaskell.phoebe.shape-model.zip",
+    "credit": "Phoebe shape: R. W. Gaskell, Gaskell Phoebe Shape Model V2.0, NASA Planetary Data System (2013); Cassini ISS"
+  }
+}

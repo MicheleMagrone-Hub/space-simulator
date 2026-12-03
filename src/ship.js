@@ -5,6 +5,7 @@
 // co-moves with whatever it is near (planets move at tens of km/s) and keeps
 // full double precision at any distance.
 import * as THREE from 'three';
+import { typingInField } from './format.js';
 
 const AXIS_X = new THREE.Vector3(1, 0, 0);
 const AXIS_Y = new THREE.Vector3(0, 1, 0);
@@ -18,7 +19,10 @@ const tmpB = new THREE.Vector3();
 const tmpC = new THREE.Vector3();
 
 export const MIN_SPEED = 1; // km/s
-export const MAX_SPEED = 1e12; // km/s (about 3.3 million times light speed)
+// Top of the manual speed range: about 100,000 light-years per second.
+// Nebulae are tens to hundreds of light-years across and galaxies a hundred
+// thousand, so anything less would take minutes to fly round one.
+export const MAX_SPEED = 1e18; // km/s
 
 // Supercruise-style trip. Speed is proportional to the distance from the
 // nearer end (so the destination grows steadily instead of popping up), and
@@ -29,12 +33,75 @@ export const MAX_SPEED = 1e12; // km/s (about 3.3 million times light speed)
 // Squaring the leg time does two things: the speed is zero at both ends (smooth
 // start and stop), and most of each leg's time is spent near the body, so the
 // final approach is a long, visible deceleration rather than a sudden halt.
-function ease(s) {
+function easeDepart(s) {
   return s * s;
 }
+// The arrival is given extra time. Its last stretch (s below ARRIVE_KNEE, where
+// the destination visibly grows) runs at about half the pace of a plain s*s
+// curve; the far part, where there is nothing to see, is hurried through to
+// make up for it.
+const ARRIVE_SLOW = 0.52;
+const ARRIVE_KNEE = 0.72;
+const ARRIVE_RUSH = (1 - ARRIVE_SLOW) / (1 - ARRIVE_KNEE) ** 3;
+function easeArrive(s) {
+  const over = Math.max(0, s - ARRIVE_KNEE);
+  return ARRIVE_SLOW * s * s + ARRIVE_RUSH * over * over * over;
+}
+// Slopes of the two curves where the legs meet (s = 1); time is shared between
+// the legs in proportion to them so the speed does not jump at the hand-over.
+const DEPART_SLOPE = 2;
+const ARRIVE_SLOPE = 2 * ARRIVE_SLOW + (3 * (1 - ARRIVE_SLOW)) / (1 - ARRIVE_KNEE);
+
 function travelProfile(tau, k1, k2, tauM) {
-  if (tau < tauM) return (0.5 * Math.expm1(k1 * ease(tau / tauM))) / Math.expm1(k1);
-  return 1 - (0.5 * Math.expm1(k2 * ease((1 - tau) / (1 - tauM)))) / Math.expm1(k2);
+  if (tau < tauM) return (0.5 * Math.expm1(k1 * easeDepart(tau / tauM))) / Math.expm1(k1);
+  return 1 - (0.5 * Math.expm1(k2 * easeArrive((1 - tau) / (1 - tauM)))) / Math.expm1(k2);
+}
+
+// Trips end at the SAME distance from every star, and at the same (smaller)
+// distance from every planet or moon, so their true sizes can be compared at a
+// glance: a red dwarf is a small disc, a giant fills the view. Two limits keep
+// that sensible: never closer than MIN_ARRIVE_RADII (so you do not end up
+// inside something huge), never farther than MAX_ARRIVE_RADII (so a tiny moon
+// is still a visible disc and not a lost speck).
+const STAR_ARRIVE_KM = 5 * 695700; // five solar radii
+const BODY_ARRIVE_KM = 40000;
+const MIN_ARRIVE_RADII = 2.6;
+const MAX_ARRIVE_RADII = 60;
+
+/** Distance from a body's centre at which a trip to it ends, in km. */
+// Screen pixels per radian at the centre of the view; main.js keeps it current.
+let viewPxPerRad = 1000;
+let viewAspect = 16 / 9;
+let viewTanHalf = Math.tan((55 * Math.PI) / 360); // half the vertical field of view
+export function setViewScale(pxPerRad, aspect, tanHalfFov) {
+  if (pxPerRad > 0) viewPxPerRad = pxPerRad;
+  if (aspect > 0) viewAspect = aspect;
+  if (tanHalfFov > 0) viewTanHalf = tanHalfFov;
+}
+
+export function arrivalDistance(body) {
+  if (body.photo) {
+    // A photograph: stop where the whole picture fits in the view with a
+    // margin, and no closer than where one pixel of it would cover more than
+    // one pixel of the screen (so it is never blown up into a blur).
+    const room = 0.84 * viewTanHalf;
+    const fits = Math.max(body.photoH / (2 * room), body.photoW / (2 * room * viewAspect));
+    const sharp = body.photoPx ? (body.photoW * viewPxPerRad) / body.photoPx : 0;
+    return Math.max(fits, sharp);
+  }
+  if (body.cloud) {
+    // Far enough to take in the whole of the cloud that is actually drawn.
+    const whole = body.radius * (body.arrive ?? 1.7) * (body.pictureExtent ?? 1);
+    if (!body.detailPx) return whole;
+    // Stop where one pixel of the photograph covers no more than one pixel of
+    // the screen, so the picture is never blown up into a blur: closer for a
+    // sharp photograph or a small window, farther for a coarse one.
+    const sharp = body.radius * ((body.pictureReach ?? 0.3) + (2 * viewPxPerRad) / body.detailPx);
+    return Math.max(whole, sharp);
+  }
+  const standard = body.kind === 'star' ? STAR_ARRIVE_KM : BODY_ARRIVE_KM;
+  const nearest = body.radius * (body.minArrive ?? MIN_ARRIVE_RADII);
+  return Math.max(nearest, Math.min(standard, body.radius * MAX_ARRIVE_RADII));
 }
 
 export class Ship {
@@ -89,7 +156,10 @@ export class Ship {
     this.worldPos(tmpA);
     const dir = tmpB.copy(body.pos).sub(tmpA);
     if (dir.lengthSq() < 1e-6) return;
-    const up = tmpC.copy(AXIS_Y).applyQuaternion(this.quat);
+    // Towards a photograph the ship also rolls until the picture's top is up:
+    // it arrives the right way round, and fits the view as arrivalDistance()
+    // assumes. Towards anything else it keeps the roll it has.
+    const up = body.photo ? tmpC.copy(body.photoUp) : tmpC.copy(AXIS_Y).applyQuaternion(this.quat);
     tmpM.lookAt(ORIGIN, dir.normalize(), up);
     tmpQ.setFromRotationMatrix(tmpM);
     const remaining = this.quat.angleTo(tmpQ);
@@ -124,6 +194,12 @@ export class Ship {
     const arrive = new THREE.Vector3();
     if (sunDir.lengthSq() < 1) {
       arrive.copy(dirShip);
+    } else if (body.cloud) {
+      // A nebula's or galaxy's photograph was taken from the Sun's side: arrive
+      // there, facing it squarely, where the picture is at its best. (Flying
+      // through it on the way is harmless.) From there you can fly round it by
+      // hand. Our own galaxy has no such side: it names its own.
+      arrive.copy(body.arriveDir ?? sunDir).normalize();
     } else {
       sunDir.normalize();
       // Lean well towards the Sun so you arrive looking at the day side.
@@ -136,7 +212,7 @@ export class Ship {
       }
       arrive.normalize();
     }
-    const A = arrive.multiplyScalar(body.radius * (body.arrive ?? 3.2));
+    const A = arrive.multiplyScalar(arrivalDistance(body));
     const D = A.distanceTo(S);
     if (D < 1) return;
     const h1 = A.length() - body.radius;
@@ -145,7 +221,7 @@ export class Ship {
     // which keeps the speed continuous at the hand-over.
     const k1 = THREE.MathUtils.clamp(Math.log(D / (2 * Math.max(1, h0))), 2, 30);
     const k2 = THREE.MathUtils.clamp(Math.log(D / (2 * Math.max(1, h1))), 2, 30);
-    const tauM = k1 / (k1 + k2);
+    const tauM = (k1 * DEPART_SLOPE) / (k1 * DEPART_SLOPE + k2 * ARRIVE_SLOPE);
     this.auto = { body, S, A, D, k1, k2, tauM, t: 0, T: this.travelTime, lookLock: true };
   }
 
@@ -158,6 +234,7 @@ export class Ship {
     let best = Infinity;
     let nearest = null;
     for (const b of this.bodies) {
+      if (b.cloud) continue; // a cloud you can fly into, not a surface
       const h = tmpA.distanceTo(b.pos) - b.radius;
       if (h < best) { best = h; nearest = b; }
     }
@@ -171,9 +248,13 @@ export class Ship {
     let bestR = Infinity;
     for (const b of this.bodies) {
       if (!Number.isFinite(b.frameRadius)) continue;
-      if (b.frameRadius < bestR && tmpA.distanceTo(b.pos) < b.frameRadius) {
+      // A body carries the ship along within its frame, and that frame must
+      // reach the place where trips to the body end, or the ship would arrive,
+      // be handed back to the planet, and watch the moon fly off.
+      const reach = Math.max(b.frameRadius, 1.5 * arrivalDistance(b));
+      if (reach < bestR && tmpA.distanceTo(b.pos) < reach) {
         best = b;
-        bestR = b.frameRadius;
+        bestR = reach;
       }
     }
     this.setRef(best);
@@ -182,6 +263,7 @@ export class Ship {
   _resolveCollisions() {
     this.worldPos(tmpA);
     for (const b of this.bodies) {
+      if (b.cloud) continue;
       const d = tmpB.copy(tmpA).sub(b.pos);
       const minR = b.radius * 1.06;
       const len = d.length();
@@ -221,15 +303,19 @@ export class Ship {
       (k.has('KeyR') ? 1 : 0) - (k.has('KeyF') ? 1 : 0),
       (k.has('KeyS') ? 1 : 0) - (k.has('KeyW') ? 1 : 0),
     );
-    if (this.inputLocked) move.set(0, 0, 0);
-    const roll = this.inputLocked ? 0 : (k.has('KeyQ') ? 1 : 0) - (k.has('KeyE') ? 1 : 0);
+    const hold = this.inputLocked || this.suspended; // the drive is flying, or the map is open
+    if (hold) move.set(0, 0, 0);
+    const roll = hold ? 0 : (k.has('KeyQ') ? 1 : 0) - (k.has('KeyE') ? 1 : 0);
     if (roll) this.quat.multiply(tmpQ.setFromAxisAngle(AXIS_Z, roll * dt * 0.9)).normalize();
 
     // Top speed shrinks close to a body so you can never slam into it.
     const limit = Math.max(this.altitude * 1.2, 0.5);
     const speed = Math.min(this.maxSpeed, limit);
     if (move.lengthSq() > 0) move.normalize().applyQuaternion(this.quat).multiplyScalar(speed);
+    const coasting = move.lengthSq() === 0;
     this.vel.lerp(move, 1 - Math.exp(-dt * 6));
+    // With no key held, come to a dead stop rather than creeping on for ever.
+    if (coasting && this.vel.length() < speed * 0.002) this.vel.set(0, 0, 0);
     if (this.vel.length() > limit) this.vel.setLength(limit);
     this.offset.addScaledVector(this.vel, dt);
   }
@@ -238,11 +324,25 @@ export class Ship {
     const a = this.auto;
     a.t += dt;
     const tau = Math.min(1, a.t / a.T);
-    this.offset.lerpVectors(a.S, a.A, travelProfile(tau, a.k1, a.k2, a.tauM));
+    if (tau < a.tauM) {
+      this.offset.lerpVectors(a.S, a.A, travelProfile(tau, a.k1, a.k2, a.tauM));
+    } else {
+      // The second half is measured back from the destination. Worked out from
+      // the start it would be "1 minus a tiny number" times a distance that can
+      // be millions of light-years, and the last thousands of kilometres would
+      // be lost in rounding.
+      const left = (0.5 * Math.expm1(a.k2 * easeArrive((1 - tau) / (1 - a.tauM)))) / Math.expm1(a.k2);
+      this.offset.lerpVectors(a.A, a.S, left);
+    }
     if (a.lookLock) this.lookAtBody(a.body, 1 - Math.exp(-dt * 5));
     if (tau >= 1) {
       this.auto = null;
       this.vel.set(0, 0, 0);
+      window.countEvent?.('arrived at', a.body.name); // anonymous visit log, if one is set up (index.html)
+      // A nebula is light-years across, a galaxy far more: arrive with a manual
+      // speed that suits it (about four seconds to cover its radius), ready to
+      // fly round and in.
+      if (a.body.cloud) this.setMaxSpeed(a.body.radius * 0.25);
       // Keep turning after arrival until the body is centred in view.
       this.settle = a.lookLock ? a.body : null;
     }
@@ -256,14 +356,23 @@ export class Ship {
   _bindInput(canvas) {
     const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyR', 'KeyF', 'KeyQ', 'KeyE']);
     window.addEventListener('keydown', (e) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+      if (typingInField(e)) return;
       if (moveKeys.has(e.code)) {
         this.keys.add(e.code);
         this.settle = null;
       }
     });
     window.addEventListener('keyup', (e) => this.keys.delete(e.code));
-    window.addEventListener('blur', () => this.keys.clear());
+    // A key's "released" event never arrives if something steals the keyboard
+    // while it is held (the right-click menu, another window or tab), and the
+    // ship would then keep moving on its own. Let go of every key in those cases.
+    const releaseAll = () => this.keys.clear();
+    window.addEventListener('blur', releaseAll);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
+    window.addEventListener('contextmenu', (e) => {
+      releaseAll();
+      if (e.target === canvas) e.preventDefault(); // no browser menu over the 3D view
+    });
 
     let dragging = false;
     canvas.addEventListener('pointerdown', (e) => {

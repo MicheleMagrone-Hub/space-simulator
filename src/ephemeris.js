@@ -92,7 +92,8 @@ export function updateEphemeris(bodies, byId, date) {
   }
   for (const b of bodies) {
     if (b.ae || !b.parent) continue;
-    // Tidally locked moon: longitude 0 faces the parent. The pole is the orbit
+    // Tidally locked moon (unless it has a spin of its own, below): longitude 0
+    // faces the parent. The pole is the orbit
     // normal when known (IAU "north" = the side north of the ecliptic, except
     // for the Pluto system, which uses the spin direction), else the parent's pole.
     const parent = byId[b.parent];
@@ -102,8 +103,27 @@ export function updateEphemeris(bodies, byId, date) {
     } else {
       nS.copy(parent.north);
     }
-    pS.copy(parent.pos).sub(b.pos);
-    pS.addScaledVector(nS, -pS.dot(nS)).normalize();
+    if (b.pole) {
+      // A measured spin axis (right ascension, declination in degrees).
+      const ra = b.pole[0] * DEG;
+      const dec = b.pole[1] * DEG;
+      eqjToScene(Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec), nS).normalize();
+    }
+    if (b.spinHours) {
+      // Not tidally locked (distant or tumbling moons): it turns on its axis at
+      // its own rate, whatever its orbit does. The rate and the axis are real;
+      // which face points where at a given moment is not tracked.
+      m.set(0, 1, 0);
+      if (Math.abs(nS.y) > 0.99) m.set(1, 0, 0);
+      pS.crossVectors(m, nS).normalize(); // a fixed direction in the body's equator
+      m.crossVectors(nS, pS); // a quarter-turn ahead of it, anticlockwise seen from the north
+      const turns = ((jd - 2451545.0) * 24) / b.spinHours;
+      const angle = (turns - Math.floor(turns)) * 2 * Math.PI;
+      pS.multiplyScalar(Math.cos(angle)).addScaledVector(m, Math.sin(angle)).normalize();
+    } else {
+      pS.copy(parent.pos).sub(b.pos);
+      pS.addScaledVector(nS, -pS.dot(nS)).normalize();
+    }
     setOrientation(b, nS, pS);
   }
 }

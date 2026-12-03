@@ -1,0 +1,1686 @@
+[
+ {
+  "id": "barnard-68",
+  "name": "Barnard 68",
+  "catalog": [
+   "B68",
+   "LDN 57"
+  ],
+  "type": "dark",
+  "raDeg": 260.6592,
+  "decDeg": -23.8261,
+  "distanceLy": 408,
+  "distanceUncertaintyLy": null,
+  "sizeLy": 0.5,
+  "image": "barnard-68.webp",
+  "thumbRect": [
+   0.87549,
+   0.00078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    6.83,
+    6.83
+   ],
+   "centreRaDeg": 260.6643,
+   "centreDecDeg": -23.83277,
+   "northAngleDeg": 0.09999999999999432,
+   "texW": 4096,
+   "texH": 4096,
+   "detailPx": 4096,
+   "dark": true,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso0102a/",
+   "colourNote": "natural colour (B, V, I)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "pleiades",
+  "name": "Pleiades reflection nebulosity",
+  "catalog": [
+   "M45",
+   "Melotte 22",
+   "NGC 1435 (Merope Nebula)"
+  ],
+  "type": "reflection",
+  "raDeg": 56.6008,
+  "decDeg": 24.1139,
+  "distanceLy": 441,
+  "distanceUncertaintyLy": 1,
+  "sizeLy": 14.0,
+  "image": "pleiades.webp",
+  "thumbRect": [
+   0.12549,
+   0.40078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    68.68,
+    50.13
+   ],
+   "centreRaDeg": 56.58136,
+   "centreDecDeg": 24.10044,
+   "northAngleDeg": 90.69999999999999,
+   "texW": 4000,
+   "texH": 2920,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.213
+  },
+  "photo": {
+   "credit": "NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-m45/",
+   "colourNote": "natural colour (B, V, I)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "rho-oph",
+  "name": "Rho Ophiuchi Nebula",
+  "catalog": [
+   "IC 4604"
+  ],
+  "type": "reflection",
+  "raDeg": 246.3799,
+  "decDeg": -23.4366,
+  "distanceLy": 451,
+  "distanceUncertaintyLy": 8,
+  "sizeLy": 7.9,
+  "image": "rho-oph.webp",
+  "thumbRect": [
+   0.62549,
+   0.40078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    157.67,
+    157.67
+   ],
+   "centreRaDeg": 246.77679,
+   "centreDecDeg": -24.6963,
+   "northAngleDeg": -1.0,
+   "texW": 4096,
+   "texH": 4096,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO/Digitized Sky Survey 2 Acknowledgement: Davide De Martin",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1604d/",
+   "colourNote": "approximate natural colour from DSS2 plates",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "pipe",
+  "name": "Pipe Nebula",
+  "catalog": [
+   "Barnard 59",
+   "Barnard 65-67",
+   "Barnard 78"
+  ],
+  "type": "dark",
+  "raDeg": 262.5,
+  "decDeg": -25.0,
+  "distanceLy": 587,
+  "distanceUncertaintyLy": 36,
+  "sizeLy": 41.0,
+  "image": "pipe.webp",
+  "thumbRect": [
+   0.75049,
+   0.00078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    264.0,
+    174.504
+   ],
+   "centreRaDeg": 262.5,
+   "centreDecDeg": -25.0,
+   "northAngleDeg": 0.0,
+   "texW": 3000,
+   "texH": 1983,
+   "detailPx": 3000,
+   "dark": true,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO/ Y. Beletsky",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/yb/",
+   "colourNote": "natural colour (wide-field photograph)",
+   "placement": "assumed"
+  }
+ },
+ {
+  "id": "coalsack",
+  "name": "Coalsack Nebula",
+  "catalog": [
+   "Caldwell 99"
+  ],
+  "type": "dark",
+  "raDeg": 187.829,
+  "decDeg": -63.743,
+  "distanceLy": 613,
+  "distanceUncertaintyLy": 39,
+  "sizeLy": 75.0,
+  "image": "coalsack.webp",
+  "thumbRect": [
+   0.62549,
+   0.00078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    1473.79,
+    978.17
+   ],
+   "centreRaDeg": 187.00783,
+   "centreDecDeg": -64.89847,
+   "northAngleDeg": -73.4,
+   "texW": 3500,
+   "texH": 2323,
+   "detailPx": 3500,
+   "dark": true,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO/ Y. Beletsky",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/yb_southern_cross_cc/",
+   "colourNote": "natural colour (wide-field photograph)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "helix",
+  "name": "Helix Nebula",
+  "catalog": [
+   "NGC 7293",
+   "Caldwell 63"
+  ],
+  "type": "planetary",
+  "raDeg": 337.4106059,
+  "decDeg": -20.837152,
+  "distanceLy": 652,
+  "distanceUncertaintyLy": 10,
+  "sizeLy": 3.1,
+  "image": "helix.webp",
+  "thumbRect": [
+   0.87549,
+   0.40078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    28.02,
+    25.94
+   ],
+   "centreRaDeg": 337.41029,
+   "centreDecDeg": -20.82514,
+   "northAngleDeg": -0.09999999999999432,
+   "texW": 4096,
+   "texH": 3792,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 0.102
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso0907a/",
+   "colourNote": "natural colour (B, V, R + narrowband)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "witch-head",
+  "name": "Witch Head Nebula",
+  "catalog": [
+   "IC 2118",
+   "NGC 1909"
+  ],
+  "type": "reflection",
+  "raDeg": 76.231,
+  "decDeg": -7.2656,
+  "distanceLy": 923,
+  "distanceUncertaintyLy": 88,
+  "sizeLy": 48.0,
+  "image": "witch-head.webp",
+  "thumbRect": [
+   0.25049,
+   0.40078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    88.01,
+    130.82
+   ],
+   "centreRaDeg": 76.3378,
+   "centreDecDeg": -6.97831,
+   "northAngleDeg": -167.5,
+   "texW": 967,
+   "texH": 1437,
+   "detailPx": 967,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "KPNO/NOIRLab/NSF/AURA/Fred Calvert/Adam Block",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-ic2118calvert/",
+   "colourNote": "natural colour (RGB)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "vela",
+  "name": "Vela Supernova Remnant",
+  "catalog": [
+   "SNR G263.9-03.3"
+  ],
+  "type": "remnant",
+  "raDeg": 128.5,
+  "decDeg": -45.83,
+  "distanceLy": 936,
+  "distanceUncertaintyLy": 59,
+  "sizeLy": 69.0,
+  "image": "vela.webp",
+  "thumbRect": [
+   0.12549,
+   0.00078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    215.55,
+    145.46
+   ],
+   "centreRaDeg": 127.31425,
+   "centreDecDeg": -44.28692,
+   "northAngleDeg": -1.5,
+   "texW": 3912,
+   "texH": 2640,
+   "detailPx": 3912,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO/J. Pérez",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/velasnrlasilla/",
+   "colourNote": "natural colour (amateur astrophotograph, filters not stated)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "iris",
+  "name": "Iris Nebula",
+  "catalog": [
+   "NGC 7023",
+   "Caldwell 4"
+  ],
+  "type": "reflection",
+  "raDeg": 315.4037,
+  "decDeg": 68.1633,
+  "distanceLy": 1093,
+  "distanceUncertaintyLy": 36,
+  "sizeLy": 5.7,
+  "image": "iris.webp",
+  "thumbRect": [
+   0.50049,
+   0.40078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    24.0,
+    22.19
+   ],
+   "centreRaDeg": 315.36771,
+   "centreDecDeg": 68.12117,
+   "northAngleDeg": -29.80000000000001,
+   "texW": 4000,
+   "texH": 3674,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.711
+  },
+  "photo": {
+   "credit": "T.A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/ NSF /AURA",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-ngc7023/",
+   "colourNote": "natural colour (B, V, ...)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "dumbbell",
+  "name": "Dumbbell Nebula",
+  "catalog": [
+   "M27",
+   "NGC 6853"
+  ],
+  "type": "planetary",
+  "raDeg": 299.9015133,
+  "decDeg": 22.7211977,
+  "distanceLy": 1215,
+  "distanceUncertaintyLy": 20,
+  "sizeLy": 2.8,
+  "image": "dumbbell.webp",
+  "thumbRect": [
+   0.00049,
+   0.20078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    20.62,
+    17.32
+   ],
+   "centreRaDeg": 299.90621,
+   "centreDecDeg": 22.72164,
+   "northAngleDeg": -90.0,
+   "texW": 4000,
+   "texH": 3360,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.0
+  },
+  "photo": {
+   "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/ NSF /AURA)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-m27-kpno-mayall-4-m/",
+   "colourNote": "narrowband false colour (O III, S II, H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "orion",
+  "name": "Orion Nebula",
+  "catalog": [
+   "M42",
+   "NGC 1976"
+  ],
+  "type": "emission",
+  "raDeg": 83.8201,
+  "decDeg": -5.3876,
+  "distanceLy": 1265,
+  "distanceUncertaintyLy": 16,
+  "sizeLy": 33.0,
+  "image": "orion.webp",
+  "thumbRect": [
+   0.00049,
+   0.80078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    59.95,
+    46.56
+   ],
+   "centreRaDeg": 83.78442,
+   "centreDecDeg": -5.4787,
+   "northAngleDeg": -0.19999999999998863,
+   "texW": 4096,
+   "texH": 3181,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 0.673
+  },
+  "photo": {
+   "credit": "ESO/G. Beccari",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1723a/",
+   "colourNote": "near-natural colour (g, r + H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "m78",
+  "name": "Messier 78",
+  "catalog": [
+   "M78",
+   "NGC 2068"
+  ],
+  "type": "reflection",
+  "raDeg": 86.6908,
+  "decDeg": 0.0792,
+  "distanceLy": 1265,
+  "distanceUncertaintyLy": 33,
+  "sizeLy": 2.9,
+  "image": "m78.webp",
+  "thumbRect": [
+   0.37549,
+   0.40078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    34.43,
+    33.36
+   ],
+   "centreRaDeg": 86.67298,
+   "centreDecDeg": 0.09467,
+   "northAngleDeg": 1.5999999999999943,
+   "texW": 4000,
+   "texH": 3876,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.7
+  },
+  "photo": {
+   "credit": "ESO/Igor Chekalin",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1105a/",
+   "colourNote": "natural colour (B, V, R)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "flame",
+  "name": "Flame Nebula",
+  "catalog": [
+   "NGC 2024"
+  ],
+  "type": "emission",
+  "raDeg": 85.429,
+  "decDeg": -1.842,
+  "distanceLy": 1370,
+  "distanceUncertaintyLy": null,
+  "sizeLy": 12.0,
+  "image": "flame.webp",
+  "thumbRect": [
+   0.50049,
+   0.60078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    84.4,
+    57.5
+   ],
+   "centreRaDeg": 85.34,
+   "centreDecDeg": -2.199,
+   "northAngleDeg": -82.0,
+   "texW": 4096,
+   "texH": 2789,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "Gianni.lacroce (Wikimedia Commons)",
+   "licence": "CC BY-SA 4.0",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Horsehead_Nebula_and_Flame_Nebula.jpg",
+   "colourNote": "natural colour (amateur RGB, likely with H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "horsehead",
+  "name": "Horsehead Nebula",
+  "catalog": [
+   "Barnard 33",
+   "in IC 434"
+  ],
+  "type": "dark",
+  "raDeg": 85.2458,
+  "decDeg": -2.4583,
+  "distanceLy": 1380,
+  "distanceUncertaintyLy": 68,
+  "sizeLy": 2.4,
+  "image": "horsehead.webp",
+  "thumbRect": [
+   0.50049,
+   0.00078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    6.53,
+    6.72
+   ],
+   "centreRaDeg": 85.25487,
+   "centreDecDeg": -2.44979,
+   "northAngleDeg": -89.9,
+   "texW": 3980,
+   "texH": 4096,
+   "detailPx": 3980,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso0202a/",
+   "colourNote": "natural colour (B, V, R)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "california",
+  "name": "California Nebula",
+  "catalog": [
+   "NGC 1499",
+   "Sh2-220"
+  ],
+  "type": "emission",
+  "raDeg": 60.825,
+  "decDeg": 36.422,
+  "distanceLy": 1533,
+  "distanceUncertaintyLy": 78,
+  "sizeLy": 71.0,
+  "image": "california.webp",
+  "thumbRect": [
+   0.62549,
+   0.60078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    102.12,
+    151.86
+   ],
+   "centreRaDeg": 60.2287,
+   "centreDecDeg": 36.38454,
+   "northAngleDeg": -56.7,
+   "texW": 1172,
+   "texH": 1743,
+   "detailPx": 1172,
+   "dark": false,
+   "edgeLight": 0.295
+  },
+  "photo": {
+   "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-n1499block/",
+   "colourNote": "natural colour (RGB)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "veil",
+  "name": "Veil Nebula / Cygnus Loop",
+  "catalog": [
+   "NGC 6960",
+   "NGC 6992",
+   "NGC 6995",
+   "IC 1340"
+  ],
+  "type": "remnant",
+  "raDeg": 312.75,
+  "decDeg": 30.67,
+  "distanceLy": 2365,
+  "distanceUncertaintyLy": 49,
+  "sizeLy": 158.0,
+  "image": "veil.webp",
+  "thumbRect": [
+   0.00049,
+   0.00078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    173.1,
+    173.97
+   ],
+   "centreRaDeg": 312.91076,
+   "centreDecDeg": 31.03689,
+   "northAngleDeg": 0.5999999999999943,
+   "texW": 3980,
+   "texH": 4000,
+   "detailPx": 3980,
+   "dark": false,
+   "edgeLight": 0.418
+  },
+  "photo": {
+   "credit": "T.A. Rector (University of Alaska Anchorage) and WIYN/NOIRLab/ NSF /AURA",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao1209a/",
+   "colourNote": "narrowband false colour (O III, S II, H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "southern-ring",
+  "name": "Southern Ring Nebula",
+  "catalog": [
+   "NGC 3132",
+   "Eight-Burst Nebula"
+  ],
+  "type": "planetary",
+  "raDeg": 151.7573568,
+  "decDeg": -40.4364251,
+  "distanceLy": 2459,
+  "distanceUncertaintyLy": 55,
+  "sizeLy": 1.0,
+  "image": "southern-ring.webp",
+  "thumbRect": [
+   0.50049,
+   0.20078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    6.35,
+    4.8
+   ],
+   "centreRaDeg": 151.75511,
+   "centreDecDeg": -40.43998,
+   "northAngleDeg": 1.5999999999999943,
+   "texW": 4096,
+   "texH": 3097,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/ngc3132-cc/",
+   "colourNote": "visible light, filters not stated by ESO",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "ring",
+  "name": "Ring Nebula",
+  "catalog": [
+   "M57",
+   "NGC 6720"
+  ],
+  "type": "planetary",
+  "raDeg": 283.3962365,
+  "decDeg": 33.0291342,
+  "distanceLy": 2554,
+  "distanceUncertaintyLy": 101,
+  "sizeLy": 1.0,
+  "image": "ring.webp",
+  "thumbRect": [
+   0.75049,
+   0.40078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    2.1,
+    2.1
+   ],
+   "centreRaDeg": 283.39671,
+   "centreDecDeg": 33.02893,
+   "northAngleDeg": -11.699999999999989,
+   "texW": 3179,
+   "texH": 3179,
+   "detailPx": 3179,
+   "dark": false,
+   "edgeLight": 0.006
+  },
+  "photo": {
+   "credit": "NASA, ESA, and C. Robert O’Dell (Vanderbilt University).",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esahubble.org/images/heic1310a/",
+   "colourNote": "narrowband, close to natural (O III blue-green, H-alpha/N II red)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "north-america",
+  "name": "North America Nebula",
+  "catalog": [
+   "NGC 7000",
+   "Caldwell 20"
+  ],
+  "type": "emission",
+  "raDeg": 314.696,
+  "decDeg": 44.33,
+  "distanceLy": 2593,
+  "distanceUncertaintyLy": 82,
+  "sizeLy": 91.0,
+  "image": "north-america.webp",
+  "thumbRect": [
+   0.87549,
+   0.80078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    250.61,
+    171.37
+   ],
+   "centreRaDeg": 313.2498,
+   "centreDecDeg": 44.44611,
+   "northAngleDeg": 3.0,
+   "texW": 2758,
+   "texH": 1890,
+   "detailPx": 2758,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-n7000mosblock/",
+   "colourNote": "natural colour (RGB)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "owl",
+  "name": "Owl Nebula",
+  "catalog": [
+   "M97",
+   "NGC 3587"
+  ],
+  "type": "planetary",
+  "raDeg": 168.6988012,
+  "decDeg": 55.019023,
+  "distanceLy": 2794,
+  "distanceUncertaintyLy": 163,
+  "sizeLy": 2.8,
+  "image": "owl.webp",
+  "thumbRect": [
+   0.25049,
+   0.20078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    5.67,
+    4.59
+   ],
+   "centreRaDeg": 168.706,
+   "centreDecDeg": 55.00946,
+   "northAngleDeg": 25.099999999999994,
+   "texW": 2339,
+   "texH": 1894,
+   "detailPx": 2339,
+   "dark": false,
+   "edgeLight": 0.086
+  },
+  "photo": {
+   "credit": "International Gemini Observatory/NOIRLab/ NSF /AURA/Émilie Storer (Collège Charlemagne, QUE)/André-Nicolas Chené (HIA/NRCof Canada)/T. Rector (U.Alaska, Anchorage).",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/geminiann10008a/",
+   "colourNote": "near-natural colour (g, r, i + narrowband)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "elephant-trunk",
+  "name": "IC 1396 / Elephant's Trunk",
+  "catalog": [
+   "IC 1396",
+   "IC 1396A",
+   "Sh2-131"
+  ],
+  "type": "emission",
+  "raDeg": 324.745,
+  "decDeg": 57.5139,
+  "distanceLy": 2991,
+  "distanceUncertaintyLy": 10,
+  "sizeLy": 148.0,
+  "image": "elephant-trunk.webp",
+  "thumbRect": [
+   0.87549,
+   0.60078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    22.66,
+    22.63
+   ],
+   "centreRaDeg": 323.99397,
+   "centreDecDeg": 57.48061,
+   "northAngleDeg": 90.30000000000001,
+   "texW": 3200,
+   "texH": 3200,
+   "detailPx": 3200,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "WIYN/KPNO/NOIRLab/ NSF /AURA/T. A. Rector (University of Alaska Anchorage)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-ic1396/",
+   "colourNote": "near-natural colour (B, i + H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "butterfly",
+  "name": "Butterfly / Bug Nebula",
+  "catalog": [
+   "NGC 6302"
+  ],
+  "type": "planetary",
+  "raDeg": 258.4354,
+  "decDeg": -37.1031,
+  "distanceLy": 3816,
+  "distanceUncertaintyLy": 457,
+  "sizeLy": 2.2,
+  "image": "butterfly.webp",
+  "thumbRect": [
+   0.37549,
+   0.20078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    5.82,
+    4.03
+   ],
+   "centreRaDeg": 258.41604,
+   "centreDecDeg": -37.10158,
+   "northAngleDeg": 0.09999999999999432,
+   "texW": 2182,
+   "texH": 1512,
+   "detailPx": 2182,
+   "dark": false,
+   "edgeLight": 0.776
+  },
+  "photo": {
+   "credit": "International Gemini Observatory/NOIRLab/NSF/AURA Image Processing: J. Miller & M. Rodriguez (International Gemini Observatory/NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani (NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noirlab2530a/",
+   "colourNote": "narrowband (O III, H-alpha, ...)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "trifid",
+  "name": "Trifid Nebula",
+  "catalog": [
+   "M20",
+   "NGC 6514"
+  ],
+  "type": "emission",
+  "raDeg": 270.675,
+  "decDeg": -22.972,
+  "distanceLy": 4077,
+  "distanceUncertaintyLy": null,
+  "sizeLy": 33.0,
+  "image": "trifid.webp",
+  "thumbRect": [
+   0.50049,
+   0.80078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    24.9,
+    24.9
+   ],
+   "centreRaDeg": 270.59963,
+   "centreDecDeg": -23.02513,
+   "northAngleDeg": 12.400000000000006,
+   "texW": 4000,
+   "texH": 4000,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noirlab2521ah/",
+   "colourNote": "near-natural colour (u, g, r, i)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "lagoon",
+  "name": "Lagoon Nebula",
+  "catalog": [
+   "M8",
+   "NGC 6523",
+   "NGC 6530"
+  ],
+  "type": "emission",
+  "raDeg": 270.904,
+  "decDeg": -24.387,
+  "distanceLy": 4322,
+  "distanceUncertaintyLy": 369,
+  "sizeLy": 57.0,
+  "image": "lagoon.webp",
+  "thumbRect": [
+   0.12549,
+   0.80078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    58.12,
+    39.74
+   ],
+   "centreRaDeg": 271.0261,
+   "centreDecDeg": -24.26966,
+   "northAngleDeg": 0.09999999999999432,
+   "texW": 4096,
+   "texH": 2800,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 0.437
+  },
+  "photo": {
+   "credit": "ESO/VPHAS+ team",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1403a/",
+   "colourNote": "near-natural colour (u, g, r, i + H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "simeis-147",
+  "name": "Simeis 147 / Spaghetti Nebula",
+  "catalog": [
+   "Sh2-240",
+   "SNR G180.0-01.7"
+  ],
+  "type": "remnant",
+  "raDeg": 84.75,
+  "decDeg": 27.833333,
+  "distanceLy": 4468,
+  "distanceUncertaintyLy": 163,
+  "sizeLy": 234.0,
+  "image": "simeis-147.webp",
+  "thumbRect": [
+   0.37549,
+   0.00078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    509.6,
+    274.3
+   ],
+   "centreRaDeg": 83.63,
+   "centreDecDeg": 27.88,
+   "northAngleDeg": 0.0,
+   "texW": 4000,
+   "texH": 2153,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.864
+  },
+  "photo": {
+   "credit": "Rogelio Bernal Andreo (Wikimedia Commons)",
+   "licence": "CC BY-SA 3.0",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Simeis_147.jpg",
+   "colourNote": "natural colour with H-alpha enhancement (amateur)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "rosette",
+  "name": "Rosette Nebula",
+  "catalog": [
+   "NGC 2237",
+   "NGC 2238",
+   "NGC 2239",
+   "NGC 2246",
+   "NGC 2244"
+  ],
+  "type": "emission",
+  "raDeg": 97.65042,
+  "decDeg": 4.98072,
+  "distanceLy": 4856,
+  "distanceUncertaintyLy": 121,
+  "sizeLy": 113.0,
+  "image": "rosette.webp",
+  "thumbRect": [
+   0.75049,
+   0.80078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    94.75,
+    80.62
+   ],
+   "centreRaDeg": 98.04567,
+   "centreDecDeg": 4.91767,
+   "northAngleDeg": 0.0,
+   "texW": 4000,
+   "texH": 3403,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.729
+  },
+  "photo": {
+   "credit": "CTIO/NOIRLab/DOE/NSF/AURA Image Processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M. Zamani (NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noirlab2424a/",
+   "colourNote": "narrowband false colour (S II, O III, H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "cats-eye",
+  "name": "Cat's Eye Nebula",
+  "catalog": [
+   "NGC 6543"
+  ],
+  "type": "planetary",
+  "raDeg": 269.6391832,
+  "decDeg": 66.6329863,
+  "distanceLy": 5012,
+  "distanceUncertaintyLy": 561,
+  "sizeLy": 0.9,
+  "image": "cats-eye.webp",
+  "thumbRect": [
+   0.12549,
+   0.20078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    6.4,
+    6.4
+   ],
+   "centreRaDeg": 269.64025,
+   "centreDecDeg": 66.63346,
+   "northAngleDeg": 0.09999999999999432,
+   "texW": 2048,
+   "texH": 2048,
+   "detailPx": 2048,
+   "dark": false,
+   "edgeLight": 0.0
+  },
+  "photo": {
+   "credit": "Nordic Optical Telescope and Romano Corradi (Isaac Newton Group of Telescopes, Spain)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esahubble.org/images/heic0414b/",
+   "colourNote": "narrowband false colour (O III, N II)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "cats-paw",
+  "name": "Cat's Paw Nebula",
+  "catalog": [
+   "NGC 6334"
+  ],
+  "type": "emission",
+  "raDeg": 260.21842,
+  "decDeg": -36.13067,
+  "distanceLy": 5447,
+  "distanceUncertaintyLy": 261,
+  "sizeLy": 55.0,
+  "image": "cats-paw.webp",
+  "thumbRect": [
+   0.25049,
+   0.60078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    30.71,
+    31.91
+   ],
+   "centreRaDeg": 260.03809,
+   "centreDecDeg": -35.94854,
+   "northAngleDeg": 0.0,
+   "texW": 3851,
+   "texH": 4000,
+   "detailPx": 3851,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1003a/",
+   "colourNote": "natural colour (B, V, R + H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "lobster",
+  "name": "Lobster / War and Peace Nebula",
+  "catalog": [
+   "NGC 6357"
+  ],
+  "type": "emission",
+  "raDeg": 261.185,
+  "decDeg": -34.203,
+  "distanceLy": 5447,
+  "distanceUncertaintyLy": 261,
+  "sizeLy": 63.0,
+  "image": "lobster.webp",
+  "thumbRect": [
+   0.37549,
+   0.60078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    95.18,
+    78.91
+   ],
+   "centreRaDeg": 261.25225,
+   "centreDecDeg": -34.20764,
+   "northAngleDeg": 0.0,
+   "texW": 4000,
+   "texH": 3316,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.774
+  },
+  "photo": {
+   "credit": "CTIO/NOIRLab/DOE/NSF/AURA T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), J. Miller (Gemini Observatory/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noirlab2221a/",
+   "colourNote": "near-natural colour (g, i + H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "omega",
+  "name": "Omega / Swan Nebula",
+  "catalog": [
+   "M17",
+   "NGC 6618"
+  ],
+  "type": "emission",
+  "raDeg": 275.196,
+  "decDeg": -16.172,
+  "distanceLy": 5463,
+  "distanceUncertaintyLy": null,
+  "sizeLy": 17.0,
+  "image": "omega.webp",
+  "thumbRect": [
+   0.37549,
+   0.80078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    53.4,
+    53.4
+   ],
+   "centreRaDeg": 275.24446,
+   "centreDecDeg": -16.14777,
+   "northAngleDeg": 0.09999999999999432,
+   "texW": 4000,
+   "texH": 4000,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO/INAF-VST/OmegaCAM. Acknowledgement: OmegaCen/Astro-WISE/Kapteyn Institute",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1119a/",
+   "colourNote": "near-natural colour (g, r, i)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "eagle",
+  "name": "Eagle Nebula",
+  "catalog": [
+   "M16",
+   "NGC 6611",
+   "IC 4703"
+  ],
+  "type": "emission",
+  "raDeg": 274.688,
+  "decDeg": -13.792,
+  "distanceLy": 5564,
+  "distanceUncertaintyLy": 23,
+  "sizeLy": 57.0,
+  "image": "eagle.webp",
+  "thumbRect": [
+   0.25049,
+   0.80078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    32.08,
+    32.08
+   ],
+   "centreRaDeg": 274.70588,
+   "centreDecDeg": -13.76386,
+   "northAngleDeg": 0.0,
+   "texW": 4096,
+   "texH": 4096,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 0.589
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso0926a/",
+   "colourNote": "natural colour (B, V, R)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "eskimo",
+  "name": "Eskimo / Clown-face Nebula",
+  "catalog": [
+   "NGC 2392",
+   "Caldwell 39"
+  ],
+  "type": "planetary",
+  "raDeg": 112.2948631,
+  "decDeg": 20.9117986,
+  "distanceLy": 6088,
+  "distanceUncertaintyLy": 577,
+  "sizeLy": 1.4,
+  "image": "eskimo.webp",
+  "thumbRect": [
+   0.62549,
+   0.20078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    1.25,
+    1.24
+   ],
+   "centreRaDeg": 112.29529,
+   "centreDecDeg": 20.91202,
+   "northAngleDeg": -168.4,
+   "texW": 1500,
+   "texH": 1500,
+   "detailPx": 1500,
+   "dark": false,
+   "edgeLight": 0.0
+  },
+  "photo": {
+   "credit": "NASA , ESA , Andrew Fruchter ( STScI ), and the ERO team (STScI + ST-ECF )",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esahubble.org/images/heic9910a/",
+   "colourNote": "narrowband false colour (He II, O III, H-alpha, N II)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "crab",
+  "name": "Crab Nebula",
+  "catalog": [
+   "M1",
+   "NGC 1952"
+  ],
+  "type": "remnant",
+  "raDeg": 83.6324,
+  "decDeg": 22.0174,
+  "distanceLy": 6197,
+  "distanceUncertaintyLy": 652,
+  "sizeLy": 13.0,
+  "image": "crab.webp",
+  "thumbRect": [
+   0.87549,
+   0.20078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    6.82,
+    6.86
+   ],
+   "centreRaDeg": 83.6323,
+   "centreDecDeg": 22.01201,
+   "northAngleDeg": 0.09999999999999432,
+   "texW": 4072,
+   "texH": 4096,
+   "detailPx": 4072,
+   "dark": false,
+   "edgeLight": 0.181
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso9948f/",
+   "colourNote": "near-natural colour (B, R + S II)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "heart",
+  "name": "Heart Nebula",
+  "catalog": [
+   "IC 1805",
+   "Sh2-190"
+  ],
+  "type": "emission",
+  "raDeg": 38.21,
+  "decDeg": 61.4711,
+  "distanceLy": 6768,
+  "distanceUncertaintyLy": 140,
+  "sizeLy": 295.0,
+  "image": "heart.webp",
+  "thumbRect": [
+   0.12549,
+   0.60078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    165.0,
+    124.3638
+   ],
+   "centreRaDeg": 38.21,
+   "centreDecDeg": 61.4711,
+   "northAngleDeg": 0.0,
+   "texW": 4096,
+   "texH": 3087,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "Ram samudrala (Wikimedia Commons)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Heart_Nebula_(2020-08-11).jpg",
+   "colourNote": "narrowband false colour (H-alpha, O III, S II)",
+   "placement": "assumed"
+  }
+ },
+ {
+  "id": "running-chicken",
+  "name": "Running Chicken Nebula",
+  "catalog": [
+   "IC 2944",
+   "IC 2948",
+   "Gum 42"
+  ],
+  "type": "emission",
+  "raDeg": 174.58333,
+  "decDeg": -63.37278,
+  "distanceLy": 7603,
+  "distanceUncertaintyLy": 98,
+  "sizeLy": 166.0,
+  "image": "running-chicken.webp",
+  "thumbRect": [
+   0.75049,
+   0.60078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    149.99,
+    131.99
+   ],
+   "centreRaDeg": 173.80008,
+   "centreDecDeg": -63.17517,
+   "northAngleDeg": 0.0,
+   "texW": 4000,
+   "texH": 3520,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.477
+  },
+  "photo": {
+   "credit": "ESO/VPHAS+ team. Acknowledgement: CASU",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso2320a/",
+   "colourNote": "near-natural colour (u, g, r + H-alpha)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "carina",
+  "name": "Carina Nebula",
+  "catalog": [
+   "NGC 3372"
+  ],
+  "type": "emission",
+  "raDeg": 161.25929,
+  "decDeg": -59.69994,
+  "distanceLy": 7697,
+  "distanceUncertaintyLy": 163,
+  "sizeLy": 269.0,
+  "image": "carina.webp",
+  "thumbRect": [
+   0.62549,
+   0.80078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    274.39,
+    286.18
+   ],
+   "centreRaDeg": 161.69881,
+   "centreDecDeg": -60.02279,
+   "northAngleDeg": -0.5999999999999943,
+   "texW": 3929,
+   "texH": 4096,
+   "detailPx": 3929,
+   "dark": false,
+   "edgeLight": 0.539
+  },
+  "photo": {
+   "credit": "ESO/Digitized Sky Survey 2. Acknowledgment: Davide De Martin.",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso0905b/",
+   "colourNote": "approximate natural colour from DSS2 blue + near-infrared plates",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "bubble",
+  "name": "Bubble Nebula",
+  "catalog": [
+   "NGC 7635",
+   "Sh2-162"
+  ],
+  "type": "emission",
+  "raDeg": 350.2012,
+  "decDeg": 61.2017,
+  "distanceLy": 8154,
+  "distanceUncertaintyLy": 652,
+  "sizeLy": 36.0,
+  "image": "bubble.webp",
+  "thumbRect": [
+   0.00049,
+   0.40078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    33.32,
+    31.18
+   ],
+   "centreRaDeg": 350.17604,
+   "centreDecDeg": 61.17806,
+   "northAngleDeg": 0.4000000000000057,
+   "texW": 4000,
+   "texH": 3743,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.738
+  },
+  "photo": {
+   "credit": "T.A. Rector (University of Alaska Anchorage), WIYN ODI team & WIYN/NOIRLab/ NSF /AURA",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao1207a/",
+   "colourNote": "natural colour (g, r, i)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "ant",
+  "name": "Ant Nebula",
+  "catalog": [
+   "Mz 3",
+   "Menzel 3",
+   "PN G331.7-01.0"
+  ],
+  "type": "planetary",
+  "raDeg": 244.3057981,
+  "decDeg": -51.9863089,
+  "distanceLy": 8904,
+  "distanceUncertaintyLy": 2218,
+  "sizeLy": 1.1,
+  "image": "ant.webp",
+  "thumbRect": [
+   0.75049,
+   0.20078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    1.78,
+    1.17
+   ],
+   "centreRaDeg": 244.30567,
+   "centreDecDeg": -51.98614,
+   "northAngleDeg": 100.10000000000002,
+   "texW": 1072,
+   "texH": 708,
+   "detailPx": 1072,
+   "dark": false,
+   "edgeLight": 0.089
+  },
+  "photo": {
+   "credit": "NASA , ESA and the Hubble Heritage Team ( STScI / AURA )",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esahubble.org/images/heic0101a/",
+   "colourNote": "narrowband false colour (O III, H-alpha, N II, S II)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "cas-a",
+  "name": "Cassiopeia A",
+  "catalog": [
+   "Cas A",
+   "3C 461",
+   "SNR G111.7-02.1"
+  ],
+  "type": "remnant",
+  "raDeg": 350.8584,
+  "decDeg": 58.8113,
+  "distanceLy": 11742,
+  "distanceUncertaintyLy": 326,
+  "sizeLy": 17.0,
+  "image": "cas-a.webp",
+  "thumbRect": [
+   0.25049,
+   0.00078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    7.41,
+    7.41
+   ],
+   "centreRaDeg": 350.85817,
+   "centreDecDeg": 58.81815,
+   "northAngleDeg": -0.5,
+   "texW": 4008,
+   "texH": 4009,
+   "detailPx": 4008,
+   "dark": false,
+   "edgeLight": 0.586
+  },
+  "photo": {
+   "credit": "NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: R. A. Fesen (Dartmouth College, USA) and J. Long (ESA/Hubble",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esawebb.org/images/weic2311c/",
+   "colourNote": "broadband false colour (Hubble R, I, Z mapped to blue/green/red)",
+   "placement": "published"
+  }
+ },
+ {
+  "id": "tarantula",
+  "name": "Tarantula Nebula",
+  "catalog": [
+   "NGC 2070",
+   "30 Doradus"
+  ],
+  "type": "emission",
+  "raDeg": 84.675,
+  "decDeg": -69.1,
+  "distanceLy": 161741,
+  "distanceUncertaintyLy": 1784,
+  "sizeLy": 753.0,
+  "image": "tarantula.webp",
+  "thumbRect": [
+   0.00049,
+   0.60078,
+   0.12402,
+   0.19844
+  ],
+  "frame": {
+   "fovArcmin": [
+    59.41,
+    59.64
+   ],
+   "centreRaDeg": 84.75167,
+   "centreDecDeg": -69.44171,
+   "northAngleDeg": 0.0,
+   "texW": 4080,
+   "texH": 4096,
+   "detailPx": 4080,
+   "dark": false,
+   "edgeLight": 0.904
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1816a/",
+   "colourNote": "near-natural colour (g, r + H-alpha)",
+   "placement": "published"
+  }
+ }
+]

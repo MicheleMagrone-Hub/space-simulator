@@ -23,8 +23,8 @@ export function timeline(chargeTime = 5, travelTime = 20, interstellar = true) {
       const tau = (t - 1 - chargeTime) / travelTime;
       drive = {
         state: 'jump', charge: 1, progress: tau, interstellar,
-        warp: smooth(tau, 0, 0.1) * (1 - smooth(tau, 0.5, 0.78)),
-        tunnel: interstellar ? smooth(tau, 0.05, 0.14) * (1 - smooth(tau, 0.5, 0.55)) : 0,
+        warp: smooth(tau, 0, 0.08) * (1 - smooth(tau, 0.3, 0.5)),
+        tunnel: interstellar ? smooth(tau, 0.04, 0.1) * (1 - smooth(tau, 0.36, 0.41)) : 0,
       };
     }
     frames.push({ t, drive });

@@ -35,32 +35,25 @@ export function createGlare() {
     sources.length = 0;
     let adapt = 0;
     for (const b of bodies) {
+      if (b.cloud) continue; // nebulae and galaxies: far too faint to dazzle
+      // Stars do not hide the sky around them: by the owner's choice the other
+      // stars stay visible right up to a star's edge.
+      if (b.kind === 'star') continue;
       const dist = b.rel.length();
       const a = Math.asin(Math.min(1, b.radius / Math.max(dist, 1e-6))); // angular radius
       if (a < 0.004) continue; // too small on screen to dazzle
-      let lost;
-      let inner;
-      let outer;
-      if (b.kind === 'star') {
-        // A star blots out the sky in a wide zone around its disc, but the
-        // effect stays local: turn your back on it and the stars are all there.
-        lost = 12;
-        inner = a * 1.6;
-        outer = Math.min(a * 3.5 + 0.55, 1.9);
-      } else {
-        // How much of the sunlit side faces us, and how reflective the body is.
-        toCam.copy(b.rel).negate().normalize();
-        toSun.copy(b.pos).negate().normalize();
-        const lit = 0.5 * (1 + toCam.dot(toSun));
-        const bright = THREE.MathUtils.clamp(0.25 + b.albedo * 1.2, 0, 1) * lit;
-        if (bright < 0.03) continue;
-        // A planet only shines by reflected light: it takes the edge off the
-        // stars right around it, nothing more.
-        lost = 2.4 * bright;
-        inner = a * (1 + 0.1 * bright);
-        outer = a * (1 + 1.3 * bright) + 0.01;
-        adapt += 0.7 * bright * THREE.MathUtils.smoothstep(a, 0.08, 0.7);
-      }
+      // How much of the sunlit side faces us, and how reflective the body is.
+      toCam.copy(b.rel).negate().normalize();
+      toSun.copy(b.pos).negate().normalize();
+      const lit = 0.5 * (1 + toCam.dot(toSun));
+      const bright = THREE.MathUtils.clamp(0.25 + b.albedo * 1.2, 0, 1) * lit;
+      if (bright < 0.03) continue;
+      // A planet only shines by reflected light: it takes the edge off the
+      // stars right around it, nothing more.
+      const lost = 2.4 * bright;
+      const inner = a * (1 + 0.1 * bright);
+      const outer = a * (1 + 1.3 * bright) + 0.01;
+      adapt += 0.7 * bright * THREE.MathUtils.smoothstep(a, 0.08, 0.7);
       sources.push({ b, lost, inner, outer, score: lost * outer });
     }
     sources.sort((x, y) => y.score - x.score);

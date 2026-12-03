@@ -25,6 +25,17 @@ Model (all angles in degrees in the JSON, converted to radians here):
         X = (-sin a, cos a, 0)   (ascending node of reference plane on ICRF equator)
         Y = Z x X = (-sin d cos a, -sin d sin a, cos d)
     r_icrf = xr X + yr Y + zr Z
+
+Optional piecewise form ("segments"), for moons that one set of mean
+elements cannot follow (co-orbital swaps of Janus/Epimetheus, Sun-perturbed
+irregular moons, chaotic resonant moons):
+    el["segments"] = [{"fromJD": ..., "toJD": ..., <element fields>}, ...]
+    The segment with fromJD <= jd < toJD is used; if jd is outside every
+    segment, the nearest segment (by distance to its interval) is used.
+    The fields present in that segment replace the top-level fields of the
+    same name; fields absent from it (e.g. poleRA/poleDec, the periodic
+    lonAmp/lonPhase/lonRate term) are taken from the top level.
+    Without "segments" the model is unchanged.
 """
 import json
 import math
@@ -46,8 +57,47 @@ def solve_kepler(M, e):
     return E
 
 
+def select_segment(el, jd_tdb):
+    """Element set valid at jd_tdb: the top-level set, or (if the moon has
+    "segments") that set overridden by the segment containing jd_tdb, or by
+    the nearest segment when jd_tdb lies outside all of them."""
+    segs = el.get("segments")
+    if not segs:
+        return el
+    chosen, best = None, None
+    for seg in segs:
+        if seg["fromJD"] <= jd_tdb < seg["toJD"]:
+            chosen = seg
+            break
+        gap = seg["fromJD"] - jd_tdb if jd_tdb < seg["fromJD"] else jd_tdb - seg["toJD"]
+        if best is None or gap < best:
+            chosen, best = seg, gap
+    merged = dict(el)
+    merged.update(chosen)
+    return merged
+
+
+def fold_date(el, jd_tdb):
+    """For the co-orbital pair (el["foldDays"] = one full cycle of their orbit
+    swaps): a date outside the fitted years is moved back into them by a whole
+    number of cycles, so the two moons go on swapping. Same rule as foldDate in
+    src/moonOrbits.js."""
+    segs = el.get("segments")
+    fold = el.get("foldDays")
+    if not fold or not segs:
+        return jd_tdb
+    first, last = segs[0]["fromJD"], segs[-1]["toJD"]
+    if jd_tdb >= last:
+        return jd_tdb - fold * math.ceil((jd_tdb - last + 1e-9) / fold)
+    if jd_tdb < first:
+        return jd_tdb + fold * math.ceil((first - jd_tdb) / fold)
+    return jd_tdb
+
+
 def moon_position(el, jd_tdb):
     """Planet-centred position (km) in ICRF/J2000 equatorial axes."""
+    jd_tdb = fold_date(el, jd_tdb)
+    el = select_segment(el, jd_tdb)
     dt = jd_tdb - el["epochJD"]
     a = el["a"]
     e = el["e"]

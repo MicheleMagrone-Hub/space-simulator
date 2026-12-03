@@ -26,6 +26,7 @@ const frag = /* glsl */ `
 uniform sampler2D uMap;
 uniform mat3 uSceneToGal;
 uniform float uBrightness;
+uniform float uFade;
 ${GLARE_GLSL}
 varying vec3 vDir;
 void main() {
@@ -36,7 +37,7 @@ void main() {
   vec3 c = textureLod(uMap, uv, 0.0).rgb;
   // The Milky Way is faint: glare from anything bright hides it quickly.
   float dim = pow(10.0, -0.4 * 0.8 * glarePenalty(normalize(vDir)));
-  gl_FragColor = vec4(c * uBrightness * dim, 1.0);
+  gl_FragColor = vec4(c * uBrightness * uFade * dim, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -52,6 +53,7 @@ export function createSky(scene, glareUniforms) {
       uMap: { value: null },
       uSceneToGal: { value: sceneToGal },
       uBrightness: { value: 0 },
+      uFade: { value: 1 }, // 1 inside our galaxy, 0 once outside it
       ...glareUniforms,
     },
     side: THREE.BackSide,

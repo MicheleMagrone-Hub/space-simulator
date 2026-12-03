@@ -8,7 +8,7 @@ export const BODY_DEFS = [
   {
     id: 'sun', name: 'Sun', ae: 'Sun', kind: 'star',
     radius: 695700, flattening: 0, color: [1.0, 0.93, 0.8], albedo: 1,
-    surfaceColor: [1.0, 0.76, 0.3], gain: 1.0, frameRadius: Infinity, arrive: 5,
+    surfaceColor: [1.0, 0.76, 0.3], gain: 1.0, frameRadius: Infinity,
   },
   {
     id: 'mercury', name: 'Mercury', ae: 'Mercury',
@@ -28,8 +28,10 @@ export const BODY_DEFS = [
     tex: '2k_earth_daymap.jpg', texHi: '8k_earth_daymap.jpg',
     night: '2k_earth_nightmap.jpg', nightHi: '8k_earth_nightmap.jpg',
     clouds: '2k_earth_clouds.jpg', cloudsHi: '8k_earth_clouds.jpg',
-    // Real cloud cover from weather satellites, refreshed about every 3 hours.
-    cloudsLive: 'https://clouds.matteason.co.uk/images/4096x2048/clouds.jpg',
+    // (A live cloud map from weather satellites was tried here and dropped: it
+    // is an infrared image, and cold land shows up in it as bright as cloud,
+    // so the "clouds" traced the coastlines. planet.js still supports a
+    // `cloudsLive` URL should a true cloud-cover source turn up.)
     spec: '2k_earth_specular_map.jpg', soft: 0.08,
     atmo: { color: [0.35, 0.6, 1.0], strength: 1.0, height: 0.025 },
     frameRadius: 9.25e5, period: 365.256,
@@ -48,12 +50,12 @@ export const BODY_DEFS = [
   },
   {
     id: 'phobos', name: 'Phobos', parent: 'mars', elements: true,
-    radius: 13.0, radii: [13.0, 9.1, 11.4], color: [0.45, 0.4, 0.36], albedo: 0.071,
+    radius: 11.08, flattening: 0, color: [0.45, 0.4, 0.36], albedo: 0.071,
     tint: [1.0, 0.9, 0.82], tex: '2k_phobos.jpg', texHi: '4k_phobos.jpg', frameRadius: 200,
   },
   {
     id: 'deimos', name: 'Deimos', parent: 'mars', elements: true,
-    radius: 8.0, radii: [8.0, 5.1, 6.0], color: [0.5, 0.46, 0.4], albedo: 0.068,
+    radius: 6.2, flattening: 0, color: [0.5, 0.46, 0.4], albedo: 0.068,
     tint: [1.0, 0.92, 0.83], tex: '2k_deimos.jpg', frameRadius: 150,
   },
   {
@@ -62,6 +64,19 @@ export const BODY_DEFS = [
     tex: '2k_jupiter.jpg', texHi: '8k_jupiter.jpg', soft: 0.1,
     atmo: { color: [0.9, 0.8, 0.65], strength: 0.16, height: 0.012 },
     frameRadius: 4.82e7, period: 4332.59,
+  },
+  // Small inner moons of Jupiter. Irregular lumps: drawn with their real shape
+  // where one is known (data/moon-shapes.json), otherwise as a sphere of their
+  // mean radius.
+  {
+    id: 'amalthea', name: 'Amalthea', parent: 'jupiter', elements: true,
+    radius: 83.5, flattening: 0, color: [0.6, 0.4, 0.32], albedo: 0.09,
+    tex: '2k_amalthea.jpg', frameRadius: 1600,
+  },
+  {
+    id: 'thebe', name: 'Thebe', parent: 'jupiter', elements: true,
+    radius: 49.3, flattening: 0, color: [0.5, 0.45, 0.42], albedo: 0.047,
+    tex: '2k_thebe.jpg', frameRadius: 750,
   },
   {
     id: 'io', name: 'Io', parent: 'jupiter', jupiterMoon: 'io',
@@ -83,6 +98,13 @@ export const BODY_DEFS = [
     radius: 2410.3, flattening: 0, color: [0.42, 0.38, 0.33], albedo: 0.17,
     tint: [0.98, 0.88, 0.77], tex: '2k_callisto.jpg', texHi: '4k_callisto.jpg', frameRadius: 4.0e4,
   },
+  // The largest of Jupiter's distant, captured moons. Its shape is not known: a sphere.
+  {
+    id: 'himalia', name: 'Himalia', parent: 'jupiter', elements: true,
+    radius: 85, flattening: 0, color: [0.5, 0.5, 0.5], albedo: 0.05,
+    tex: '2k_himalia.jpg', frameRadius: 1100,
+    spinHours: 7.7819, // turns on its own axis: not locked to Jupiter
+  },
   {
     id: 'saturn', name: 'Saturn', ae: 'Saturn',
     radius: 60268, flattening: 0.09796, color: [0.9, 0.82, 0.62], albedo: 0.5,
@@ -92,7 +114,29 @@ export const BODY_DEFS = [
       inner: 74500, outer: 140220,
       tex: '2k_saturn_ring_alpha.png', texHi: '8k_saturn_ring_alpha.png',
     },
-    frameRadius: 5.45e7, period: 10759.22, arrive: 5.5,
+    frameRadius: 5.45e7, period: 10759.22, minArrive: 5.5, // far enough back to take in the rings
+  },
+  // Small moons at the edge of Saturn's rings: the two shepherds of the F ring,
+  // then the pair that share one orbit and swap places every four years.
+  {
+    id: 'prometheus', name: 'Prometheus', parent: 'saturn', elements: true,
+    radius: 43.1, flattening: 0, color: [0.72, 0.72, 0.72], albedo: 0.5,
+    tex: '2k_prometheus.jpg', frameRadius: 900,
+  },
+  {
+    id: 'pandora', name: 'Pandora', parent: 'saturn', elements: true,
+    radius: 40.6, flattening: 0, color: [0.8, 0.8, 0.79], albedo: 0.7,
+    tex: '2k_pandora.jpg', frameRadius: 700,
+  },
+  {
+    id: 'epimetheus', name: 'Epimetheus', parent: 'saturn', elements: true,
+    radius: 58.2, flattening: 0, color: [0.78, 0.78, 0.78], albedo: 0.8,
+    tex: '2k_epimetheus.jpg', frameRadius: 850,
+  },
+  {
+    id: 'janus', name: 'Janus', parent: 'saturn', elements: true,
+    radius: 89.2, flattening: 0, color: [0.8, 0.8, 0.8], albedo: 0.9,
+    tex: '2k_janus.jpg', frameRadius: 1300,
   },
   {
     id: 'mimas', name: 'Mimas', parent: 'saturn', elements: true,
@@ -126,10 +170,26 @@ export const BODY_DEFS = [
     atmo: { color: [0.85, 0.5, 0.18], strength: 0.55, height: 0.08 },
     frameRadius: 30000,
   },
+  // Hyperion tumbles chaotically: it has no fixed day and no fixed pole. It is
+  // given a slow turn (NASA: roughly every 13 days) about an arbitrary tilted axis.
+  {
+    id: 'hyperion', name: 'Hyperion', parent: 'saturn', elements: true,
+    radius: 135.0, flattening: 0, color: [0.66, 0.6, 0.52], albedo: 0.3,
+    tex: '2k_hyperion.jpg', frameRadius: 2350,
+    spinHours: 312, pole: [35, 25],
+  },
   {
     id: 'iapetus', name: 'Iapetus', parent: 'saturn', elements: true,
     radius: 734.5, flattening: 0, color: [0.6, 0.55, 0.48], albedo: 0.3,
     tex: '2k_iapetus.jpg', texHi: '4k_iapetus.jpg', frameRadius: 9000,
+  },
+  // Phoebe orbits backwards, far out, and spins every 9.27 hours about its own
+  // pole (IAU: right ascension 356.90, declination 77.80 degrees).
+  {
+    id: 'phoebe', name: 'Phoebe', parent: 'saturn', elements: true,
+    radius: 106.5, flattening: 0, color: [0.4, 0.4, 0.4], albedo: 0.08,
+    tex: '2k_phoebe.jpg', frameRadius: 1400,
+    spinHours: 9.27365, pole: [356.9, 77.8],
   },
   {
     id: 'uranus', name: 'Uranus', ae: 'Uranus',

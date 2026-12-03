@@ -7,9 +7,23 @@ Usage:
         [--lib mimas=70.5,miranda]   (periodic mean-anomaly term; fixed period in
                                       years, or grid-searched 3..100 yr if no value)
 
+    [--segments himalia=0.4,janus=0.35@<JD>/<JD>/...:5]
+        piecewise fit (see fit_segments): tolerance in deg, optional initial cut
+        JDs, optional minimum segment length in days (default 30)
+
 Final run used to produce elements.json:
     --lib mimas=<P>,tethys=<P>,enceladus=<P>,miranda=<P>
 with the periods determined from a 1900-2150 Horizons fit (see report).
+The nine moons added later (Amalthea ... Pandora) were then fitted with
+    --only amalthea,thebe,himalia,hyperion,phoebe,janus,epimetheus,prometheus,pandora
+    --lib pandora=1.7248
+    --segments himalia=0.4,phoebe=0.4,prometheus=0.35,pandora=0.35,
+               janus=0.25@<C>:5,epimetheus=0.25@<C>:5,hyperion=99@titan:5
+where <C> = S-60/S-20/S+20/S+60 for each Janus-Epimetheus swap S (JD 2459601.5,
+2461062.5, 2462521.5, 2463980.5, 2465437.5, the crossings of their 31-day mean
+osculating semi-major axes), and "@titan" cuts Hyperion at every conjunction
+with Titan. Janus, Epimetheus and Hyperion also use the 1-day grid
+(moon_horizons_fetch.py --dense "1 d").
 
 Needs numpy + scipy (fitting only; the model itself is in moon_orbits_check.py).
 
@@ -32,7 +46,7 @@ from scipy.optimize import least_squares
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from moon_orbits_check import moon_position, ang_sep_deg  # noqa: E402
-from moon_convention_test import NAME, IAU_POLE  # noqa: E402
+from moon_convention_test import NAME, table_pole  # noqa: E402
 from moon_horizons_fetch import TRUTH_JD, MOONS  # noqa: E402
 
 D2R = math.pi / 180.0
@@ -56,14 +70,18 @@ def kepler_E(M, e):
     return E
 
 
-def model(params, t, ra0, dec0, fit_pole, nu=None):
+def model(params, t, ra0, dec0, fit_pole, nu=None, epoch=EPOCH, fixed_lib=None):
+    """fixed_lib = (lonAmp, lonPhase, lonRate) of a periodic term that is not
+    fitted (segments), with lonPhase referred to `epoch`."""
     a, k, h, lam0, p, q, nlam, pdot, odot = params[:9]
     ra, dec = (ra0 + params[9], dec0 + params[10]) if fit_pole else (ra0, dec0)
-    dt = t - EPOCH
+    dt = t - epoch
     lib = 0.0
     if nu is not None:
         amp, ph = params[-2], params[-1]
         lib = amp * D2R * np.sin((ph + nu * dt) * D2R)
+    elif fixed_lib is not None:
+        lib = fixed_lib[0] * D2R * np.sin((fixed_lib[1] + fixed_lib[2] * dt) * D2R)
     e = math.hypot(k, h)
     pom0 = math.atan2(h, k)
     node0 = math.atan2(p, q)
@@ -137,10 +155,7 @@ def initial_guess(row, state, ra, dec, wrate, nrate):
 
 
 def fit_moon(name, row, hz, fit_pole, lib_period_yr=None, wsign=1, nsign=-1):
-    if row["poleRA_deg"]:
-        ra0, dec0 = float(row["poleRA_deg"]), float(row["poleDec_deg"])
-    else:
-        ra0, dec0 = IAU_POLE[row["planet"]]
+    ra0, dec0 = table_pole(row)
     def rate(col, s):
         v = row[col]
         return 0.0 if v in ("-", "") or float(v) == 0 else s * 360.0 / (float(v) * YEAR)
@@ -199,6 +214,150 @@ def fit_moon(name, row, hz, fit_pole, lib_period_yr=None, wsign=1, nsign=-1):
     return el, max(angs), float(np.sqrt(np.mean(np.square(angs)))), max(abs(d) for d in drs), len(jds)
 
 
+def el_to_params(el, epoch):
+    """Non-singular parameters (as in model()) of element set el, moved to epoch."""
+    dt = epoch - el["epochJD"]
+    M = el["M"] + el["n"] * dt
+    w = el["w"] + el["wRate"] * dt
+    node = el["node"] + el["nodeRate"] * dt
+    pom = (w + node) * D2R
+    t = math.tan(el["i"] * D2R / 2)
+    return np.array([el["a"], el["e"] * math.cos(pom), el["e"] * math.sin(pom),
+                     (M + w + node) % 360.0, t * math.sin(node * D2R), t * math.cos(node * D2R),
+                     el["n"] + el["wRate"] + el["nodeRate"], el["wRate"] + el["nodeRate"],
+                     el["nodeRate"]])
+
+
+SEG_ROUND = {"epochJD": 1, "a": 2, "e": 7, "w": 5, "M": 5, "i": 5, "node": 5,
+             "n": 9, "wRate": 9, "nodeRate": 9}
+
+
+def fit_segment(row, hz_j, hz_p, base, t0, t1, min_rate_span):
+    """Fit one segment [t0, t1) starting from element set `base` (whose pole and
+    periodic term are kept fixed). Samples up to 5% of the length outside the
+    interval are included so neighbouring segments agree at the boundary."""
+    ra0, dec0 = base["poleRA"], base["poleDec"]
+    length = t1 - t0
+    margin = 0.05 * length
+    sel = (hz_j >= t0 - margin) & (hz_j <= t1 + margin)
+    jds, pos = hz_j[sel], hz_p[sel]
+    rn = np.linalg.norm(pos, axis=1)
+    epoch = math.floor((t0 + t1) / 2) + 0.5
+    x = el_to_params(base, epoch)
+    prior_rates = x[7:9].copy()
+    fixed_lib = None
+    if base.get("lonAmp"):
+        fixed_lib = (base["lonAmp"], base["lonPhase"] + base["lonRate"] * (epoch - base["epochJD"]),
+                     base["lonRate"])
+    free_rates_ok = length >= min_rate_span
+
+    def resid(params, s, free_rates):
+        pp = params.copy()
+        if not free_rates:
+            pp[7:9] = prior_rates
+        m = model(pp, jds[s], ra0, dec0, False, None, epoch, fixed_lib)
+        r = ((m - pos[s]) / rn[s, None]).ravel()
+        pri = 1e-5 * (pp[7:9] - prior_rates) / (np.abs(prior_rates) + 1e-3)
+        return np.concatenate([r, pri])
+
+    for win in [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]:
+        s = np.abs(jds - epoch) <= win
+        if s.sum() < 4:
+            continue
+        free = free_rates_ok and win >= min(200, length / 2)
+        if not free:
+            x[7:9] = prior_rates
+        x = least_squares(resid, x, args=(s, free), method="lm", x_scale="jac",
+                          xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=4000).x
+        if win >= length:
+            break
+    el = to_elements(x, ra0, dec0, False)
+    el["epochJD"] = epoch
+    seg = {"fromJD": t0, "toJD": t1}
+    for k, nd in SEG_ROUND.items():
+        if k in ("wRate", "nodeRate") and not free_rates_ok:
+            continue          # unobservable in a short segment: inherit the top-level rate
+        seg[k] = round(el[k], nd)
+    if fixed_lib is not None:
+        # the periodic term's phase is referred to the segment's own epochJD
+        seg["lonPhase"] = round(fixed_lib[1] % 360.0, 5)
+    return seg
+
+
+def seg_error(base, seg, hz_j, hz_p, t0, t1):
+    el = dict(base)
+    el.update(seg)
+    el.pop("segments", None)
+    worst = 0.0
+    for j, p in zip(hz_j, hz_p):
+        if t0 <= j < t1:
+            worst = max(worst, ang_sep_deg(moon_position(el, j), p))
+    return worst
+
+
+def fit_segments(name, row, hz, base, tol, cuts, min_len):
+    """Piecewise fit: start from the fit span split at `cuts` (JDs), fit each
+    interval separately, and bisect any interval whose maximum angular error
+    exceeds `tol` (deg), down to intervals of `min_len` days."""
+    hz_j = np.array(sorted(float(j) for j in hz if FIT_START - 200 <= float(j) <= FIT_STOP + 200))
+    hz_p = np.array([hz["%.6f" % j][:3] for j in hz_j])
+    def per(col):
+        v = row[col]
+        return 1e9 if v in ("-", "") or float(v) == 0 else float(v) * YEAR
+    # precession rates are fitted in a segment that spans at least half a
+    # precession period, or one orbit (60 d at least) for moons whose local
+    # precession differs from the mean (Sun-perturbed irregulars)
+    min_rate_span = min(0.5 * min(per("Papsis_yr"), per("Pnode_yr")),
+                        max(float(row["P_days"]), 60.0))
+    edges = [FIT_START] + sorted(c for c in cuts if FIT_START < c < FIT_STOP) + [FIT_STOP]
+    todo = list(zip(edges[:-1], edges[1:]))
+    done = []
+    while todo:
+        t0, t1 = todo.pop(0)
+        # start from the neighbouring fitted segment if there is one (closer
+        # than the all-span fit for moons whose mean motion changes)
+        start = base
+        prev = [sg for sg in done if abs(sg["toJD"] - t0) < 1e-6 or abs(sg["fromJD"] - t1) < 1e-6]
+        if prev:
+            start = dict(base); start.update(prev[0]); start.pop("segments", None)
+        seg = fit_segment(row, hz_j, hz_p, start, t0, t1, min_rate_span)
+        if start is not base:
+            alt = fit_segment(row, hz_j, hz_p, base, t0, t1, min_rate_span)
+            if seg_error(base, alt, hz_j, hz_p, t0, t1) < seg_error(base, seg, hz_j, hz_p, t0, t1):
+                seg = alt
+        err = seg_error(base, seg, hz_j, hz_p, t0, t1)
+        if err > tol and (t1 - t0) / 2 >= min_len:
+            mid = math.floor((t0 + t1) / 2) + 0.5
+            todo[:0] = [(t0, mid), (mid, t1)]
+            continue
+        print("   %s segment %.1f-%.1f (%4.0f d): max %.4f deg" % (name, t0, t1, t1 - t0, err))
+        done.append(seg)
+    done.sort(key=lambda sg: sg["fromJD"])
+    return done
+
+
+def conjunctions(hz, other):
+    """JDs (daily samples of hz) of the conjunctions, seen from the planet,
+    of the moon with the moon whose element set is `other` (used for
+    Hyperion: Titan's tugs at conjunction, every ~64 d, change its orbit)."""
+    jds = sorted(float(j) for j in hz if FIT_START <= float(j) <= FIT_STOP
+                 and abs(float(j) % 1 - 0.5) < 1e-6)
+    sep = [ang_sep_deg(moon_position(other, j), hz["%.6f" % j][:3]) for j in jds]
+    return [jds[i] for i in range(1, len(jds) - 1)
+            if sep[i] < sep[i - 1] and sep[i] <= sep[i + 1] and sep[i] < 30]
+
+
+def stats(el, hz):
+    jds = np.array(sorted(float(j) for j in hz if FIT_START <= float(j) <= FIT_STOP))
+    angs, drs = [], []
+    for j in jds:
+        p = hz["%.6f" % j][:3]
+        m = moon_position(el, j)
+        angs.append(ang_sep_deg(m, p))
+        drs.append(math.sqrt(sum(c * c for c in m)) - math.sqrt(sum(c * c for c in p)))
+    return max(angs), float(np.sqrt(np.mean(np.square(angs)))), max(abs(d) for d in drs), len(jds)
+
+
 def main():
     args = sys.argv[1:]
     fit_pole = set()
@@ -215,6 +374,23 @@ def main():
                 k, v = item.split("="); lib[k] = float(v)
             else:
                 lib[item] = list(np.geomspace(3.0, 100.0, 70))
+        del args[i:i + 2]
+    segs = {}
+    if "--segments" in args:
+        # --segments himalia=0.2,janus=0.2@2459601.5/2461062.5[:10]
+        #   tolerance (deg) [@ initial cut JDs separated by /] [:minimum length, days]
+        i = args.index("--segments")
+        for item in args[i + 1].split(","):
+            k, v = item.split("=")
+            minlen = 30.0
+            if ":" in v:
+                v, ml = v.split(":"); minlen = float(ml)
+            cuts = []
+            if "@" in v:
+                v, c = v.split("@")
+                # a moon name instead of JDs: cut at conjunctions with that moon
+                cuts = c if c in MOONS else [float(x) for x in c.split("/")]
+            segs[k] = (float(v), cuts, minlen)
         del args[i:i + 2]
     if "--only" in args:
         i = args.index("--only"); only = set(args[i + 1].split(",")); del args[i:i + 2]
@@ -240,17 +416,41 @@ def main():
               % (name, ns, amax, arms, dmax, "  (pole fitted)" if name in fit_pole else ""))
         rec = {"naif": int(row["naif"]), "parent": row["planet"].lower()}
         rec.update({k: round(v, 10) for k, v in el.items()})
+        if name in segs:
+            tol, cuts, minlen = segs[name]
+            if isinstance(cuts, str):
+                cuts = conjunctions(hz, moons[cuts])
+            rec["segments"] = fit_segments(name, row, hz, rec, tol, cuts, minlen)
+            amax, arms, dmax, ns = stats(rec, hz)
+            print("%-10s with %d segments: max %.4f deg, rms %.4f deg, max |dr| %.1f km"
+                  % (name, len(rec["segments"]), amax, arms, dmax))
         rec["source"] = "fitted-to-horizons"
         rec["fitStats"] = {"samples": ns, "maxAngDeg": round(amax, 5),
                            "rmsAngDeg": round(arms, 5), "maxDistErrKm": round(dmax, 1),
                            "poleFitted": name in fit_pole,
+                           **({"segments": len(rec["segments"])} if "segments" in rec else {}),
                            "fitSpanJD": [FIT_START, FIT_STOP],
                            "horizonsSource": "JPL Horizons API vectors, CENTER 500@%d, ICRF, TDB" % MOONS[name][1]}
         moons[name] = rec
     order = list(MOONS)
     moons = {k: moons[k] for k in order if k in moons}
+    # segments are written one per line (compact) to keep the file small
+    flat, seg_lines = {}, {}
+    for k, rec in moons.items():
+        rec = dict(rec)
+        if "segments" in rec:
+            keys = []
+            for i, sg in enumerate(rec["segments"]):
+                key = "@@SEG_%s_%d@@" % (k, i)
+                seg_lines[key] = json.dumps(sg, separators=(",", ":"))
+                keys.append(key)
+            rec["segments"] = keys
+        flat[k] = rec
+    text = json.dumps({"convention": CONVENTION, "moons": flat}, indent=1)
+    for key, line in seg_lines.items():
+        text = text.replace('"%s"' % key, line)
     with open(out_el, "w") as f:
-        json.dump({"convention": CONVENTION, "moons": moons}, f, indent=1)
+        f.write(text)
     with open(out_ref, "w") as f:
         json.dump(refs, f, indent=1)
 
@@ -270,7 +470,11 @@ CONVENTION = (
     "X = (-sinRA, cosRA, 0) (ascending node of the reference plane on the ICRF equator), Y = Z x X = "
     "(-sinDec cosRA, -sinDec sinRA, cosDec). Position = xr*X + yr*Y + zr*Z. "
     "node is thus measured in the reference plane from its ascending node on the ICRF equator; "
-    "i is the inclination to the reference plane. wRate and nodeRate are signed deg/day.")
+    "i is the inclination to the reference plane. wRate and nodeRate are signed deg/day. "
+    "Optional piecewise form: a moon may carry \"segments\": a list of {fromJD, toJD, ...fields}; "
+    "the segment with fromJD <= jd < toJD (or, outside all segments, the nearest one) is used, its "
+    "fields replacing the top-level fields of the same name (absent fields, e.g. poleRA/poleDec or "
+    "lonAmp/lonRate, come from the top level; a segment's epochJD also applies to lonPhase).")
 
 
 if __name__ == "__main__":

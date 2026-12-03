@@ -1,0 +1,22 @@
+{
+ "andromeda": {
+  "why": "The NOIRLab photograph first chosen shows only the middle 132 arcminutes of a galaxy 190 arcminutes long. This one shows all of it. It carries no published sky coordinates: its place on the sky was fitted from the pixel positions of M31's nucleus (5883, 4055), M32 (6718, 4012) and M110 (4988, 3162) against their catalogue positions (residual 0.6 px, not mirrored).",
+  "image": {
+   "source": "Wikimedia Commons",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(M31)_(46971926721).jpg",
+   "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Andromeda_Galaxy_%28M31%29_%2846971926721%29.jpg",
+   "widthPx": 11964,
+   "heightPx": 7748,
+   "fileSizeMB": 38.48,
+   "credit": "Giuseppe Donatiello (Oria Amateur Astrophysical Observatory - OAAO)",
+   "licence": "CC0 1.0 (public domain dedication)",
+   "fovArcmin": [346.09, 224.13],
+   "centreRaDeg": 10.57134,
+   "centreDecDeg": 41.2183,
+   "northAngleDeg": -91.813,
+   "placement": "fitted from M31, M32 and M110",
+   "coversWholeObject": true,
+   "colourNote": "natural colour (DSLR), with faint red hydrogen glow"
+  }
+ }
+}

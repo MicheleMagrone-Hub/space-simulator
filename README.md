@@ -15,8 +15,7 @@ npm run preview    # serve dist/ on http://localhost:4173
 
 Opening `index.html` directly from disk does not work: browsers block ES modules
 and data loading from `file://`, so use one of the servers above. Once running,
-everything works offline except the live Earth cloud layer, which falls back to
-a static texture.
+everything works offline.
 
 The raw source data used by the scripts in `tools/` (`data-raw/`) is not included
 in the repository because of its size.
@@ -25,4 +24,5 @@ in the repository because of its size.
 
 - Textures: [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0), NASA/JPL/USGS
 - Stars: [HYG database](https://github.com/astronexus/HYG-Database) (CC BY-SA 4.0)
-- Live clouds: clouds.matteason.co.uk
+- Constellation figures: [Stellarium](https://github.com/Stellarium/stellarium), modern IAU sky culture (CC BY-SA 4.0)
+- Nebula and galaxy photographs, sounds: see `public/textures/CREDITS.txt` and `public/audio/CREDITS.txt`

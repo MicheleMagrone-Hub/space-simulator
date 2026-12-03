@@ -25,7 +25,10 @@ from moon_orbits_check import moon_position, ang_sep_deg  # noqa: E402
 NAME = {401: "phobos", 402: "deimos", 601: "mimas", 602: "enceladus",
         603: "tethys", 604: "dione", 605: "rhea", 606: "titan",
         608: "iapetus", 701: "ariel", 702: "umbriel", 703: "titania",
-        704: "oberon", 705: "miranda", 801: "triton", 901: "charon"}
+        704: "oberon", 705: "miranda", 801: "triton", 901: "charon",
+        505: "amalthea", 514: "thebe", 506: "himalia",
+        607: "hyperion", 609: "phoebe", 610: "janus", 611: "epimetheus",
+        616: "prometheus", 617: "pandora"}
 
 # IAU WGCCRE 2015 (Archinal et al. 2018) planet poles at J2000, used for the
 # rows whose frame is "equatorial" (the table leaves RA/Dec blank for them).
@@ -37,8 +40,21 @@ IAU_POLE = {"Uranus": (257.311 - 180.0, 15.175),
             "Neptune": (299.36 + 0.70 * math.sin(_N), 43.46 - 0.51 * math.cos(_N)),
             "Pluto": (132.993, -6.163)}
 
+# Rows whose frame is "ecliptic" (e.g. Himalia): reference plane = J2000
+# ecliptic, pole RA 270, Dec 90 - 23.4392911 (IAU 1976 obliquity at J2000).
+ECLIPTIC_POLE = (270.0, 90.0 - 23.4392911)
+
 J2000 = 2451545.0
 YEAR = 365.25
+
+
+def table_pole(row):
+    """Reference-plane pole (RA, Dec) in ICRF for a row of the JPL table."""
+    if row["poleRA_deg"]:
+        return float(row["poleRA_deg"]), float(row["poleDec_deg"])
+    if row["frame"].lower() == "ecliptic":
+        return ECLIPTIC_POLE
+    return IAU_POLE[row["planet"]]
 
 
 def table_elements(row, ntype, ws, ns, xsign):
@@ -50,10 +66,7 @@ def table_elements(row, ntype, ws, ns, xsign):
     n = 360.0 / P
     if ntype == "L":
         n = n - wrate - nrate
-    if row["poleRA_deg"]:
-        ra, dec = float(row["poleRA_deg"]), float(row["poleDec_deg"])
-    else:
-        ra, dec = IAU_POLE[row["planet"]]
+    ra, dec = table_pole(row)
     node = float(row["node_deg"])
     if xsign < 0:
         node += 180.0

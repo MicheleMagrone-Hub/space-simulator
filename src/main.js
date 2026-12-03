@@ -1,23 +1,31 @@
 import * as THREE from 'three';
+import MOON_SHAPES from './data/moon-shapes.json';
+import { typingInField } from './format.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 import { BODY_DEFS } from './bodies.js';
-import { PC_KM } from './constants.js';
+import { LY_KM, PC_KM } from './constants.js';
 import { updateEphemeris, helioPosition } from './ephemeris.js';
 import { createBodyVisual } from './render/planet.js';
+import { createNebulaVisual } from './render/nebula.js';
+import { createPhotoVisual } from './render/photoCloud.js';
+import { NEBULA_CATALOG, makeNebulaBody } from './nebulae.js';
+import { GALAXY_CATALOG, MILKY_WAY, makeGalaxyBody, makeMilkyWayBody } from './galaxies.js';
 import { createStars, setStarCamera } from './render/stars.js';
+import { createConstellations } from './render/constellations.js';
 import { createSky } from './render/sky.js';
 import { createGlare } from './render/glare.js';
 import { createWarpPass } from './render/warpPass.js';
 import { createWarpDust } from './render/warpDust.js';
 import { makeStarBody } from './starBodies.js';
-import { Ship } from './ship.js';
+import { Ship, setViewScale } from './ship.js';
 import { Drive } from './drive.js';
 import { createDriveAudio } from './audio.js';
 import { createUI } from './ui.js';
+import { createGalaxyMap } from './map.js';
 
 // Bodies farther than this are drawn on a shell at this distance, scaled down
 // to keep their apparent size. It keeps the depth range manageable.
@@ -60,16 +68,30 @@ const bodies = BODY_DEFS.map((d) => ({
   rel: new THREE.Vector3(),
   discPx: 0,
 }));
+// Nebulae: thousands of light-years away, but ordinary destinations all the same.
+for (const entry of NEBULA_CATALOG) bodies.push(makeNebulaBody(entry));
+// Galaxies: millions of light-years away, and our own seen from outside.
+if (MILKY_WAY) bodies.push(makeMilkyWayBody(MILKY_WAY));
+for (const entry of GALAXY_CATALOG) bodies.push(makeGalaxyBody(entry));
+// Small moons with a measured shape: for keeping clear of them, their size is
+// the farthest their surface reaches from the centre, not their mean radius.
+for (const b of bodies) if (MOON_SHAPES[b.id]) b.radius = MOON_SHAPES[b.id].maxKm;
 const byId = Object.fromEntries(bodies.map((b) => [b.id, b]));
 
-const sim = { timeMs: Date.now(), rate: 1 };
+// Starts at the real date and time, with time running at 5 minutes per second
+// so that moons and planets are visibly on the move.
+const sim = { timeMs: Date.now(), rate: 300 };
 const toggles = { labels: true, orbits: true };
 
 updateEphemeris(bodies, byId, new Date(sim.timeMs));
 
 const glare = createGlare();
-createSky(scene, glare.uniforms);
-for (const b of bodies) b.visual = createBodyVisual(b, scene);
+const sky = createSky(scene, glare.uniforms);
+// Nebulae and galaxies are drawn as their photographs; our own galaxy seen from
+// outside is a 3D disc; everything else is a globe.
+for (const b of bodies) {
+  b.visual = b.photo ? createPhotoVisual(b, scene) : b.cloud ? createNebulaVisual(b, scene) : createBodyVisual(b, scene);
+}
 
 // Orbit lines: one real revolution of each planet, sampled from the ephemeris.
 const orbitGroup = new THREE.Group();
@@ -105,16 +127,36 @@ const audio = createDriveAudio();
 window.addEventListener('pointerdown', () => audio.unlock());
 window.addEventListener('keydown', () => audio.unlock());
 const ui = createUI({ bodies, byId, ship, drive, sim, toggles, audio });
+const map = createGalaxyMap({
+  renderer, bodies, ship, drive, orbitGroup,
+  onPickStar: (star) => selectStar(star),
+  onPickBody: (body) => ui.pick(body),
+});
+document.getElementById('mapBtn').addEventListener('click', () => map.toggle());
 
 window.addEventListener('keydown', (e) => {
-  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+  if (typingInField(e)) return;
   if (e.code === 'KeyJ') drive.engage();
-  if (e.code === 'Escape') drive.cancel();
+  if (e.code === 'KeyN') map.toggle();
+  if (e.code === 'Escape') { if (map.open) map.close(); else drive.cancel(); }
 });
 
 let stars = null;
+
+// Constellation figures, drawn while the pointer is on one of their stars. Only
+// near the Sun: the lines join the stars' real places, and from another star
+// the figure would be an unrecognisable tangle.
+const CONSTELLATION_RANGE_KM = 1 * LY_KM;
+let constellations = null;
+let nearHome = true;
+createConstellations(scene)
+  .then((c) => {
+    constellations = c;
+    ui.setConstellationNames((s) => (nearHome && !map.open ? c.nameOf(s.con) : null));
+  })
+  .catch((err) => console.warn('constellation figures unavailable', err));
 createStars(scene, renderer.getPixelRatio(), glare.uniforms)
-  .then((s) => { stars = s; })
+  .then((s) => { stars = s; map.setStarGeometry(s.points.geometry); })
   .catch((err) => console.error('Stars failed to load:', err))
   .finally(() => document.getElementById('loading').classList.add('done'));
 
@@ -150,7 +192,7 @@ function selectStar(star) {
 
 fetch(`${import.meta.env.BASE_URL}data/stars-named.json`)
   .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-  .then((list) => ui.setStars(list, selectStar))
+  .then((list) => { ui.setStars(list, selectStar); map.setNamedStars(list); })
   .catch((err) => console.error('Star list failed to load:', err));
 
 // ------------------------------------------------------------ resize
@@ -164,6 +206,10 @@ function resize() {
   composer.setSize(width, height);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
+  // Real screen pixels per radian in the resting view: decides how close the
+  // ship may stop to a nebula before its photograph would start to blur.
+  const tanHalfFov = Math.tan((BASE_FOV * Math.PI) / 360);
+  setViewScale((height * renderer.getPixelRatio()) / (2 * tanHalfFov), width / height, tanHalfFov);
 }
 window.addEventListener('resize', resize);
 resize();
@@ -218,12 +264,24 @@ function frame(nowMs) {
   const pxToRad = (2 * Math.tan((camera.fov * Math.PI) / 360)) / height;
   const simDays = sim.timeMs / 86400000;
 
+  // Inside our galaxy the sky is the Milky Way panorama. Tens of thousands of
+  // light-years out it fades away and the galaxy itself comes into view instead
+  // (the two neighbours painted in the panorama brighten as it goes).
+  const home = 1 - THREE.MathUtils.smoothstep(camPos.length() / LY_KM, 2e4, 7e4);
+  sky.material.uniforms.uFade.value = home;
+
   for (const b of bodies) {
     b.rel.copy(b.pos).sub(camPos);
     const dist = b.rel.length();
+    if (b.isMilkyWay) b.fade = 1 - home;
+    else if (b.inPanorama) b.fade = 1 - 0.7 * home;
+    // A small galaxy that also appears in its big neighbour's photograph shows
+    // its own picture only when it is the destination or the ship is close.
+    else if (b.companionOf) b.fade = ship.target === b || dist < b.radius * 8 ? 1 : 0;
     const compress = dist > FAR_SHELL ? FAR_SHELL / dist : 1;
     if (b.kind === 'star') sunDir.set(0, 1, 0);
     else sunDir.copy(b.pos).negate().normalize();
+    if (b.cloud) b.wanted = ship.target === b;
     b.discPx = b.visual.update(b.rel, sunDir, compress, pxToRad, simDays, nowMs / 1000).discPx;
   }
 
@@ -238,16 +296,22 @@ function frame(nowMs) {
   orbitGroup.scale.setScalar(sunCompress);
 
   if (stars) setStarCamera(stars.uniforms, camPos, PC_KM);
+  nearHome = camPos.length() < CONSTELLATION_RANGE_KM;
+  constellations?.update(nearHome && !map.open ? ui.hoveredStar?.con : null, camPos, PC_KM, dt);
 
   ui.updateLabels(camera, width, height, (b) => b.rel, (b) => b.discPx);
   ui.updateNav(camera, width, height);
   hudClock += dt;
   if (hudClock > 0.1) { hudClock = 0; ui.updateHud(); }
 
-  composer.render();
+  // The map replaces the flight view while it is open.
+  ship.suspended = map.open;
+  map.update(width, height);
+  if (map.open) map.render();
+  else composer.render();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
 // Handy for debugging from the browser console.
-window.__sim = { sim, ship, drive, audio, bodies, byId, camera, renderer, scene, bloom, toggles };
+window.__sim = { sim, ship, drive, audio, map, bodies, byId, camera, renderer, scene, bloom, toggles };

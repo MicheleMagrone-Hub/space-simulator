@@ -40,6 +40,9 @@ button.on { background: rgba(90, 150, 255, 0.45); border-color: rgba(140, 190, 2
   width: 100%; margin-bottom: 4px; font: inherit; color: #dfe7f2; padding: 3px 6px;
   background: #131b2b; border: 1px solid rgba(140, 170, 220, 0.3); border-radius: 5px;
 }
+#nebulaList, #galaxyList { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
+.label.nebula { color: #ffb8d8; }
+.label.galaxy { color: #c9d6ff; }
 #starList { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; color: #8fa3c4; font-size: 12px; }
 .starRow { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
 .starRow .ly { color: #8fa3c4; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -105,17 +108,76 @@ select { width: 100%; margin-top: 3px; font: inherit; color: #dfe7f2; background
 #driveBar { height: 4px; border-radius: 2px; background: rgba(140, 170, 220, 0.18); overflow: hidden; margin-bottom: 8px; }
 #driveFill { height: 100%; width: 0; background: linear-gradient(90deg, #4aa8ff, #b7f0ff); box-shadow: 0 0 8px #7fd4ff; }
 #engage { letter-spacing: 0.12em; padding: 5px 14px; }
+#infoBtn { letter-spacing: 0.12em; padding: 5px 10px; margin-left: 4px; }
+#infoBtn:disabled { opacity: 0.35; cursor: default; }
 #engage:disabled { opacity: 0.35; cursor: default; }
 #engage.ready { background: rgba(90, 170, 255, 0.4); border-color: rgba(150, 210, 255, 0.8); }
 kbd { font: inherit; padding: 0 5px; border-radius: 3px; border: 1px solid rgba(160, 200, 255, 0.5); }
 #labels { transition: opacity 0.3s; }
 
-#credits {
-  position: fixed; right: 12px; bottom: 6px; max-width: 46%; text-align: right;
-  font-size: 10px; color: #6f7f9b; pointer-events: none; text-shadow: 0 0 3px #000;
-}
+/* ---- information card ---- */
+#info { top: 12px; right: 250px; width: 300px; max-height: calc(100% - 150px); overflow-y: auto; display: none; }
+#info.show { display: block; }
+body.map-open #info { right: 12px; z-index: 2; }
+#infoTitle { font-size: 15px; letter-spacing: 0.06em; color: #fff; padding-right: 22px; }
+#infoSub { color: #9fdcff; font-size: 12px; margin: 1px 0 8px; }
+#infoRows > div { display: flex; justify-content: space-between; gap: 14px; padding: 2px 0; border-top: 1px solid rgba(140, 170, 220, 0.1); font-size: 12px; }
+#infoRows > div > span:first-child { color: #8fa3c4; flex: 0 0 42%; }
+#infoRows > div > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+#infoNote { margin-top: 8px; font-size: 11px; line-height: 1.4; color: #a9b9d4; }
+#infoNote:empty { display: none; }
+#infoClose { position: absolute; top: 6px; right: 6px; padding: 0 6px; line-height: 18px; }
+
+/* ---- 3D map ---- */
+#mapBtn { margin-top: 6px; letter-spacing: 0.08em; }
+#mapLayer { position: fixed; inset: 0; display: none; cursor: grab; }
+#mapLayer:active { cursor: grabbing; }
+body.map-open #mapLayer { display: block; }
+/* The clock and the drive stay usable on top of the map: change the speed of
+   time and watch the planets move. */
+body.map-open #topbar, body.map-open #drive { z-index: 2; }
+body.map-open #labels, body.map-open #reticle, body.map-open #targetMark,
+body.map-open #targetArrow, body.map-open #starHover, body.map-open #hud,
+body.map-open #speedbar, body.map-open #dest { display: none !important; }
+#mapLabels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#mapPanel { left: 12px; bottom: 12px; max-width: 470px; cursor: default; }
+#mapScale { margin: 4px 0 8px; color: #cfe0ff; font-variant-numeric: tabular-nums; }
+#mapPanel .row { max-width: none; }
+#mapZoom { margin-top: 6px; align-items: center; }
+.rowLabel { color: #8fa3c4; margin-right: 2px; }
+.mapItem { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; white-space: nowrap; }
+.mapItem.hidden { display: none; }
+.mapItem i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #ffe9b8; }
+.mapItem span { position: absolute; left: 9px; top: -8px; font-size: 11px; letter-spacing: 0.04em; color: #cfe0ff; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+.mapItem:hover span { color: #fff; }
+.mapItem.star i { background: transparent; border: 1px solid rgba(255, 233, 184, 0.75); left: -5px; top: -5px; width: 10px; height: 10px; }
+.mapItem.sun i { background: #ffd66b; box-shadow: 0 0 10px #ffc94a; left: -5px; top: -5px; width: 10px; height: 10px; }
+.mapItem.sun span { color: #ffe9b8; }
+.mapItem.planet i { box-shadow: 0 0 4px rgba(255, 255, 255, 0.5); }
+.mapItem.nebula i { background: radial-gradient(circle, rgba(255, 120, 170, 0.35), rgba(255, 120, 170, 0.08) 60%, transparent 72%); border: 1px solid rgba(255, 150, 190, 0.45); }
+.mapItem.nebula span { color: #ffb8d8; }
+.mapItem.galaxy i { background: radial-gradient(circle, rgba(200, 215, 255, 0.5), rgba(170, 190, 255, 0.1) 60%, transparent 72%); border: 1px solid rgba(190, 205, 255, 0.5); }
+.mapItem.galaxy span { color: #c9d6ff; }
+.mapItem.ship i { background: none; border-radius: 0; width: 0; height: 0; left: -7px; top: -10px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 14px solid #7dffb0; filter: drop-shadow(0 0 5px #7dffb0); }
+.mapItem.ship span { color: #7dffb0; top: -6px; left: 12px; }
+.mapItem.ship { cursor: default; }
+.mapItem.selected i { outline: 2px solid #7dffb0; outline-offset: 3px; }
+.mapItem.selected span { color: #7dffb0; }
+
+#creditsBtn { position: fixed; right: 12px; bottom: 10px; padding: 2px 9px; font-size: 11px; letter-spacing: 0.08em;
+  color: #9fb0cc; background: rgba(8, 12, 20, 0.5); z-index: 3; }
+#creditsBtn.on { color: #fff; }
+#credits { right: 12px; bottom: 38px; max-width: 430px; font-size: 12px; line-height: 1.55; color: #c3cfe3; display: none; z-index: 3; }
+#credits.show { display: block; }
+#credits b { color: #dfe7f2; font-weight: 600; }
+#credits a { color: #8fb0e6; }
 
 @media (max-width: 1150px) {
+  /* Below the drive panel when there is no room beside it. */
+  body:not(.map-open) #info { top: 132px; max-height: calc(100% - 290px); }
+  /* Keep the clock panel clear of the drive panel in the middle, so none of
+     the time buttons end up hidden underneath it. */
+  #topbar { max-width: max(230px, calc(50% - 150px)); }
   #speedbar { left: 12px; bottom: 112px; transform: none; width: 324px; min-width: 0; }
   #hud { min-width: 324px; }
 }

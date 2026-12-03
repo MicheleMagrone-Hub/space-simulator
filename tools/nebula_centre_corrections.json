@@ -1,0 +1,92 @@
+{
+ "lagoon": {
+  "centreRaDeg": 271.0261,
+  "centreDecDeg": -24.26966,
+  "shiftArcmin": 9.7
+ },
+ "eagle": {
+  "centreRaDeg": 274.70588,
+  "centreDecDeg": -13.76386,
+  "shiftArcmin": 3.38
+ },
+ "carina": {
+  "centreRaDeg": 161.69881,
+  "centreDecDeg": -60.02279,
+  "shiftArcmin": 24.13
+ },
+ "north-america": {
+  "centreRaDeg": 313.2498,
+  "centreDecDeg": 44.44611,
+  "shiftArcmin": 12.33
+ },
+ "cats-paw": {
+  "centreRaDeg": 260.03809,
+  "centreDecDeg": -35.94854,
+  "shiftArcmin": 2.41
+ },
+ "california": {
+  "centreRaDeg": 60.2287,
+  "centreDecDeg": 36.38454,
+  "shiftArcmin": 35.58
+ },
+ "elephant-trunk": {
+  "centreRaDeg": 323.99397,
+  "centreDecDeg": 57.48061,
+  "shiftArcmin": 4.14
+ },
+ "pleiades": {
+  "centreRaDeg": 56.58136,
+  "centreDecDeg": 24.10044,
+  "shiftArcmin": 1.59
+ },
+ "witch-head": {
+  "centreRaDeg": 76.3378,
+  "centreDecDeg": -6.97831,
+  "shiftArcmin": 21.94
+ },
+ "m78": {
+  "centreRaDeg": 86.67298,
+  "centreDecDeg": 0.09467,
+  "shiftArcmin": 1.43
+ },
+ "iris": {
+  "centreRaDeg": 315.36771,
+  "centreDecDeg": 68.12117,
+  "shiftArcmin": 10.73
+ },
+ "helix": {
+  "centreRaDeg": 337.41029,
+  "centreDecDeg": -20.82514,
+  "shiftArcmin": 0.72
+ },
+ "southern-ring": {
+  "centreRaDeg": 151.75511,
+  "centreDecDeg": -40.43998,
+  "shiftArcmin": 0.05
+ },
+ "crab": {
+  "centreRaDeg": 83.6323,
+  "centreDecDeg": 22.01201,
+  "shiftArcmin": 0.14
+ },
+ "veil": {
+  "centreRaDeg": 312.91076,
+  "centreDecDeg": 31.03689,
+  "shiftArcmin": 43.45
+ },
+ "horsehead": {
+  "centreRaDeg": 85.25487,
+  "centreDecDeg": -2.44979,
+  "shiftArcmin": 0.74
+ },
+ "coalsack": {
+  "centreRaDeg": 187.00783,
+  "centreDecDeg": -64.89847,
+  "shiftArcmin": 0.21
+ },
+ "barnard-68": {
+  "centreRaDeg": 260.6643,
+  "centreDecDeg": -23.83277,
+  "shiftArcmin": 0.48
+ }
+}

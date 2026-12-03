@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catalogo foto · Space Simulator</title>
+<!--
+  Working tool, not part of the published game: a catalogue of every nebula and
+  galaxy photograph that was downloaded, to mark each one as keep / look for a
+  better one / remove. Open it through the dev server:
+  http://localhost:5173/photo-review.html
+  Data: tools/build_photo_review.py. Choices are stored by the dev server in
+  data-raw/review/decisions.json (see vite.config.js).
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, 'Segoe UI', sans-serif; background: #0b0f17; color: #dfe7f2; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(11, 15, 23, 0.94); backdrop-filter: blur(6px);
+           border-bottom: 1px solid #243047; padding: 12px 18px; }
+  h1 { margin: 0 0 4px; font-size: 18px; letter-spacing: 0.04em; }
+  .sub { color: #9fb0cc; font-size: 13px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; }
+  .group { display: flex; gap: 4px; align-items: center; }
+  .group span { color: #8fa3c4; margin-right: 2px; }
+  button { font: inherit; color: #dfe7f2; cursor: pointer; padding: 5px 10px; border-radius: 6px;
+           background: #18202f; border: 1px solid #2c3a55; }
+  button:hover { background: #222d42; }
+  button.on { background: #2b4a85; border-color: #5d8fe0; }
+  #saved { margin-left: auto; color: #8fa3c4; font-size: 13px; }
+  #saved.err { color: #ff9c9c; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; padding: 16px 18px 60px; }
+  .card { background: #121926; border: 1px solid #243047; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+          border-left: 5px solid #3a4763; }
+  .card.keep { border-left-color: #43c172; }
+  .card.replace { border-left-color: #e6a93c; }
+  .card.remove { border-left-color: #e2574c; }
+  .pic { position: relative; background: #000; aspect-ratio: 4 / 3; cursor: zoom-in; }
+  .pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pic .which { position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; }
+  .pic .which button { padding: 2px 8px; font-size: 12px; background: rgba(10, 14, 22, 0.8); }
+  .pic .which button.on { background: #2b4a85; }
+  .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .name { font-size: 16px; font-weight: 600; }
+  .kind { color: #9fdcff; font-size: 12px; }
+  .facts { color: #a9b9d4; font-size: 12.5px; }
+  .facts b { color: #dfe7f2; font-weight: 500; }
+  .warn { color: #f0c06a; }
+  .credit { color: #7f90ad; font-size: 12px; }
+  .credit a { color: #8fb0e6; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .choice button { padding: 7px 4px; font-size: 13px; }
+  .choice .keep.on { background: #1f6b3c; border-color: #43c172; }
+  .choice .replace.on { background: #7a5713; border-color: #e6a93c; }
+  .choice .remove.on { background: #7d2a24; border-color: #e2574c; }
+  input.note { width: 100%; font: inherit; font-size: 12.5px; color: #dfe7f2; background: #0d131e; border: 1px solid #2c3a55;
+               border-radius: 6px; padding: 5px 8px; }
+  #zoom { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); display: none; z-index: 20; cursor: zoom-out;
+          align-items: center; justify-content: center; }
+  #zoom.show { display: flex; }
+  #zoom img { max-width: 96vw; max-height: 96vh; }
+  #error { padding: 40px; color: #ff9c9c; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Catalogo foto: nebulose e galassie</h1>
+  <div class="sub">Per ogni foto scegli se tenerla, se va cercata una migliore, o se l'oggetto va tolto dal gioco. Le scelte si salvano da sole.</div>
+  <div class="bar">
+    <div class="group" id="fKind"><span>Mostra</span>
+      <button data-v="all" class="on">Tutte</button><button data-v="nebula">Nebulose</button><button data-v="galaxy">Galassie</button></div>
+    <div class="group" id="fState"><span>Stato</span>
+      <button data-v="all" class="on">Tutte</button><button data-v="none">Da decidere</button>
+      <button data-v="keep">Tenute</button><button data-v="replace">Da sostituire</button><button data-v="remove">Da togliere</button></div>
+    <div class="group"><button id="copy" title="Copia le scelte negli appunti">Copia le scelte</button></div>
+    <div id="count"></div>
+    <div id="saved"></div>
+  </div>
+</header>
+<div id="error"></div>
+<main id="grid"></main>
+<div id="zoom"><img alt="" /></div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const LABEL = { keep: 'Tieni', replace: 'Cerca di meglio', remove: 'Togli dal gioco' };
+const KIND = { nebula: 'Nebulosa', galaxy: 'Galassia' };
+const KEY = 'spacesim.photoReview';
+
+let items = [];
+let decisions = {};
+let filterKind = 'all';
+let filterState = 'all';
+
+const nf = new Intl.NumberFormat('it-IT', { maximumSignificantDigits: 3 });
+function distance(ly) {
+  if (ly == null) return '';
+  return ly >= 1e6 ? `${nf.format(ly / 1e6)} milioni di anni luce` : `${nf.format(ly)} anni luce`;
+}
+
+let saveTimer = 0;
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(decisions));
+  clearTimeout(saveTimer);
+  $('saved').textContent = 'Salvataggio…';
+  $('saved').className = '';
+  saveTimer = setTimeout(async () => {
+    try {
+      const res = await fetch('/__photo-review', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ savedAt: new Date().toISOString(), decisions }) });
+      if (!res.ok) throw new Error(String(res.status));
+      $('saved').textContent = 'Scelte salvate';
+    } catch {
+      $('saved').textContent = 'Non salvato su file (resta nel browser): usa "Copia le scelte"';
+      $('saved').className = 'err';
+    }
+  }, 300);
+}
+
+function counts() {
+  const c = { keep: 0, replace: 0, remove: 0 };
+  for (const it of items) { const d = decisions[it.key]?.choice; if (d) c[d]++; }
+  const done = c.keep + c.replace + c.remove;
+  $('count').textContent = `${done} di ${items.length} decise · ${c.keep} tenute · ${c.replace} da sostituire · ${c.remove} da togliere`;
+}
+
+function visible(it) {
+  if (filterKind !== 'all' && it.kind !== filterKind) return false;
+  const d = decisions[it.key]?.choice;
+  if (filterState === 'none') return !d;
+  return filterState === 'all' || d === filterState;
+}
+
+function card(it) {
+  const el = document.createElement('div');
+  const d = decisions[it.key] ?? {};
+  el.className = `card ${d.choice ?? ''}`;
+
+  const pic = document.createElement('div');
+  pic.className = 'pic';
+  const img = document.createElement('img');
+  img.decoding = 'async';
+  img.alt = it.name;
+  img.src = `/${it.preview}`;
+  pic.appendChild(img);
+  if (it.texture) {
+    const which = document.createElement('div');
+    which.className = 'which';
+    const views = [['Foto originale', `/${it.preview}`], ['Com’è nel gioco', `/${it.texture}`]];
+    for (const [label, src] of views) {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.className = src === img.getAttribute('src') ? 'on' : '';
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        img.src = src;
+        for (const o of which.children) o.classList.toggle('on', o === b);
+      });
+      which.appendChild(b);
+    }
+    pic.appendChild(which);
+  }
+  pic.addEventListener('click', () => { $('zoom').firstElementChild.src = img.src; $('zoom').classList.add('show'); });
+  el.appendChild(pic);
+
+  const body = document.createElement('div');
+  body.className = 'body';
+  const add = (cls, html) => { const n = document.createElement('div'); n.className = cls; n.innerHTML = html; body.appendChild(n); return n; };
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  add('name', esc(it.name));
+  add('kind', `${KIND[it.kind]} · ${esc(it.type ?? '')}${it.catalog?.length ? ` · ${esc(it.catalog.join(', '))}` : ''}${it.distanceLy ? ` · ${distance(it.distanceLy)}` : ''}`);
+
+  const facts = [`Originale <b>${it.originalPx[0].toLocaleString('it-IT')} × ${it.originalPx[1].toLocaleString('it-IT')} px</b> (${it.originalMB} MB)`];
+  if (it.detailPx) facts.push(`dettaglio reale nel gioco <b>${it.detailPx.toLocaleString('it-IT')} px</b>`);
+  add('facts', facts.join(' · '));
+
+  const warnings = [];
+  if (it.detailPx && it.detailPx < 1200) warnings.push('risoluzione bassa');
+  if (it.placement === 'assumed') warnings.push('posizione sul cielo ipotizzata (la fonte non la pubblica)');
+  if (warnings.length) add('facts warn', `⚠ ${warnings.join(' · ')}`);
+  if (it.colourNote) add('facts', `Colori: ${esc(it.colourNote)}`);
+  add('credit', `${esc(it.credit ?? 'credito non indicato')}${it.licence ? ` · ${esc(it.licence)}` : ''}${it.pageUrl ? ` · <a href="${esc(it.pageUrl)}" target="_blank" rel="noopener">fonte</a>` : ''}`);
+
+  const note = document.createElement('input');
+  note.className = 'note';
+  note.placeholder = 'Nota (facoltativa): cosa non va, o un link a una foto migliore';
+  note.value = d.note ?? '';
+  note.addEventListener('change', () => {
+    decisions[it.key] = { ...(decisions[it.key] ?? {}), note: note.value.trim() };
+    if (!decisions[it.key].note) delete decisions[it.key].note;
+    save();
+  });
+  body.appendChild(note);
+
+  const choice = document.createElement('div');
+  choice.className = 'choice';
+  for (const v of ['keep', 'replace', 'remove']) {
+    const b = document.createElement('button');
+    b.textContent = LABEL[v];
+    b.className = `${v}${d.choice === v ? ' on' : ''}`;
+    b.addEventListener('click', () => {
+      const cur = decisions[it.key] ?? {};
+      if (cur.choice === v) delete cur.choice; else cur.choice = v; // a second click clears it
+      if (Object.keys(cur).length) decisions[it.key] = cur; else delete decisions[it.key];
+      el.className = `card ${cur.choice ?? ''}`;
+      for (const o of choice.children) o.classList.toggle('on', o === b && cur.choice === v);
+      counts();
+      save();
+    });
+    choice.appendChild(b);
+  }
+  body.appendChild(choice);
+  el.appendChild(body);
+  return el;
+}
+
+function render() {
+  const grid = $('grid');
+  grid.textContent = '';
+  for (const it of items) if (visible(it)) grid.appendChild(card(it));
+  counts();
+}
+
+function bindFilter(id, set) {
+  for (const b of $(id).querySelectorAll('button')) {
+    b.addEventListener('click', () => {
+      for (const o of $(id).querySelectorAll('button')) o.classList.toggle('on', o === b);
+      set(b.dataset.v);
+      render();
+    });
+  }
+}
+bindFilter('fKind', (v) => { filterKind = v; });
+bindFilter('fState', (v) => { filterState = v; });
+$('zoom').addEventListener('click', () => $('zoom').classList.remove('show'));
+$('copy').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(JSON.stringify(decisions, null, 1));
+  $('saved').textContent = 'Scelte copiate negli appunti';
+});
+
+try {
+  const catalog = await (await fetch('/data-raw/review/catalog.json')).json();
+  items = catalog.items.map((it) => ({ ...it, key: `${it.kind}:${it.id}` }));
+  let stored = {};
+  try { stored = (await (await fetch('/__photo-review')).json()).decisions ?? {}; } catch { /* no dev server helper */ }
+  const local = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+  decisions = Object.keys(stored).length ? stored : local;
+  render();
+} catch (err) {
+  $('error').style.display = 'block';
+  $('error').textContent = `Catalogo non trovato. Esegui "python -I tools/build_photo_review.py" e apri la pagina dal server di sviluppo. (${err.message})`;
+}
+</script>
+</body>
+</html>

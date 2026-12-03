@@ -2,19 +2,28 @@
 // charges, then it jumps. In-system trips are a "cruise" (stars streak past);
 // trips between stars go through a hyperspace tunnel and drop out near the star.
 import * as THREE from 'three';
+import { arrivalDistance } from './ship.js';
 
 const ALIGN_TOLERANCE = THREE.MathUtils.degToRad(1.5);
 export const CHARGE_TIME = 5; // seconds: long enough for the drive sound to build up
 const INTERSTELLAR_KM = 1.5e11; // about 1000 AU
 
+// Moments of the trip, in its `phase` (0 = jump, 0.3 = starts braking, 1 = arrival). The approach now takes up most
+// of the second half, so the effects clear early to leave it in plain view.
+export const STREAKS_FADE = [0.3, 0.5]; // star streaks die away between these
+export const DROP_OUT_AT = 0.38; // leaving hyperspace
+const APPROACH_FROM = 0.5; // the destination is visibly growing from here
+
 const smooth = (x, a, b) => THREE.MathUtils.smoothstep(x, a, b);
+const tmp = new THREE.Vector3();
 
 export class Drive {
   constructor(ship) {
     this.ship = ship;
     this.state = 'idle'; // idle | aligning | charging | jump
     this.charge = 0; // 0..1 while charging
-    this.progress = 0; // 0..1 along the trip
+    this.progress = 0; // 0..1 along the trip, by the clock
+    this.phase = 0; // 0..1 along the trip, by what the ship is doing: 0.3 is where it stops speeding up
     this.warp = 0; // streak strength for the renderer
     this.tunnel = 0; // tunnel opacity for the renderer
     this.flash = 0;
@@ -37,7 +46,13 @@ export class Drive {
   get atDestination() {
     const target = this.ship.target;
     if (!target || this.busy) return false;
-    return this.ship.distanceTo(target) < target.radius * (target.arrive ?? 3.2) * 1.5;
+    const arrive = arrivalDistance(target);
+    // A body that names the side trips arrive on (our own galaxy, which the
+    // ship starts inside) counts as reached only near that arrival point.
+    if (target.arriveDir) {
+      return this.ship.worldPos(tmp).sub(target.pos).addScaledVector(target.arriveDir, -arrive).length() < arrive * 0.5;
+    }
+    return this.ship.distanceTo(target) < arrive * 1.5;
   }
 
   say(text) {
@@ -58,6 +73,7 @@ export class Drive {
     this.state = 'aligning';
     this.charge = 0;
     this.progress = 0;
+    this.phase = 0;
     ship.inputLocked = true;
     ship.settle = null;
     ship.vel.set(0, 0, 0);
@@ -75,6 +91,7 @@ export class Drive {
     this.state = 'idle';
     this.charge = 0;
     this.progress = 0;
+    this.phase = 0;
     this.ship.inputLocked = false;
   }
 
@@ -113,12 +130,18 @@ export class Drive {
         if (!a) { this._finish(); break; }
         const tau = a.t / a.T;
         this.progress = tau;
+        // The effects are timed by what the ship is doing, not by the clock:
+        // the moment it stops speeding up and starts braking comes at a third
+        // of a trip between planets but at two thirds or more of a trip to a
+        // nebula or galaxy. `phase` puts that moment at 0.3 for every trip.
+        const phase = tau < a.tauM ? (0.3 * tau) / a.tauM : 0.3 + (0.7 * (tau - a.tauM)) / (1 - a.tauM);
+        this.phase = phase;
         // Streaks build up as the ship leaves and clear well before arrival,
         // so the destination is seen growing while the ship brakes.
-        warpGoal = smooth(tau, 0.0, 0.1) * (1 - smooth(tau, 0.5, 0.78));
+        warpGoal = smooth(phase, 0.0, 0.08) * (1 - smooth(phase, STREAKS_FADE[0], STREAKS_FADE[1]));
         if (this.interstellar) {
-          tunnelGoal = smooth(tau, 0.05, 0.14) * (1 - smooth(tau, 0.5, 0.55));
-          if (tau > 0.52 && !this._dropped) { this.flash = 0.9; this._dropped = true; }
+          tunnelGoal = smooth(phase, 0.04, 0.1) * (1 - smooth(phase, DROP_OUT_AT - 0.02, DROP_OUT_AT + 0.03));
+          if (phase > DROP_OUT_AT && !this._dropped) { this.flash = 0.9; this._dropped = true; }
         }
         break;
       }
@@ -138,8 +161,8 @@ export class Drive {
       case 'aligning': return 'ALIGNING TO DESTINATION';
       case 'charging': return 'DRIVE CHARGING';
       case 'jump':
-        if (this.progress > 0.78) return 'APPROACH · DECELERATING';
-        if (this.interstellar) return this.progress < 0.52 ? 'HYPERSPACE' : 'DROPPING OUT';
+        if (this.phase > APPROACH_FROM) return 'APPROACH · DECELERATING';
+        if (this.interstellar) return this.phase < DROP_OUT_AT ? 'HYPERSPACE' : 'DROPPING OUT';
         return 'CRUISE';
       default:
         if (!this.ship.target) return 'NO DESTINATION';

@@ -50,15 +50,16 @@ const WarpShader = {
       vec2 p = vec2(c.x * uAspect, c.y);
       float r = length(p) + 1e-4;
       float ang = atan(p.y, p.x) / 6.2831853 + 0.5;
-      float depth = 0.35 / r + uTime * 2.2;
-      float s1 = pnoise(vec2(ang * 90.0, depth * 3.0), 90.0);
-      float s2 = pnoise(vec2(ang * 40.0 + 7.0, depth * 1.3), 40.0);
-      float streak = pow(s1, 7.0) * 1.7 + pow(s2, 5.0) * 0.7;
-      float cloud = pnoise(vec2(ang * 8.0, depth * 0.35), 8.0);
-      vec3 base = mix(vec3(0.02, 0.05, 0.18), vec3(0.2, 0.09, 0.4), cloud);
-      vec3 col = base * (0.3 + 0.8 * cloud) + vec3(0.6, 0.82, 1.0) * streak;
-      col *= smoothstep(0.0, 0.3, r);
-      col += vec3(0.75, 0.9, 1.0) * exp(-r * r * 90.0) * 1.1; // light at the end
+      float depth = 0.35 / r + uTime * 2.6;
+      // A light touch: a deep, dark tint, thin sparse threads of light and a
+      // small glow ahead. The streaking stars stay visible underneath.
+      float s1 = pnoise(vec2(ang * 520.0, depth * 2.4), 520.0);
+      float s2 = pnoise(vec2(ang * 260.0 + 7.0, depth * 1.3), 260.0);
+      float threads = pow(s1, 14.0) * 0.55 + pow(s2, 11.0) * 0.25;
+      float cloud = pnoise(vec2(ang * 6.0, depth * 0.3), 6.0);
+      vec3 col = mix(vec3(0.002, 0.006, 0.025), vec3(0.014, 0.01, 0.045), cloud);
+      col += vec3(0.5, 0.72, 1.0) * threads * smoothstep(0.03, 0.5, r);
+      col += vec3(0.6, 0.8, 1.0) * exp(-r * r * 220.0) * 0.3; // faint light ahead
       return col;
     }
 
@@ -95,7 +96,7 @@ const WarpShader = {
       } else {
         col = texture2D(tDiffuse, vUv).rgb;
       }
-      if (uTunnel > 0.002) col = mix(col, tunnel(c), uTunnel);
+      if (uTunnel > 0.002) col = mix(col, col * 0.4 + tunnel(c), uTunnel);
       col += vec3(0.85, 0.93, 1.0) * uFlash * 2.5;
       gl_FragColor = vec4(col, 1.0);
     }`,

@@ -10,7 +10,7 @@
 //
 // Everything is built by buildVoices() on whichever audio context it is given,
 // so the same code can run live or be rendered offline for testing.
-import { CHARGE_TIME } from './drive.js';
+import { CHARGE_TIME, DROP_OUT_AT } from './drive.js';
 
 const MASTER_VOLUME = 0.5;
 const ENGINE_HZ = 110; // fundamental of the engine drone
@@ -282,7 +282,7 @@ export function createSequencer(voices, chargeTime = CHARGE_TIME) {
         jumpPlayed = true;
       }
     }
-    const dropped = drive.state === 'jump' && drive.interstellar && drive.progress > 0.52;
+    const dropped = drive.state === 'jump' && drive.interstellar && drive.phase > DROP_OUT_AT;
     if (dropped && !lastDropped) voices.dropOut(t);
     lastDropped = dropped;
     if (drive.tunnel > 0.6 && t >= nextChirp) {
@@ -303,31 +303,36 @@ const READY_LINE_SECONDS = 1.7; // how long "Warp drive initialized" takes to sa
  */
 function createShipVoice() {
   const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
-  // Preferred voices, best first; anything English will do as a last resort.
-  const PREFERRED = [/Google UK English Female/i, /Microsoft (Sonia|Libby|Aria|Jenny)/i, /Samantha|Karen|Serena/i, /Zira|Hazel/i];
-  let voice = null;
+  // Soft female English voices, best first.
+  const PREFERRED = [
+    /Microsoft (Sonia|Libby|Maisie).*Natural/i, /Microsoft (Aria|Jenny|Ava|Emma|Michelle).*Natural/i,
+    /Google UK English Female/i, /Microsoft (Sonia|Libby|Hazel|Susan)/i, /Serena|Kate|Martha|Stephanie/i,
+    /Samantha|Karen|Moira|Tessa|Fiona/i, /Microsoft (Aria|Jenny|Zira)/i, /female/i,
+  ];
+  const MALE = /\b(male|David|Mark|George|Ryan|Guy|Daniel|Thomas|Oliver|James|Richard|Alex|Fred|Arthur|Gordon)\b/i;
   function pickVoice() {
-    const all = synth.getVoices().filter((v) => /^en[-_]/i.test(v.lang));
+    // Only ever an English voice: another language's voice reading English
+    // sounds wrong (an Italian voice was mistaken for a Russian accent).
+    const english = synth.getVoices().filter((v) => /^en[-_]/i.test(v.lang));
     for (const pattern of PREFERRED) {
-      const found = all.find((v) => pattern.test(v.name));
+      const found = english.find((v) => pattern.test(v.name));
       if (found) return found;
     }
-    return all.find((v) => /en[-_]GB/i.test(v.lang)) ?? all[0] ?? null;
+    return english.find((v) => !MALE.test(v.name)) ?? null;
   }
-  if (synth) {
-    voice = pickVoice();
-    synth.addEventListener?.('voiceschanged', () => { voice = pickVoice(); });
-  }
+  if (synth) synth.getVoices(); // some browsers only start loading the list when first asked
   return {
     say(text) {
       if (!synth) return;
+      const voice = pickVoice();
+      if (!voice) return; // no suitable English voice on this device: stay silent
       synth.cancel(); // never let lines queue up behind each other
       const line = new SpeechSynthesisUtterance(text);
-      if (voice) line.voice = voice;
-      line.lang = voice?.lang ?? 'en-GB';
-      line.rate = 0.95;
-      line.pitch = 0.85;
-      line.volume = 0.9;
+      line.voice = voice;
+      line.lang = voice.lang;
+      line.rate = 0.92;
+      line.pitch = 1.0;
+      line.volume = 0.85;
       synth.speak(line);
     },
     hush() {
