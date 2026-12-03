@@ -13,7 +13,7 @@
          sent. It never runs on a developer's own machine. -->
     <script>
     (function () {
-      var ENDPOINT = ''; // address of the spreadsheet's web app (https://script.google.com/macros/s/.../exec)
+      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxZ5b1PHSGYLhrXeeiyxSHtSyuMHXQ8NNb-URtgrQzNnvXPM3vdlOGMIIAFHJ0LnWji/exec'; // address of the spreadsheet's web app (https://script.google.com/macros/s/.../exec)
       var SITE = 'simulator';
       window.countEvent = function () {};
       if (!ENDPOINT || /^(localhost|127[.]|[[]::1[]])/.test(location.hostname) || location.protocol === 'file:') return;
