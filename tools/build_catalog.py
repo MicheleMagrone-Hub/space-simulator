@@ -469,9 +469,18 @@ with open(os.path.join(ROOT, 'src', 'data', 'moon-shapes.json'), encoding='utf-8
     MOON_SHAPES = json.load(_fh)
 
 
-def export_texture(name, grey=False):
-    """Copy a surface map into the catalogue, reduced to LIVE_TEX_W; returns its path."""
-    os.makedirs(TEX_OUT, exist_ok=True)
+SMALL_TEX_W = 512       # the maps for the small pictures in the list of worlds
+
+
+def export_texture(name, grey=False, small=False):
+    """Copy a surface map into the catalogue, reduced to LIVE_TEX_W (or SMALL_TEX_W); returns its path."""
+    os.makedirs(os.path.join(TEX_OUT, 's'), exist_ok=True)
+    if small:
+        out = 's/' + os.path.splitext(name)[0] + '.jpg'
+        im = Image.open(os.path.join(TEX, name)).convert('L' if grey else 'RGB')
+        im.resize((SMALL_TEX_W, SMALL_TEX_W // 2), Image.LANCZOS).save(
+            os.path.join(TEX_OUT, out), 'JPEG', quality=82, optimize=True)
+        return f'./tex/{out}'
     im = Image.open(os.path.join(TEX, name))
     if name.endswith('.png'):       # the rings: a strip with transparency, kept as it is
         out = name
@@ -501,10 +510,11 @@ def globe_data(b, f):
         'soft': b['soft'] or 0.0,
         'sun': b['id'] == 'sun',
     }
-    if b['id'] == 'sun':
-        g['tex'] = export_texture('2k_sun.jpg')
-    elif b['tex']:
-        g['tex'] = export_texture(b['tex'])
+    g['small'] = {}
+    tex = '2k_sun.jpg' if b['id'] == 'sun' else b['tex']
+    if tex:
+        g['tex'] = export_texture(tex)
+        g['small']['tex'] = export_texture(tex, small=True)
     if b.get('atmo'):
         g['atmo'] = [*b['atmo']['color'], b['atmo']['strength']]
     if ring:
@@ -521,6 +531,8 @@ def globe_data(b, f):
     if b['id'] == 'earth':
         g['night'] = export_texture(b['night'])
         g['clouds'] = export_texture(b['clouds'], grey=True)
+        g['small']['night'] = export_texture(b['night'], small=True)
+        g['small']['clouds'] = export_texture(b['clouds'], grey=True, small=True)
     return g
 
 
@@ -537,8 +549,9 @@ def add_globes():
             e['globe'] = globe_data(byid[e['id']], facts[e['id']])
     with open(path, 'w', encoding='utf-8') as fh:
         json.dump(catalog, fh, ensure_ascii=False, separators=(',', ':'))
-    size = sum(os.path.getsize(os.path.join(TEX_OUT, f)) for f in os.listdir(TEX_OUT))
-    print(f'turning globes: {len(os.listdir(TEX_OUT))} maps, {size / 1e6:.1f} MB')
+    size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(TEX_OUT) for f in fs)
+    small = sum(os.path.getsize(os.path.join(TEX_OUT, 's', f)) for f in os.listdir(os.path.join(TEX_OUT, 's')))
+    print(f'turning globes: {size / 1e6:.1f} MB of maps, of which {small / 1e6:.2f} MB for the small pictures')
 
 
 def save_webp(im, name):
