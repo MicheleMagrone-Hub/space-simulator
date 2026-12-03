@@ -28,6 +28,7 @@ import json
 import math
 from decimal import ROUND_HALF_UP, Decimal
 import os
+import sys
 import re
 
 import numpy as np
@@ -453,6 +454,93 @@ def render_globe(b, byid):
     return Image.fromarray(np.round(np.clip(out, 0, 1) * 255).astype(np.uint8), 'RGBA')
 
 
+# ---------------------------------------------------------------- turning globes
+# The page can also draw each world live, turning on its axis. For that it
+# needs the surface maps themselves (reduced) and the few numbers the still
+# picture above is made from, so that the live globe matches it.
+
+LIVE_TEX_W = 2048       # a power of two, so the map can wrap round the globe in WebGL
+TEX_OUT = os.path.join(OUT, 'tex')
+RETROGRADE = {'venus', 'uranus', 'pluto'}   # turn the other way
+SPIN_HOURS = {'himalia': 7.7819, 'phoebe': 9.27365, 'hyperion': 312.0}   # src/bodies.js, src/ephemeris.js
+
+
+with open(os.path.join(ROOT, 'src', 'data', 'moon-shapes.json'), encoding='utf-8') as _fh:
+    MOON_SHAPES = json.load(_fh)
+
+
+def export_texture(name, grey=False):
+    """Copy a surface map into the catalogue, reduced to LIVE_TEX_W; returns its path."""
+    os.makedirs(TEX_OUT, exist_ok=True)
+    im = Image.open(os.path.join(TEX, name))
+    if name.endswith('.png'):       # the rings: a strip with transparency, kept as it is
+        out = name
+        im.convert('RGBA').resize((LIVE_TEX_W, 16), Image.LANCZOS).save(os.path.join(TEX_OUT, out))
+    else:
+        out = os.path.splitext(name)[0] + '.jpg'
+        im = im.convert('L' if grey else 'RGB').resize((LIVE_TEX_W, LIVE_TEX_W // 2), Image.LANCZOS)
+        im.save(os.path.join(TEX_OUT, out), 'JPEG', quality=84, optimize=True)
+    return f'./tex/{out}'
+
+
+def globe_data(b, f):
+    """What the page needs to draw this body turning: the inputs of render_globe()."""
+    re_km = b['radius']
+    radii = [r / re_km for r in b['radii']] if b['radii'] else [1, 1 - (b['flattening'] or 0), 1]
+    ring = b.get('ring')
+    hours = SPIN_HOURS.get(b['id']) or f.get('rotationPeriodHours') or (f.get('orbitalPeriodDays') or 0) * 24
+    g = {
+        'radii': [round(r, 5) for r in radii],
+        'tiltDeg': 22.0 if ring else 12.0,
+        'lonDeg': 60.0 if b['radii'] else 0.0,
+        'fill': 0.72 if b['id'] == 'sun' else 0.9,
+        'turnHours': round(-hours if b['id'] in RETROGRADE else hours, 5),
+        'colour': b['surfaceColor'] or b['color'],
+        'tint': b['tint'] or [1, 1, 1],
+        'saturation': b['saturation'] or PLANET_SATURATION,
+        'soft': b['soft'] or 0.0,
+        'sun': b['id'] == 'sun',
+    }
+    if b['id'] == 'sun':
+        g['tex'] = export_texture('2k_sun.jpg')
+    elif b['tex']:
+        g['tex'] = export_texture(b['tex'])
+    if b.get('atmo'):
+        g['atmo'] = [*b['atmo']['color'], b['atmo']['strength']]
+    if ring:
+        g['ring'] = {'inner': round(ring['inner'] / re_km, 5), 'outer': round(ring['outer'] / re_km, 5),
+                     'tex': export_texture(ring['tex'])}
+    shape = MOON_SHAPES.get(b['id'])
+    if shape:
+        # A measured shape: the map of the surface's distance from the centre.
+        os.makedirs(TEX_OUT, exist_ok=True)
+        out = 'shape-' + os.path.basename(shape['file'])
+        im = Image.open(os.path.join(ROOT, 'public', shape['file'])).convert('L')
+        im.resize((512, 256), Image.BICUBIC).save(os.path.join(TEX_OUT, out))
+        g['shape'] = {'tex': f'./tex/{out}', 'min': round(shape['minKm'] / shape['maxKm'], 5)}
+    if b['id'] == 'earth':
+        g['night'] = export_texture(b['night'])
+        g['clouds'] = export_texture(b['clouds'], grey=True)
+    return g
+
+
+def add_globes():
+    """Add the turning-globe data to an existing catalog.json, without redrawing anything."""
+    path = os.path.join(OUT, 'catalog.json')
+    with open(path, encoding='utf-8') as fh:
+        catalog = json.load(fh)
+    byid = {b['id']: b for b in read_bodies()}
+    with open(os.path.join(ROOT, 'src', 'data', 'body-facts.json'), encoding='utf-8') as fh:
+        facts = json.load(fh)
+    for e in catalog['entries']:
+        if e['section'] == 'solar':
+            e['globe'] = globe_data(byid[e['id']], facts[e['id']])
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(catalog, fh, ensure_ascii=False, separators=(',', ':'))
+    size = sum(os.path.getsize(os.path.join(TEX_OUT, f)) for f in os.listdir(TEX_OUT))
+    print(f'turning globes: {len(os.listdir(TEX_OUT))} maps, {size / 1e6:.1f} MB')
+
+
 def save_webp(im, name):
     path = os.path.join(IMG, name)
     im.save(path, 'WEBP', quality=WEBP_QUALITY, method=6)
@@ -600,6 +688,7 @@ def solar_system():
                 'credit': credit,
                 'note': note,
                 'facts': body_rows(b, f, byid),
+                'globe': globe_data(b, f),
             })
     return entries
 
@@ -900,4 +989,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if '--globes-only' in sys.argv:
+        add_globes()
+    else:
+        main()

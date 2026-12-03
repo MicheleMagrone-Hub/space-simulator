@@ -330,7 +330,10 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     const p = screen.get(b);
     if (!p || p.x < -50 || p.x > width + 50 || p.y < -30 || p.y > height + 30) return null;
     const disc = discPxOf(b);
-    if (disc > height * 0.2) return null; // the body fills the view: no label needed
+    // The body fills the view: no label needed. A nebula or galaxy keeps its
+    // name far longer: it is a faint patch with no outline, and some (the
+    // Coalsack) span a quarter of the sky even from the Sun.
+    if (disc > height * (b.cloud ? 1.2 : 0.2)) return null;
     // Distant nebulae and galaxies are tiny smudges: name them only once they
     // are a visible patch.
     if (b.cloud && b !== ship.target && disc < 8) return null;
