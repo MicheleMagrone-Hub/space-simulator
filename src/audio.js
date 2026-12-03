@@ -1,19 +1,49 @@
-// Sound for the jump drive, synthesised with the Web Audio API (no sound files).
+// Sound for the jump drive.
 //
-// The shape follows a classic "frame shift" build-up:
-//   charge     - a deep, throbbing engine drone that swells and tightens,
-//                with rising pips counting up to the jump
-//   jump       - a heavy thump, a tone that slides down, a burst of noise
-//   cruise     - the drone carries on with a low rumble
-//   hyperspace - a bright rushing band, a faint steady tone, stray rising chirps
-//   drop-out / arrival - a second, softer thump and the drone dies away
+// The main sounds are recordings (public-domain effects, see
+// public/audio/CREDITS.txt): a rumble that rises while the drive charges, a
+// whoosh-and-boom at the jump, an engine hum while cruising, a rushing wind
+// in hyperspace, a whoosh on dropping out and a thud on arrival. Under them
+// sits a quiet synthesised layer (a throbbing drone, a faint tone and stray
+// chirps in hyperspace) that gives the deep recordings some body on small
+// speakers. If a recording cannot be loaded, the synthesiser covers its part.
 //
 // Everything is built by buildVoices() on whichever audio context it is given,
 // so the same code can run live or be rendered offline for testing.
+import { CHARGE_TIME } from './drive.js';
 
 const MASTER_VOLUME = 0.5;
 const PIP_FREQS = [480, 640, 860, 1150];
 const ENGINE_HZ = 110; // fundamental of the engine drone
+
+const AUDIO_BASE = `${import.meta.env.BASE_URL}audio/`;
+const SOUND_FILES = {
+  charge: 'charge_loop.wav',
+  cruise: 'cruise_loop.wav',
+  hyperspace: 'hyperspace_loop.wav',
+  jump: 'jump.mp3',
+  dropOut: 'dropout.mp3',
+  arrive: 'arrive.mp3',
+  pip: 'pip.mp3',
+};
+// In jump.mp3 a quiet whoosh leads up to the boom; this is how far in the boom lands.
+const JUMP_BOOM_AT = 0.65;
+const PIP_RATES = [1, 1.19, 1.41, 1.68]; // each pip a little higher than the last
+
+/** Fetches and decodes the recordings; a file that fails is simply left out. */
+export async function loadSamples(ctx) {
+  const out = {};
+  await Promise.all(Object.entries(SOUND_FILES).map(async ([role, file]) => {
+    try {
+      const res = await fetch(AUDIO_BASE + file);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      out[role] = await ctx.decodeAudioData(await res.arrayBuffer());
+    } catch (err) {
+      console.warn(`Sound "${file}" not loaded, using the synthesiser instead:`, err);
+    }
+  }));
+  return out;
+}
 
 function makeNoise(ctx, brown) {
   const buffer = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
@@ -118,6 +148,33 @@ export function buildVoices(ctx) {
   }
   toneGain.connect(master);
 
+  // --- recordings (attached once they have loaded) ---
+  let samples = {};
+  const loops = {};
+  function attach(buffers) {
+    samples = buffers;
+    for (const role of ['charge', 'cruise', 'hyperspace']) {
+      if (!buffers[role] || loops[role]) continue;
+      const src = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      src.buffer = buffers[role];
+      src.loop = true;
+      gain.gain.value = 0;
+      src.connect(gain).connect(master);
+      src.start();
+      loops[role] = { src, gain };
+    }
+  }
+  function shot(t, buffer, volume, rate = 1) {
+    const src = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    src.buffer = buffer;
+    src.playbackRate.value = rate;
+    gain.gain.value = volume;
+    src.connect(gain).connect(master);
+    src.start(t);
+  }
+
   // --- one-shots ---
   function tone(t, type, f0, f1, duration, volume, attack = 0.005) {
     const osc = ctx.createOscillator();
@@ -150,25 +207,46 @@ export function buildVoices(ctx) {
 
   return {
     master,
+    attach,
+    /** Seconds before the jump at which jump() should be called (the recording has a lead-in). */
+    get jumpLead() { return samples.jump ? JUMP_BOOM_AT : 0; },
     /** Continuous layers. charge, warp, tunnel are 0..1; idle is a floor while the trip lasts. */
     setLevels(t, charge, warp, tunnel, idle = 0) {
       const drive = Math.max(Math.pow(charge, 1.3), 0.75 * warp, idle);
-      engGain.gain.setTargetAtTime(0.5 * drive, t, 0.12);
+      // The recordings are very deep (mostly below 100 Hz); they are played
+      // faster, which lifts their pitch, and the charge one speeds up as it builds.
+      if (loops.charge) {
+        loops.charge.gain.gain.setTargetAtTime(0.95 * Math.pow(charge, 1.2), t, 0.1);
+        loops.charge.src.playbackRate.setTargetAtTime(1.5 + 2.2 * charge, t, 0.1);
+      }
+      if (loops.cruise) {
+        loops.cruise.gain.gain.setTargetAtTime(0.9 * Math.max(warp, idle * 1.5), t, 0.2);
+        loops.cruise.src.playbackRate.setTargetAtTime(2.1 + 0.7 * warp, t, 0.3);
+      }
+      if (loops.hyperspace) {
+        loops.hyperspace.gain.gain.setTargetAtTime(0.8 * tunnel, t, 0.25);
+        loops.hyperspace.src.playbackRate.setTargetAtTime(1.35, t, 0.3);
+      }
+      // With recordings in place the synthesiser only supports them.
+      const support = loops.charge || loops.cruise ? 0.4 : 1;
+      engGain.gain.setTargetAtTime(0.5 * drive * support, t, 0.12);
       engFilter.frequency.setTargetAtTime(300 + 520 * drive, t, 0.15);
       const pitch = ENGINE_HZ * (1 + 0.3 * charge + 0.12 * warp);
       for (const o of engOscs) o.osc.frequency.setTargetAtTime(pitch * o.ratio, t, 0.2);
       throbLfo.frequency.setTargetAtTime(5 + 6 * charge + 2 * warp, t, 0.2);
       throbDepth.gain.setTargetAtTime(0.18 + 0.4 * charge + 0.15 * warp, t, 0.2);
-      rumbleGain.gain.setTargetAtTime(0.3 * Math.max(charge * 0.6, warp), t, 0.15);
-      rushGain.gain.setTargetAtTime(0.1 * warp + 0.85 * tunnel, t, 0.2);
+      rumbleGain.gain.setTargetAtTime(loops.cruise ? 0 : 0.3 * Math.max(charge * 0.6, warp), t, 0.15);
+      rushGain.gain.setTargetAtTime(0.1 * warp + (loops.hyperspace ? 0.12 : 0.85) * tunnel, t, 0.2);
       rushFilter.frequency.setTargetAtTime(1300 + 500 * tunnel, t, 0.3);
       toneGain.gain.setTargetAtTime(0.07 * tunnel, t, 0.3);
     },
     /** Count-up pip number 0..3 during the charge. */
     pip(t, index) {
-      tone(t, 'sine', PIP_FREQS[index], PIP_FREQS[index], 0.22, 0.09);
+      if (samples.pip) shot(t, samples.pip, 0.35, PIP_RATES[index]);
+      else tone(t, 'sine', PIP_FREQS[index], PIP_FREQS[index], 0.22, 0.09);
     },
     jump(t) {
+      if (samples.jump) { shot(t, samples.jump, 1.0); return; }
       tone(t, 'sine', 180, 40, 1.8, 0.8); // the thump
       tone(t, 'sawtooth', 820, 190, 1.7, 0.3, 0.02); // the note that slides down
       burst(t, 3800, 300, 1.5, 0.75);
@@ -178,10 +256,12 @@ export function buildVoices(ctx) {
       tone(t, 'sine', f, f * 2, 0.9, 0.018, 0.05);
     },
     dropOut(t) {
+      if (samples.dropOut) { shot(t, samples.dropOut, 0.7); tone(t, 'sine', 150, 42, 0.9, 0.35); return; }
       tone(t, 'sine', 230, 42, 1.1, 0.6);
       burst(t, 3500, 260, 0.9, 0.5);
     },
     arrive(t) {
+      if (samples.arrive) { shot(t, samples.arrive, 0.8, 1.5); return; }
       tone(t, 'sine', 85, 36, 0.9, 0.4);
       burst(t, 900, 110, 0.7, 0.18);
     },
@@ -189,16 +269,17 @@ export function buildVoices(ctx) {
 }
 
 /** Turns the drive's state, frame by frame, into calls on the voices. */
-export function createSequencer(voices) {
+export function createSequencer(voices, chargeTime = CHARGE_TIME) {
   let lastState = 'idle';
+  let jumpPlayed = false;
   let lastPip = -1;
   let lastDropped = false;
   let nextChirp = 0;
   return function step(drive, t) {
     const charging = drive.state === 'charging';
     if (drive.state !== lastState) {
-      if (charging) lastPip = -1;
-      if (drive.state === 'jump' && lastState === 'charging') voices.jump(t);
+      if (charging) { lastPip = -1; jumpPlayed = false; }
+      if (drive.state === 'jump' && lastState === 'charging' && !jumpPlayed) voices.jump(t);
       if (drive.state === 'idle' && lastState === 'jump') voices.arrive(t);
       lastState = drive.state;
     }
@@ -206,6 +287,12 @@ export function createSequencer(voices) {
       // Four pips, evenly spaced, the last one just before the jump.
       const index = Math.min(PIP_FREQS.length - 1, Math.floor(drive.charge * (PIP_FREQS.length + 1)) - 1);
       if (index > lastPip) { voices.pip(t, index); lastPip = index; }
+      // The recording's boom comes a little after its start: begin it early
+      // so the boom lands exactly on the jump.
+      if (!jumpPlayed && voices.jumpLead > 0 && drive.charge >= 1 - voices.jumpLead / chargeTime) {
+        voices.jump(t);
+        jumpPlayed = true;
+      }
     }
     const dropped = drive.state === 'jump' && drive.interstellar && drive.progress > 0.52;
     if (dropped && !lastDropped) voices.dropOut(t);
@@ -234,6 +321,7 @@ export function createDriveAudio() {
       ctx = new AudioCtx();
       voices = buildVoices(ctx);
       step = createSequencer(voices);
+      loadSamples(ctx).then((buffers) => voices.attach(buffers));
     }
     if (ctx.state === 'suspended') ctx.resume();
   }
@@ -258,7 +346,9 @@ export function createDriveAudio() {
  */
 export async function renderOffline(duration, frames, sampleRate = 44100) {
   const ctx = new OfflineAudioContext(1, Math.ceil(duration * sampleRate), sampleRate);
-  const step = createSequencer(buildVoices(ctx));
+  const voices = buildVoices(ctx);
+  voices.attach(await loadSamples(ctx));
+  const step = createSequencer(voices);
   for (const f of frames) step(f.drive, f.t);
   const buffer = await ctx.startRendering();
   return buffer.getChannelData(0);

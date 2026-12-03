@@ -1,0 +1,18 @@
+Jump-drive sounds. All are Creative Commons 0 (public domain dedication); no
+attribution is required, the authors are credited here as a courtesy. The files
+were trimmed, levelled and (for the loops) made seamless by tools/build_audio.py.
+
+charge_loop.wav      "warp engine engage" by bart
+                     https://opengameart.org/content/warp-engine-engage-sound
+jump.mp3             "whoosh+boom.wav" by Capashen
+                     https://freesound.org/people/Capashen/sounds/118934/
+cruise_loop.wav      "ambient spacecraft hum" by AlaskaRobotics
+                     https://freesound.org/people/AlaskaRobotics/sounds/221570/
+hyperspace_loop.wav  "Seamless Windtunnel Loop" by BaDoink
+                     https://freesound.org/people/BaDoink/sounds/560554/
+dropout.mp3          "Fast Warp In" by GammaGool
+                     https://freesound.org/people/GammaGool/sounds/735062/
+arrive.mp3           "Low Thud" by Qvantor
+                     https://freesound.org/people/Qvantor/sounds/879272/
+pip.mp3              "Sci Fi button beep" by peepholecircus
+                     https://freesound.org/people/peepholecircus/sounds/196979/
