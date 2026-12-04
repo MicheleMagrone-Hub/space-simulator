@@ -23,9 +23,10 @@ void main() {
   // Only stars that can be seen (and tapped) from here, and not the one the
   // ship is parked at.
   float seen = (1.0 - smoothstep(6.5, 7.5, m)) * step(1e-5, d);
-  // A slow swell, each star in its own rhythm: lit about a fifth of the time, never at full strength.
-  float wave = sin(uTime * 6.2832 / (3.6 + phase * 1.6) + phase * 40.0);
-  vAlpha = 0.7 * seen * smoothstep(0.55, 1.0, wave);
+  // A slow swell, each star in its own rhythm (a cycle of 3.4 to 4.9 s): each
+  // glow lasts about 2 s, rising and fading gently, then about 2 s of rest.
+  float wave = sin(uTime * 6.2832 / (3.42 + phase * 1.52) + phase * 40.0);
+  vAlpha = 0.7 * seen * smoothstep(0.03, 1.0, wave);
   vec3 dir = mat3(viewMatrix) * (rel / d);
   gl_Position = projectionMatrix * vec4(dir, 1.0);
   gl_Position.z = gl_Position.w * 0.999999;
