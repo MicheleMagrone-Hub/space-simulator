@@ -14,3 +14,10 @@ dropout.mp3          "Fast Warp In" by GammaGool
                      https://freesound.org/people/GammaGool/sounds/735062/
 arrive.mp3           "Low Thud" by Qvantor
                      https://freesound.org/people/Qvantor/sounds/879272/
+
+Ship computer voice (voice_target_engaged.mp3, voice_warp_initialized.mp3):
+synthesised with Piper (https://github.com/rhasspy/piper, release 2023.11.14-2)
+using the "Kristin" voice, en_US-kristin-medium
+(https://huggingface.co/rhasspy/piper-voices), trained by Bryce Beattie on
+LibriVox recordings; the voice model is public domain. The robotic sound was
+added by tools/voice_fx.py (--robot=2).

@@ -23,6 +23,9 @@ const SOUND_FILES = {
   jump: 'jump.mp3',
   dropOut: 'dropout.mp3',
   arrive: 'arrive.mp3',
+  // The ship computer's two lines.
+  voiceEngaged: 'voice_target_engaged.mp3',
+  voiceReady: 'voice_warp_initialized.mp3',
 };
 // In jump.mp3 a quiet whoosh leads up to the boom; this is how far in the boom lands.
 const JUMP_BOOM_AT = 0.65;
@@ -294,7 +297,50 @@ export function createSequencer(voices, chargeTime = CHARGE_TIME) {
   };
 }
 
-const READY_LINE_SECONDS = 1.7; // how long "Warp drive initialized" takes to say
+const READY_LINE_SECONDS = 1.7; // how long "Warp drive initialized" takes to say (until its recording has loaded)
+
+/**
+ * The ship computer's two lines: recordings made with the Piper speech
+ * synthesiser (the public-domain "Kristin" voice) and given a robotic sound by
+ * tools/voice_fx.py, so they sound the same on every device. Where a recording
+ * has not loaded (yet), the browser's own speech synthesiser reads the line.
+ */
+function createComputerVoice() {
+  const fallback = createShipVoice();
+  let ctx = null;
+  let lines = {};
+  let out = null;
+  let playing = null;
+  return {
+    attach(context, buffers) {
+      ctx = context;
+      lines = buffers;
+      out = ctx.createGain();
+      out.gain.value = 0.8;
+      out.connect(ctx.destination);
+    },
+    /** How long a line lasts, in seconds. */
+    duration(key, guess) {
+      return lines[key]?.duration ?? guess;
+    },
+    say(key, text) {
+      const buffer = lines[key];
+      if (!ctx || !buffer || ctx.state !== 'running') { fallback.say(text); return; }
+      this.hush();
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(out);
+      src.start();
+      playing = src;
+      src.onended = () => { if (playing === src) playing = null; };
+    },
+    hush() {
+      fallback.hush();
+      try { playing?.stop(); } catch { /* already over */ }
+      playing = null;
+    },
+  };
+}
 
 /**
  * The ship computer's voice, using the speech synthesiser built into the
@@ -356,27 +402,30 @@ export function createDriveAudio() {
       ctx = new AudioCtx();
       voices = buildVoices(ctx);
       step = createSequencer(voices);
-      loadSamples(ctx).then((buffers) => voices.attach(buffers));
+      loadSamples(ctx).then((buffers) => {
+        voices.attach(buffers);
+        computer.attach(ctx, buffers);
+      });
     }
     if (ctx.state === 'suspended') ctx.resume();
   }
 
-  const computer = createShipVoice();
+  const computer = createComputerVoice();
   let voiceState = 'idle';
   let announcedReady = false;
 
   function update(drive) {
     // The ship's computer calls out the two key moments.
     if (drive.state !== voiceState) {
-      if (drive.state === 'aligning' && enabled) computer.say('Target engaged');
+      if (drive.state === 'aligning' && enabled) computer.say('voiceEngaged', 'Target engaged');
       if (drive.state === 'charging') announcedReady = false;
       if (drive.state === 'idle' && voiceState !== 'jump') computer.hush(); // drive aborted
       voiceState = drive.state;
     }
     // Spoken a moment early, so the sentence ends as the ship jumps.
     if (drive.state === 'charging' && !announcedReady && enabled
-        && drive.charge >= 1 - READY_LINE_SECONDS / CHARGE_TIME) {
-      computer.say('Warp drive initialized');
+        && drive.charge >= 1 - computer.duration('voiceReady', READY_LINE_SECONDS) / CHARGE_TIME) {
+      computer.say('voiceReady', 'Warp drive initialized');
       announcedReady = true;
     }
 
