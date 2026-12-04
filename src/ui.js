@@ -315,7 +315,9 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
       else if (pointer.inside) hovered = starAt(pointer.x, pointer.y, 18, camera, width, height, f);
       if (hovered && !placeStar(hovered, camera, width, height, f)) hovered = null;
     }
-    if (hovered) {
+    // The locked destination already has its name under its brackets (and the
+    // constellation's beside it there): no second label for it here.
+    if (hovered && ship.target?.star !== hovered) {
       hoverEl.style.display = 'block';
       hoverEl.style.transform = `translate(${seenAt.x.toFixed(1)}px, ${seenAt.y.toFixed(1)}px)`;
       const figure = constellationName?.(hovered);
@@ -334,7 +336,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
       canvas.style.cursor = usingTouch ? '' : 'pointer';
     } else {
       hoverEl.style.display = 'none';
-      canvas.style.cursor = '';
+      canvas.style.cursor = hovered && !usingTouch ? 'pointer' : '';
     }
   }
 
@@ -393,6 +395,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
 
   const milkyWay = bodies.find((x) => x.isMilkyWay);
   let outsideGalaxy = false; // the ship is out among the other galaxies
+  let figureLabel = null; // the star body whose label also names its constellation
   function labelPlacement(b, width, height, relOf, discPxOf) {
     const p = screen.get(b);
     if (!p || p.x < -50 || p.x > width + 50 || p.y < -30 || p.y > height + 30) return null;
@@ -454,6 +457,25 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
         el.style.display = 'none';
       }
     };
+    // A locked star under the pointer (or tapped): its constellation's name joins
+    // its own label, in the colour of the figure's lines.
+    const t = ship.target;
+    const figureFor = t?.star && hovered === t.star ? constellationName?.(t.star) ?? null : null;
+    if (figureLabel && (figureLabel !== t || figureLabel._label?.dataset.figure !== figureFor)) {
+      if (figureLabel._label) {
+        figureLabel._label.replaceChildren(figureLabel.name);
+        delete figureLabel._label.dataset.figure;
+      }
+      figureLabel = null;
+    }
+    if (figureFor && t._label && !figureLabel) {
+      const con = document.createElement('b');
+      con.className = 'con';
+      con.textContent = figureFor;
+      t._label.replaceChildren(t.name, ' · ', con);
+      t._label.dataset.figure = figureFor;
+      figureLabel = t;
+    }
     // The destination gets first pick, then stars and planets, then moons.
     if (ship.target?._label) place(ship.target);
     for (const b of bodies) if (!b.parent && b !== ship.target) place(b);
