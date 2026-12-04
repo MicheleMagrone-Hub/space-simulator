@@ -17,6 +17,7 @@ import { GALAXY_CATALOG, MILKY_WAY, makeGalaxyBody, makeMilkyWayBody } from './g
 import { createStars, setStarCamera } from './render/stars.js';
 import { LOW_MEMORY } from './device.js';
 import { setupTouch } from './touch.js';
+import { createStarHints } from './render/starHints.js';
 import { createConstellations } from './render/constellations.js';
 import { createSky } from './render/sky.js';
 import { createGlare } from './render/glare.js';
@@ -148,6 +149,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 let stars = null;
+let starHints = null;
 
 // Constellation figures, drawn while the pointer is on one of their stars. Only
 // near the Sun: the lines join the stars' real places, and from another star
@@ -198,7 +200,13 @@ function selectStar(star) {
 
 fetch(`${import.meta.env.BASE_URL}data/stars-named.json`)
   .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-  .then((list) => { ui.setStars(list, selectStar); map.setNamedStars(list); })
+  .then((list) => {
+    ui.setStars(list, selectStar);
+    map.setNamedStars(list);
+    // Touch screens: the stars a finger can tap glow now and then.
+    const named = list.filter((s) => s.name && Number.isFinite(s.dist) && s.dist > 0 && s.dist < 50000);
+    starHints = createStarHints(scene, named, renderer.getPixelRatio(), glare.uniforms);
+  })
   .catch((err) => console.error('Star list failed to load:', err));
 
 // ------------------------------------------------------------ resize
@@ -310,6 +318,7 @@ function frame(nowMs) {
   orbitGroup.scale.setScalar(sunCompress);
 
   if (stars) setStarCamera(stars.uniforms, camPos, PC_KM);
+  starHints?.update(document.body.classList.contains('touch') && !map.open && !drive.busy, camPos, PC_KM, nowMs / 1000, dt);
   nearHome = camPos.length() < CONSTELLATION_RANGE_KM;
   constellations?.update(nearHome && !map.open ? ui.hoveredStar?.con : null, camPos, PC_KM, dt);
 
