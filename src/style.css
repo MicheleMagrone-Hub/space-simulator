@@ -5,6 +5,9 @@ html, body {
   user-select: none;
   -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
   touch-action: manipulation; /* no double-tap zoom on the buttons */
+  /* No pull-to-refresh: on a phone, a finger dragged down from the top would
+     otherwise reload the whole game. */
+  overscroll-behavior: none;
 }
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab;
   touch-action: none; /* fingers fly the ship: no page scrolling or zooming */ }
