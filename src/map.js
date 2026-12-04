@@ -367,20 +367,68 @@ export function createGalaxyMap({ renderer, bodies, ship, drive, orbitGroup, onP
   window.addEventListener('blur', () => held.clear());
 
   // --- mouse: drag to turn, wheel to zoom ---
+  // --- fingers: one drags to turn, two pinch to zoom and slide to move ---
   let dragging = false;
+  const fingers = new Map(); // pointer id -> last position
+  let pair = null; // spread and midpoint of two fingers, last time they moved
+  const measurePair = () => {
+    const [a, b] = [...fingers.values()];
+    return { spread: Math.hypot(b.x - a.x, b.y - a.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  };
+  const turnView = (dx, dy) => {
+    yaw -= dx * 0.005;
+    pitch = THREE.MathUtils.clamp(pitch + dy * 0.005, -1.5, 1.5);
+  };
   layer.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || e.target.closest('.mapItem, .panel')) return;
+    if (e.target.closest('.mapItem, .panel')) return;
+    if (e.pointerType === 'touch') {
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      layer.setPointerCapture(e.pointerId);
+      pair = fingers.size === 2 ? measurePair() : null;
+      return;
+    }
+    if (e.button !== 0) return;
     dragging = true;
     layer.setPointerCapture(e.pointerId);
   });
-  layer.addEventListener('pointerup', (e) => {
-    dragging = false;
+  const lift = (e) => {
     if (layer.hasPointerCapture(e.pointerId)) layer.releasePointerCapture(e.pointerId);
-  });
+    if (e.pointerType === 'touch') {
+      fingers.delete(e.pointerId);
+      pair = fingers.size === 2 ? measurePair() : null;
+    } else {
+      dragging = false;
+    }
+  };
+  layer.addEventListener('pointerup', lift);
+  layer.addEventListener('pointercancel', lift);
   layer.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') {
+      const p = fingers.get(e.pointerId);
+      if (!p) return;
+      const dx = e.clientX - p.x;
+      const dy = e.clientY - p.y;
+      p.x = e.clientX;
+      p.y = e.clientY;
+      if (fingers.size === 1) turnView(dx, dy);
+      else if (fingers.size === 2 && pair) {
+        const now = measurePair();
+        if (now.spread > 0 && pair.spread > 0) {
+          rangeGoal = range = THREE.MathUtils.clamp(range * (pair.spread / now.spread), MIN_RANGE, MAX_RANGE);
+        }
+        // Slide the plane with the fingers: what was under them stays under them
+        // (near enough: measured at the centre of the view).
+        const perPx = (range * 2.4 * 2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, layer.clientHeight);
+        const mx = (now.x - pair.x) * perPx;
+        const my = (now.y - pair.y) * perPx;
+        focus.x += -Math.cos(yaw) * mx - Math.sin(yaw) * my;
+        focus.z += Math.sin(yaw) * mx - Math.cos(yaw) * my;
+        pair = now;
+      }
+      return;
+    }
     if (!dragging) return;
-    yaw -= e.movementX * 0.005;
-    pitch = THREE.MathUtils.clamp(pitch + e.movementY * 0.005, -1.5, 1.5);
+    turnView(e.movementX, e.movementY);
   });
   layer.addEventListener('wheel', (e) => {
     e.preventDefault();

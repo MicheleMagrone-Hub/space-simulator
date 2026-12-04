@@ -3,6 +3,7 @@
 // to the left (checked against the 300 brightest catalogue stars):
 //   u = (0.5 - l/360) mod 1,  v(top->bottom) = 0.5 + b/180
 import * as THREE from 'three';
+import { textureUrl } from '../device.js';
 import { SCENE_TO_EQJ } from '../constants.js';
 import { GLARE_GLSL } from './glare.js';
 
@@ -61,7 +62,7 @@ export function createSky(scene, glareUniforms) {
     depthWrite: false,
   });
 
-  new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}textures/8k_stars_milky_way.jpg`, (tex) => {
+  new THREE.TextureLoader().load(textureUrl('8k_stars_milky_way.jpg'), (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.wrapS = THREE.RepeatWrapping;
     tex.generateMipmaps = false;

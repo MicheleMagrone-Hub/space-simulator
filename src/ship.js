@@ -123,6 +123,8 @@ export class Ship {
     this.altitude = 0;
     this.nearest = null;
     this.keys = new Set();
+    // The on-screen stick of touch devices: x to the right, y forward, each -1..1.
+    this.stick = { x: 0, y: 0 };
     this.onSpeedChange = null;
     this._prev = new THREE.Vector3();
     this._bindInput(canvas);
@@ -311,7 +313,13 @@ export class Ship {
     // Top speed shrinks close to a body so you can never slam into it.
     const limit = Math.max(this.altitude * 1.2, 0.5);
     const speed = Math.min(this.maxSpeed, limit);
-    if (move.lengthSq() > 0) move.normalize().applyQuaternion(this.quat).multiplyScalar(speed);
+    if (move.lengthSq() > 0) {
+      move.normalize().applyQuaternion(this.quat).multiplyScalar(speed);
+    } else if (!hold && (this.stick.x || this.stick.y)) {
+      // The stick is gradual: pushed halfway, half the top speed.
+      const push = Math.min(1, Math.hypot(this.stick.x, this.stick.y));
+      move.set(this.stick.x, 0, -this.stick.y).normalize().applyQuaternion(this.quat).multiplyScalar(speed * push);
+    }
     const coasting = move.lengthSq() === 0;
     this.vel.lerp(move, 1 - Math.exp(-dt * 6));
     // With no key held, come to a dead stop rather than creeping on for ever.
@@ -374,24 +382,72 @@ export class Ship {
       if (e.target === canvas) e.preventDefault(); // no browser menu over the 3D view
     });
 
+    // Mouse: drag to turn, wheel for the top speed.
+    // Fingers: one drags the view round, two pinch for the top speed and twist
+    // to roll. Fingers move the sky with them, as the mouse does.
     let dragging = false;
+    const fingers = new Map(); // pointer id -> last position
+    let pair = null; // spread and angle of two fingers, last time they moved
+    const measurePair = () => {
+      const [a, b] = [...fingers.values()];
+      return { spread: Math.hypot(b.x - a.x, b.y - a.y), angle: Math.atan2(b.y - a.y, b.x - a.x) };
+    };
+    const turn = (dx, dy, perPixel) => {
+      if (this.auto || this.inputLocked) return; // the drive is flying the ship
+      this.settle = null;
+      this.quat.multiply(tmpQ.setFromAxisAngle(AXIS_Y, dx * perPixel));
+      this.quat.multiply(tmpQ.setFromAxisAngle(AXIS_X, dy * perPixel));
+      this.quat.normalize();
+    };
     canvas.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') {
+        fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        canvas.setPointerCapture(e.pointerId);
+        pair = fingers.size === 2 ? measurePair() : null;
+        return;
+      }
       if (e.button !== 0) return;
       dragging = true;
       canvas.setPointerCapture(e.pointerId);
     });
-    canvas.addEventListener('pointerup', (e) => {
-      dragging = false;
+    const lift = (e) => {
       if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
-    });
+      if (e.pointerType === 'touch') {
+        fingers.delete(e.pointerId);
+        pair = fingers.size === 2 ? measurePair() : null;
+      } else {
+        dragging = false;
+      }
+    };
+    canvas.addEventListener('pointerup', lift);
+    canvas.addEventListener('pointercancel', lift);
     canvas.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') {
+        const p = fingers.get(e.pointerId);
+        if (!p) return;
+        const dx = e.clientX - p.x;
+        const dy = e.clientY - p.y;
+        p.x = e.clientX;
+        p.y = e.clientY;
+        if (fingers.size === 1) {
+          // The point under the finger stays under it: one pixel is the angle
+          // a pixel spans at the normal field of view (55 degrees).
+          turn(dx, dy, (55 * Math.PI) / 180 / Math.max(1, canvas.clientHeight));
+        } else if (fingers.size === 2 && pair) {
+          const now = measurePair();
+          if (pair.spread > 0) this.setMaxSpeed(this.maxSpeed * Math.pow(now.spread / pair.spread, 2.5));
+          let twist = now.angle - pair.angle;
+          twist = Math.atan2(Math.sin(twist), Math.cos(twist));
+          if (!this.auto && !this.inputLocked && twist) {
+            this.settle = null;
+            this.quat.multiply(tmpQ.setFromAxisAngle(AXIS_Z, twist)).normalize();
+          }
+          pair = now;
+        }
+        return;
+      }
       if (!dragging) return;
-      if (this.auto || this.inputLocked) return; // the drive is flying the ship
-      this.settle = null;
-      const s = 0.0022;
-      this.quat.multiply(tmpQ.setFromAxisAngle(AXIS_Y, e.movementX * s));
-      this.quat.multiply(tmpQ.setFromAxisAngle(AXIS_X, e.movementY * s));
-      this.quat.normalize();
+      turn(e.movementX, e.movementY, 0.0022);
     });
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();

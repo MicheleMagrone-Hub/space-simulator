@@ -15,6 +15,8 @@ import { createPhotoVisual } from './render/photoCloud.js';
 import { NEBULA_CATALOG, makeNebulaBody } from './nebulae.js';
 import { GALAXY_CATALOG, MILKY_WAY, makeGalaxyBody, makeMilkyWayBody } from './galaxies.js';
 import { createStars, setStarCamera } from './render/stars.js';
+import { LOW_MEMORY } from './device.js';
+import { setupTouch } from './touch.js';
 import { createConstellations } from './render/constellations.js';
 import { createSky } from './render/sky.js';
 import { createGlare } from './render/glare.js';
@@ -39,7 +41,9 @@ const renderer = new THREE.WebGLRenderer({
   logarithmicDepthBuffer: true,
   powerPreference: 'high-performance',
 });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+// A phone's screen has up to three pixels per point; drawing every one of them
+// would heat it and drain the battery for little gain.
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, LOW_MEMORY ? 1.5 : 2));
 // Neutral tone mapping keeps the colours of the source maps (ACES washes them out).
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -49,7 +53,7 @@ scene.background = new THREE.Color(0x000000);
 // The camera never moves: everything is positioned relative to it each frame.
 const camera = new THREE.PerspectiveCamera(55, 1, 0.01, 1e11);
 
-const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: LOW_MEMORY ? 2 : 4 });
 const composer = new EffectComposer(renderer, target);
 composer.addPass(new RenderPass(scene, camera));
 const warpPass = createWarpPass();
@@ -125,6 +129,7 @@ const warpDust = createWarpDust(scene);
 const audio = createDriveAudio();
 // Browsers only let sound start after a click or key press.
 window.addEventListener('pointerdown', () => audio.unlock());
+window.addEventListener('touchend', () => audio.unlock()); // Safari on iPhone counts only the end of a touch
 window.addEventListener('keydown', () => audio.unlock());
 const ui = createUI({ bodies, byId, ship, drive, sim, toggles, audio });
 const map = createGalaxyMap({
@@ -133,6 +138,7 @@ const map = createGalaxyMap({
   onPickBody: (body) => ui.pick(body),
 });
 document.getElementById('mapBtn').addEventListener('click', () => map.toggle());
+const touch = setupTouch(ship, map);
 
 window.addEventListener('keydown', (e) => {
   if (typingInField(e)) return;
@@ -304,6 +310,7 @@ function frame(nowMs) {
   hudClock += dt;
   if (hudClock > 0.1) { hudClock = 0; ui.updateHud(); }
 
+  touch.update();
   // The map replaces the flight view while it is open.
   ship.suspended = map.open;
   map.update(width, height);

@@ -12,6 +12,7 @@
 // Dark nebulae are the exception to "black adds nothing": there the dark
 // cloud itself is the subject, so the picture covers what is behind it.
 import * as THREE from 'three';
+import { loadPhoto } from '../device.js';
 import { getAtlasTexture, texBase } from './nebula.js';
 
 const FAR_LIMIT = 2e10; // the picture is scaled to fit inside this distance
@@ -116,7 +117,7 @@ export function createPhotoVisual(body, scene) {
   function requestPhoto() {
     photoRequested = true;
     const mine = ++ticket;
-    new THREE.TextureLoader().load(texBase(body) + body.image, (tex) => {
+    loadPhoto(texBase(body) + body.image, (tex) => { // reduced on a phone
       if (!photoRequested || mine !== ticket) { tex.dispose(); return; } // no longer wanted, or superseded
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;

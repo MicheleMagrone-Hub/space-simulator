@@ -3,8 +3,11 @@ html, body {
   margin: 0; height: 100%; overflow: hidden; background: #000; color: #dfe7f2;
   font: 13px/1.45 system-ui, "Segoe UI", sans-serif;
   user-select: none;
+  -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* no double-tap zoom on the buttons */
 }
-#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab;
+  touch-action: none; /* fingers fly the ship: no page scrolling or zooming */ }
 #view:active { cursor: grabbing; }
 
 #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
@@ -130,7 +133,7 @@ body.map-open #info { right: 12px; z-index: 2; }
 
 /* ---- 3D map ---- */
 #mapBtn { margin-top: 6px; letter-spacing: 0.08em; }
-#mapLayer { position: fixed; inset: 0; display: none; cursor: grab; }
+#mapLayer { position: fixed; inset: 0; display: none; cursor: grab; touch-action: none; }
 #mapLayer:active { cursor: grabbing; }
 body.map-open #mapLayer { display: block; }
 /* The clock and the drive stay usable on top of the map: change the speed of
@@ -181,6 +184,24 @@ body.map-open #speedbar, body.map-open #dest { display: none !important; }
   #speedbar { left: 12px; bottom: 112px; transform: none; width: 324px; min-width: 0; }
   #hud { min-width: 324px; }
 }
+
+/* ---- touch devices ---- */
+#stick { display: none; }
+body.touch #stick {
+  display: block; position: fixed; left: 18px; bottom: 18px; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 150, 210, 0.08), rgba(120, 150, 210, 0.16));
+  border: 1px solid rgba(140, 170, 220, 0.3); touch-action: none; z-index: 1;
+}
+body.touch #stick i {
+  position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%;
+  background: rgba(140, 180, 240, 0.28); border: 1px solid rgba(170, 200, 250, 0.55); pointer-events: none;
+}
+body.touch #stick.held i { background: rgba(140, 190, 255, 0.45); }
+body.touch.map-open #stick { display: none; }
+/* Room for the stick in the bottom left corner. */
+body.touch #hud { left: 152px; min-width: 0; }
+body.touch #speedbar .hint { font-size: 10.5px; }
+body.touch button { min-height: 30px; }
 
 #loading {
   position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;

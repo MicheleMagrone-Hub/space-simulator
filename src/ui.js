@@ -1,5 +1,6 @@
 // HUD, destination list, time controls and the floating body labels.
 import * as THREE from 'three';
+import { TOUCH } from './device.js';
 import { formatDistance, formatSpeed, formatSpeedShort, formatDate, typingInField } from './format.js';
 import { MIN_SPEED, MAX_SPEED } from './ship.js';
 import { describeBody } from './info.js';
@@ -119,8 +120,11 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
 
   // --- information card for the locked destination ---
   const infoBox = $('tInfo');
-  // On until the player turns it off (the choice is remembered).
-  let infoOn = localStorage.getItem('spacesim.info2') !== 'off';
+  // On until the player turns it off (the choice is remembered). On a phone or
+  // tablet it starts off: there it would cover the middle of the screen, the
+  // very star just tapped.
+  const savedInfo = localStorage.getItem('spacesim.info2');
+  let infoOn = savedInfo ? savedInfo !== 'off' : !TOUCH;
   let infoBody = null;
   let infoLive = [];
   infoBox.checked = infoOn;
@@ -195,26 +199,52 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
   for (const b of bodies) addBody(b);
 
   // --- stars: point at one in the sky to pick it, or search by name ---
+  // With a mouse, a named star lights up as the pointer passes over it and a
+  // click locks it as the destination. With a finger there is no "passing
+  // over": a tap on a star lights it up and locks it, and it stays lit (with its
+  // constellation) until the next tap; a second tap on it starts the jump, as a
+  // second click does.
   const canvas = $('view');
   const hoverEl = $('starHover');
-  const pointer = { x: 0, y: 0, inside: false, downX: 0, downY: 0, moved: false };
+  const pointer = { x: 0, y: 0, inside: false, downX: 0, downY: 0, moved: false, fingers: 0 };
   let navStars = [];
   let pickStar = null;
   let hovered = null;
+  let tapped = null; // the star a finger last tapped (touch only)
+  let tapAt = null; // a tap waiting to be looked at in the next frame
+  let usingTouch = false;
   let constellationName = null; // (star) => name of its constellation, when its figure is being drawn
   canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') {
+      if ((e.buttons & 1) && Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY) > 10) pointer.moved = true;
+      return;
+    }
+    usingTouch = false;
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     pointer.inside = true;
     if ((e.buttons & 1) && Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY) > 5) pointer.moved = true;
   });
-  canvas.addEventListener('pointerleave', () => { pointer.inside = false; });
+  canvas.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') pointer.inside = false; });
   canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') {
+      usingTouch = true;
+      pointer.inside = false;
+      pointer.fingers++;
+      if (pointer.fingers > 1) { pointer.moved = true; return; } // a pinch or a twist, not a tap
+    }
     pointer.downX = e.clientX;
     pointer.downY = e.clientY;
     pointer.moved = false;
   });
+  const fingerUp = (e) => { if (e.pointerType === 'touch') pointer.fingers = Math.max(0, pointer.fingers - 1); };
+  canvas.addEventListener('pointercancel', (e) => { fingerUp(e); pointer.moved = true; });
   canvas.addEventListener('pointerup', (e) => {
+    if (e.pointerType === 'touch') {
+      fingerUp(e);
+      if (!pointer.moved && !drive.busy) tapAt = { x: e.clientX, y: e.clientY };
+      return;
+    }
     // A click without dragging on a highlighted star locks it as the destination.
     if (e.button === 0 && !pointer.moved && hovered && !drive.busy) pickStar?.(hovered);
   });
@@ -223,50 +253,73 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
   const starDir = new THREE.Vector3();
   const starView = new THREE.Vector3();
   const LY_PER_PC = 3.26156;
+  const seenAt = { x: 0, y: 0, d: 0 };
+
+  /** Where star s is on screen (into seenAt); false if it is behind, too faint or hidden by a body. */
+  function placeStar(s, camera, width, height, f) {
+    starDir.copy(s._pc).sub(camPc);
+    const d = starDir.length();
+    if (d < 1e-5) return false; // the star we are parked at
+    if (s.absmag + 5 * Math.log10(d) - 5 > 7.5) return false; // too faint to see from here
+    starView.copy(starDir).applyQuaternion(invQ);
+    if (starView.z >= 0) return false;
+    seenAt.x = ((((starView.x / -starView.z) * f) / camera.aspect) * 0.5 + 0.5) * width;
+    seenAt.y = (1 - ((starView.y / -starView.z) * f * 0.5 + 0.5)) * height;
+    seenAt.d = d;
+    return true;
+  }
+
+  /** Not if a planet or the Sun is in the way. */
+  function inPlainView(s) {
+    starDir.copy(s._pc).sub(camPc);
+    for (const b of bodies) {
+      if (b.cloud || b.star === s) continue; // (a locked star is also a body: it does not hide itself)
+      const bd = b.rel.length();
+      const angle = Math.atan2(cross.crossVectors(starDir, b.rel).length(), starDir.dot(b.rel));
+      if (angle < Math.asin(Math.min(1, b.radius / bd))) return false;
+    }
+    return true;
+  }
+
+  /** The named star nearest to screen point (px, py), within `reach` pixels; brighter ones win ties. */
+  function starAt(px, py, reach, camera, width, height, f) {
+    let best = Infinity;
+    let found = null;
+    for (const s of navStars) {
+      if (!placeStar(s, camera, width, height, f)) continue;
+      const dist2 = (seenAt.x - px) ** 2 + (seenAt.y - py) ** 2;
+      if (dist2 > reach * reach) continue;
+      const mag = s.absmag + 5 * Math.log10(seenAt.d) - 5;
+      const score = dist2 + Math.max(0, mag) * 8;
+      if (score < best) { best = score; found = s; }
+    }
+    return found && inPlainView(found) ? found : null;
+  }
 
   function updateStarHover(camera, width, height) {
     hovered = null;
-    let hx = 0;
-    let hy = 0;
-    let hd = 0;
-    if (pointer.inside && !drive.busy && navStars.length) {
+    if (!drive.busy && navStars.length) {
       camPc.copy(ship.worldPos(tmp)).multiplyScalar(1 / PC_KM);
       invQ.copy(camera.quaternion).invert();
       const f = 1 / Math.tan((camera.fov * Math.PI) / 360);
-      let best = Infinity;
-      for (const s of navStars) {
-        starDir.copy(s._pc).sub(camPc);
-        const d = starDir.length();
-        if (d < 1e-5) continue; // the star we are parked at
-        const mag = s.absmag + 5 * Math.log10(d) - 5;
-        if (mag > 7.5) continue; // too faint to see from here
-        starView.copy(starDir).applyQuaternion(invQ);
-        if (starView.z >= 0) continue;
-        const x = ((((starView.x / -starView.z) * f) / camera.aspect) * 0.5 + 0.5) * width;
-        const y = (1 - ((starView.y / -starView.z) * f * 0.5 + 0.5)) * height;
-        const dist2 = (x - pointer.x) ** 2 + (y - pointer.y) ** 2;
-        if (dist2 > 18 * 18) continue;
-        const score = dist2 + Math.max(0, mag) * 8; // when two are close, prefer the brighter
-        if (score < best) { best = score; hovered = s; hx = x; hy = y; hd = d; }
+      if (tapAt) {
+        // A fingertip is broad: look a little farther round the tap.
+        tapped = starAt(tapAt.x, tapAt.y, 30, camera, width, height, f);
+        tapAt = null;
+        if (tapped) pickStar?.(tapped); // locks it; on the locked star, starts the jump
       }
-      if (hovered) {
-        // Not if a planet or the Sun is in the way.
-        starDir.copy(hovered._pc).sub(camPc);
-        for (const b of bodies) {
-          if (b.cloud) continue;
-          const bd = b.rel.length();
-          const angle = Math.atan2(cross.crossVectors(starDir, b.rel).length(), starDir.dot(b.rel));
-          if (angle < Math.asin(Math.min(1, b.radius / bd))) { hovered = null; break; }
-        }
-      }
+      if (usingTouch) hovered = tapped;
+      else if (pointer.inside) hovered = starAt(pointer.x, pointer.y, 18, camera, width, height, f);
+      if (hovered && !placeStar(hovered, camera, width, height, f)) hovered = null;
     }
     if (hovered) {
-      const ly = hd * LY_PER_PC;
+      const ly = seenAt.d * LY_PER_PC;
       hoverEl.style.display = 'block';
-      hoverEl.style.transform = `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px)`;
+      hoverEl.style.transform = `translate(${seenAt.x.toFixed(1)}px, ${seenAt.y.toFixed(1)}px)`;
       const figure = constellationName?.(hovered);
-      hoverEl.lastElementChild.textContent = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly${figure ? ` · ${figure}` : ''}`;
-      canvas.style.cursor = 'pointer';
+      const again = usingTouch && ship.target?.star === hovered ? ' · tap again to jump' : '';
+      hoverEl.lastElementChild.textContent = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly${figure ? ` · ${figure}` : ''}${again}`;
+      canvas.style.cursor = usingTouch ? '' : 'pointer';
     } else {
       hoverEl.style.display = 'none';
       canvas.style.cursor = '';

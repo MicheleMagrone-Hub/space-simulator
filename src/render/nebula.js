@@ -14,6 +14,7 @@
 // Rendering: the cloud lives in a unit sphere; each pixel marches a ray
 // through it, adding up glow and (for dusty parts) dimming what is behind.
 import * as THREE from 'three';
+import { loadPhoto } from '../device.js';
 
 const FAR_LIMIT = 2e10; // the whole sphere is scaled to fit inside this distance
 export const texBase = (body) => `${import.meta.env.BASE_URL}textures/${body.textureDir ?? 'nebulae'}/`;
@@ -281,7 +282,7 @@ export function createNebulaVisual(body, scene) {
   function requestPhoto() {
     photoRequested = true;
     const mine = ++ticket;
-    new THREE.TextureLoader().load(texBase(body) + body.image, (tex) => {
+    loadPhoto(texBase(body) + body.image, (tex) => { // reduced on a phone
       if (!photoRequested || mine !== ticket) { tex.dispose(); return; } // no longer wanted, or superseded
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;

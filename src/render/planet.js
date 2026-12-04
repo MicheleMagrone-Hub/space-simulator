@@ -1,12 +1,12 @@
 // Visuals for one body: surface, clouds, atmosphere rim, rings, and the
 // point-of-light it turns into when it is too far to resolve as a disc.
 import * as THREE from 'three';
+import { textureUrl } from '../device.js';
 import SHAPES from '../data/moon-shapes.json';
 import { AU_KM, PC_KM } from '../constants.js';
 import { magToSizePx, magToAlpha } from './magnitude.js';
 import { createStarSurfaceMaterial, createCorona } from './star.js';
 
-const TEX_BASE = `${import.meta.env.BASE_URL}textures/`;
 const sphereGeo = new THREE.SphereGeometry(1, 192, 96);
 
 /**
@@ -98,7 +98,7 @@ function loadTextureUrl(url, onLoad, onError) {
 }
 
 function loadTexture(name, onLoad) {
-  loadTextureUrl(TEX_BASE + name, onLoad);
+  loadTextureUrl(textureUrl(name), onLoad); // the reduced copy of an 8k map on a phone
 }
 
 const LIVE_CLOUD_PERIOD_MS = 3 * 3600 * 1000;
