@@ -1,7 +1,8 @@
 // On touch screens there is no pointer passing over the sky to reveal which
 // stars can be travelled to. Instead, each named star that is bright enough to
 // see glows softly now and then, each at its own moment, so the eye is drawn
-// to the stars a finger can tap.
+// to the stars a finger can tap: the star's point swells into a soft glow
+// and fades again.
 import * as THREE from 'three';
 import { catalogScenePosition, setStarCamera } from './stars.js';
 import { GLARE_GLSL } from './glare.js';
@@ -28,7 +29,7 @@ void main() {
   vec3 dir = mat3(viewMatrix) * (rel / d);
   gl_Position = projectionMatrix * vec4(dir, 1.0);
   gl_Position.z = gl_Position.w * 0.999999;
-  gl_PointSize = 30.0 * uPixelRatio * (0.8 + 0.2 * vAlpha);
+  gl_PointSize = 18.0 * uPixelRatio;
   if (vAlpha < 0.004) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); // nothing to draw
 }`;
 
@@ -37,9 +38,9 @@ uniform float uOpacity;
 varying float vAlpha;
 void main() {
   float r = length(gl_PointCoord - 0.5) * 2.0;
-  // A thin ring with a soft halo either side of it.
-  float ring = exp(-pow((r - 0.62) / 0.07, 2.0)) + 0.35 * exp(-pow((r - 0.62) / 0.2, 2.0));
-  float a = ring * vAlpha * uOpacity * (1.0 - smoothstep(0.9, 1.0, r));
+  // A soft glow round the star's own point, brightest at its centre: no ring.
+  float glow = exp(-r * r * 7.0);
+  float a = 0.6 * glow * vAlpha * uOpacity * (1.0 - smoothstep(0.85, 1.0, r));
   gl_FragColor = vec4(vec3(1.0, 0.91, 0.72) * a, a);
 }`;
 
