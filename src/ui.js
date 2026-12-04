@@ -320,8 +320,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
       hoverEl.style.display = 'block';
       hoverEl.style.transform = `translate(${seenAt.x.toFixed(1)}px, ${seenAt.y.toFixed(1)}px)`;
       const figure = constellationName?.(hovered);
-      const again = usingTouch && ship.target?.star === hovered ? ' · tap again to jump' : '';
-      hoverEl.lastElementChild.textContent = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly${figure ? ` · ${figure}` : ''}${again}`;
+      hoverEl.lastElementChild.textContent = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly${figure ? ` · ${figure}` : ''}`;
       canvas.style.cursor = usingTouch ? '' : 'pointer';
     } else {
       hoverEl.style.display = 'none';
