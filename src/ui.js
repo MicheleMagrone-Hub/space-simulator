@@ -382,6 +382,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
   }
 
   const milkyWay = bodies.find((x) => x.isMilkyWay);
+  let outsideGalaxy = false; // the ship is out among the other galaxies
   function labelPlacement(b, width, height, relOf, discPxOf) {
     const p = screen.get(b);
     if (!p || p.x < -50 || p.x > width + 50 || p.y < -30 || p.y > height + 30) return null;
@@ -393,10 +394,13 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     // Distant nebulae and galaxies are tiny smudges: name them only once they
     // are a visible patch.
     if (b.cloud && b !== ship.target && disc < 8) return null;
-    // Seen from outside our galaxy, the Sun, its planets and the nearby stars are
-    // all inside the Milky Way: name the galaxy, not the Sun (unless it is the
-    // destination).
-    if (!b.cloud && b !== ship.target && (milkyWay?.fade ?? 0) > 0.5) return null;
+    // Seen from outside our galaxy, the planets and the nearby stars are lost
+    // inside the Milky Way: only the Sun keeps a label, "Sun – Milky Way", which
+    // names the galaxy too (so the galaxy's own label steps aside).
+    if (outsideGalaxy && b !== ship.target) {
+      if (b.isMilkyWay) return null;
+      if (!b.cloud && b.id !== 'sun') return null;
+    }
     if (isOccluded(b, relOf)) return null;
     if (b.parent) {
       // Hide a moon's label while it is visually on top of its planet.
@@ -412,6 +416,10 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
 
   /** Position the labels. `relOf` gives each body's camera-relative position. */
   function updateLabels(camera, width, height, relOf, discPxOf) {
+    outsideGalaxy = (milkyWay?.fade ?? 0) > 0.5;
+    const sun = byId.sun;
+    const sunName = outsideGalaxy ? 'Sun – Milky Way' : sun.name;
+    if (sun._label && sun._label.textContent !== sunName) sun._label.textContent = sunName;
     invQ.copy(camera.quaternion).invert();
     const f = 1 / Math.tan((camera.fov * Math.PI) / 360);
     screen.clear();
