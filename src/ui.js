@@ -381,6 +381,7 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     return false;
   }
 
+  const milkyWay = bodies.find((x) => x.isMilkyWay);
   function labelPlacement(b, width, height, relOf, discPxOf) {
     const p = screen.get(b);
     if (!p || p.x < -50 || p.x > width + 50 || p.y < -30 || p.y > height + 30) return null;
@@ -392,6 +393,10 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     // Distant nebulae and galaxies are tiny smudges: name them only once they
     // are a visible patch.
     if (b.cloud && b !== ship.target && disc < 8) return null;
+    // Seen from outside our galaxy, the Sun, its planets and the nearby stars are
+    // all inside the Milky Way: name the galaxy, not the Sun (unless it is the
+    // destination).
+    if (!b.cloud && b !== ship.target && (milkyWay?.fade ?? 0) > 0.5) return null;
     if (isOccluded(b, relOf)) return null;
     if (b.parent) {
       // Hide a moon's label while it is visually on top of its planet.
