@@ -40,8 +40,11 @@ varying float vAlpha;
 void main() {
   float r = length(gl_PointCoord - 0.5) * 2.0;
   // A soft glow round the star's own point, brightest at its centre: no ring.
-  float glow = exp(-r * r * 7.0);
-  float a = 0.75 * glow * vAlpha * uOpacity * (1.0 - smoothstep(0.85, 1.0, r));
+  // Brighter and fuller towards its edge (the size stays the same), so it
+  // still shows round the bigger, brighter stars, whose own light fills the
+  // middle.
+  float glow = exp(-r * r * 5.0);
+  float a = 1.0 * glow * vAlpha * uOpacity * (1.0 - smoothstep(0.85, 1.0, r));
   gl_FragColor = vec4(vec3(1.0, 0.91, 0.72) * a, a);
 }`;
 
