@@ -21,7 +21,7 @@ void main() {
 const frag = /* glsl */ `
 uniform float uOpacity;
 void main() {
-  gl_FragColor = vec4(vec3(0.45, 0.62, 1.0) * uOpacity, uOpacity);
+  gl_FragColor = vec4(vec3(0.55, 0.74, 1.0) * uOpacity, uOpacity);
 }`;
 
 export async function createConstellations(scene) {
@@ -82,7 +82,7 @@ export async function createConstellations(scene) {
         shown = want;
         lines.geometry = geometryFor(want);
       }
-      const target = want && want === shown ? 0.5 : 0;
+      const target = want && want === shown ? 0.85 : 0;
       const rate = target > u.uOpacity.value ? 5 : 2.5; // in quickly, out gently
       u.uOpacity.value += (target - u.uOpacity.value) * Math.min(1, dt * rate);
       lines.visible = shown !== null && u.uOpacity.value > 0.005;

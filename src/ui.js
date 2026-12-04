@@ -320,7 +320,17 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
       hoverEl.style.display = 'block';
       hoverEl.style.transform = `translate(${seenAt.x.toFixed(1)}px, ${seenAt.y.toFixed(1)}px)`;
       const figure = constellationName?.(hovered);
-      hoverEl.lastElementChild.textContent = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly${figure ? ` · ${figure}` : ''}`;
+      // The constellation's name in the colour of its lines.
+      const label = hoverEl.lastElementChild;
+      const main = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly`;
+      if (label.dataset.main !== main || label.dataset.figure !== (figure ?? '')) {
+        label.dataset.main = main;
+        label.dataset.figure = figure ?? '';
+        const con = document.createElement('b');
+        con.className = 'con';
+        con.textContent = figure ?? '';
+        label.replaceChildren(main, ...(figure ? [' · ', con] : []));
+      }
       canvas.style.cursor = usingTouch ? '' : 'pointer';
     } else {
       hoverEl.style.display = 'none';
