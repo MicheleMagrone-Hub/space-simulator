@@ -392,6 +392,14 @@ export class Ship {
       const [a, b] = [...fingers.values()];
       return { spread: Math.hypot(b.x - a.x, b.y - a.y), angle: Math.atan2(b.y - a.y, b.x - a.x) };
     };
+    // Pinching and twisting are told apart: each starts to count only once the
+    // fingers have clearly done it (spread by 6%, turned by 6 degrees), so a
+    // twist does not change the speed and a pinch does not roll the view.
+    const startPair = () => {
+      const p = measurePair();
+      return { ...p, spread0: p.spread, angle0: p.angle, pinching: false, twisting: false };
+    };
+    const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
     const turn = (dx, dy, perPixel) => {
       if (this.auto || this.inputLocked) return; // the drive is flying the ship
       this.settle = null;
@@ -403,7 +411,7 @@ export class Ship {
       if (e.pointerType === 'touch') {
         fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         canvas.setPointerCapture(e.pointerId);
-        pair = fingers.size === 2 ? measurePair() : null;
+        pair = fingers.size === 2 ? startPair() : null;
         return;
       }
       if (e.button !== 0) return;
@@ -414,7 +422,7 @@ export class Ship {
       if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
       if (e.pointerType === 'touch') {
         fingers.delete(e.pointerId);
-        pair = fingers.size === 2 ? measurePair() : null;
+        pair = fingers.size === 2 ? startPair() : null;
       } else {
         dragging = false;
       }
@@ -435,14 +443,16 @@ export class Ship {
           turn(dx, dy, ((this.fovDeg ?? 55) * Math.PI) / 180 / Math.max(1, canvas.clientHeight));
         } else if (fingers.size === 2 && pair) {
           const now = measurePair();
-          if (pair.spread > 0) this.setMaxSpeed(this.maxSpeed * Math.pow(now.spread / pair.spread, 2.5));
-          let twist = now.angle - pair.angle;
-          twist = Math.atan2(Math.sin(twist), Math.cos(twist));
-          if (!this.auto && !this.inputLocked && twist) {
+          if (!pair.pinching && pair.spread0 > 0 && Math.abs(Math.log(now.spread / pair.spread0)) > 0.06) pair.pinching = true;
+          if (!pair.twisting && Math.abs(wrap(now.angle - pair.angle0)) > 0.105) pair.twisting = true;
+          if (pair.pinching && pair.spread > 0) this.setMaxSpeed(this.maxSpeed * Math.pow(now.spread / pair.spread, 2.5));
+          const twist = wrap(now.angle - pair.angle);
+          if (pair.twisting && !this.auto && !this.inputLocked && twist) {
             this.settle = null;
             this.quat.multiply(tmpQ.setFromAxisAngle(AXIS_Z, twist)).normalize();
           }
-          pair = now;
+          pair.spread = now.spread;
+          pair.angle = now.angle;
         }
         return;
       }

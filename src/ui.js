@@ -4,7 +4,7 @@ import { TOUCH } from './device.js';
 import { formatDistance, formatSpeed, formatSpeedShort, formatDate, typingInField } from './format.js';
 import { MIN_SPEED, MAX_SPEED } from './ship.js';
 import { describeBody } from './info.js';
-import { PC_KM } from './constants.js';
+import { PC_KM, LY_KM } from './constants.js';
 import { catalogScenePosition } from './render/stars.js';
 
 const $ = (id) => document.getElementById(id);
@@ -316,13 +316,13 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
       if (hovered && !placeStar(hovered, camera, width, height, f)) hovered = null;
     }
     if (hovered) {
-      const ly = seenAt.d * LY_PER_PC;
       hoverEl.style.display = 'block';
       hoverEl.style.transform = `translate(${seenAt.x.toFixed(1)}px, ${seenAt.y.toFixed(1)}px)`;
       const figure = constellationName?.(hovered);
       // The constellation's name in the colour of its lines.
       const label = hoverEl.lastElementChild;
-      const main = `${hovered.name} · ${ly < 100 ? ly.toFixed(1) : Math.round(ly)} ly`;
+      // Rounded as everywhere else (the drive panel, the HUD): three figures.
+      const main = `${hovered.name} · ${formatDistance(seenAt.d * PC_KM).replace(' light-years', ' ly')}`;
       if (label.dataset.main !== main || label.dataset.figure !== (figure ?? '')) {
         label.dataset.main = main;
         label.dataset.figure = figure ?? '';
@@ -546,8 +546,21 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
   function updateHud() {
     $('clock').textContent = formatDate(sim.timeMs);
     $('hudSpeed').textContent = formatSpeed(ship.measuredSpeed);
-    $('hudRef').textContent = ship.nearest ? ship.nearest.name : '—';
-    $('hudAlt').textContent = formatDistance(Math.max(0, ship.altitude));
+    // More than a light-year from any planet or star (out among the nebulae
+    // and galaxies), the nearest solid body is meaningless (from Andromeda it
+    // would be whichever planet came first): name the nebula or galaxy the
+    // ship is in or nearest to instead.
+    let near = ship.nearest;
+    let height = ship.altitude;
+    if (height > LY_KM) {
+      for (const b of bodies) {
+        if (!b.cloud) continue;
+        const h = b.rel.length() - b.radius;
+        if (h < height) { height = h; near = b; }
+      }
+    }
+    $('hudRef').textContent = near ? near.name : '—';
+    $('hudAlt').textContent = near?.cloud && height <= 0 ? 'inside it' : formatDistance(Math.max(0, height));
     if (ship.target) {
       const d = ship.worldPos(tmp).distanceTo(ship.target.pos) - surfaceOf(ship.target);
       const state = ship.auto ? ' — travelling' : '';
