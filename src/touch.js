@@ -1,4 +1,5 @@
-// Touch devices: an on-screen stick to fly by hand, and help text for fingers.
+// Touch devices: an on-screen stick to fly by hand, help text for fingers, and
+// on phones a compact layout whose large panels open from a row of buttons.
 // Looking round, pinching for speed and twisting to roll are in ship.js; the
 // map's gestures are in map.js.
 import { TOUCH } from './device.js';
@@ -9,7 +10,20 @@ export function setupTouch(ship, map) {
   const body = document.body;
   // Shown on a phone or tablet from the start, and on any other device as
   // soon as a finger touches the screen.
-  const useTouch = () => body.classList.add('touch');
+  // The compact layout: a touch screen at most 600 points on its short side
+  // (a phone, either way up; a tablet keeps the full layout).
+  const relayout = () => {
+    const compact = body.classList.contains('touch') && Math.min(window.innerWidth, window.innerHeight) <= 600;
+    if (compact === body.classList.contains('compact')) return;
+    body.classList.toggle('compact', compact);
+    if (compact && !localStorage.getItem('spacesim.help1')) body.classList.add('help-open'); // first visit
+  };
+  const useTouch = () => {
+    if (body.classList.contains('touch')) return;
+    body.classList.add('touch');
+    relayout();
+  };
+  window.addEventListener('resize', relayout);
   if (TOUCH) useTouch();
   // Safari on iPhone zooms the whole page on a pinch even where it is told not
   // to; the page is a game screen, so it never zooms.
@@ -71,10 +85,52 @@ export function setupTouch(ship, map) {
   stick.addEventListener('pointercancel', release);
   // Let go when the map opens or the page is put away.
   document.addEventListener('visibilitychange', () => { if (document.hidden && held !== null) release({ pointerId: held }); });
+  // --- compact layout: the buttons and what they open ---
+  const $ = (id) => document.getElementById(id);
+  const closeSheets = () => body.classList.remove('dest-open', 'time-open');
+  const destBtn = $('tbDest');
+  destBtn.addEventListener('click', () => {
+    body.classList.remove('time-open', 'help-open');
+    body.classList.toggle('dest-open');
+  });
+  $('tbMap').addEventListener('click', () => { closeSheets(); map.toggle(); });
+  $('tbHelp').addEventListener('click', () => { closeSheets(); body.classList.toggle('help-open'); });
+  $('tbCredits').addEventListener('click', () => $('creditsBtn').click());
+  $('helpOk').addEventListener('click', () => {
+    body.classList.remove('help-open');
+    localStorage.setItem('spacesim.help1', 'seen');
+  });
+  // Tap the clock for the speed of time (its buttons stay open while used).
+  $('topbar').addEventListener('click', (e) => {
+    if (!body.classList.contains('compact') || e.target.closest('#rates')) return;
+    body.classList.remove('dest-open');
+    body.classList.toggle('time-open');
+  });
+  // A touch on the sky puts the open sheets away.
+  for (const id of ['view', 'mapLayer']) {
+    $(id).addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.panel')) return;
+      closeSheets();
+      body.classList.remove('help-open');
+    });
+  }
+
+  let lastTarget = ship.target;
+  let wasMap = map.open;
   return {
     update() {
       stick.style.display = map.open ? 'none' : '';
       if (map.open && held !== null) release({ pointerId: held });
+      // A destination was chosen from the list: put the list away to show it.
+      if (ship.target !== lastTarget) {
+        lastTarget = ship.target;
+        body.classList.remove('dest-open');
+      }
+      if (map.open !== wasMap) {
+        wasMap = map.open;
+        closeSheets();
+      }
+      destBtn.classList.toggle('on', body.classList.contains('dest-open'));
     },
   };
 }

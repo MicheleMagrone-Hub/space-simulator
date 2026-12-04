@@ -92,6 +92,9 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
   rates.appendChild(now);
   function refreshRates() {
     rateButtons.forEach((btn, i) => btn.classList.toggle('on', TIME_RATES[i].rate === sim.rate));
+    // The current speed of time, shown under the clock on a phone.
+    const r = TIME_RATES.find((x) => x.rate === sim.rate);
+    $('rateNow').textContent = r ? (r.rate === 1 ? 'Time: real' : `Time: ${r.label}`) : '';
   }
   refreshRates();
 

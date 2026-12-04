@@ -205,16 +205,23 @@ fetch(`${import.meta.env.BASE_URL}data/stars-named.json`)
 
 let width = 1;
 let height = 1;
+// The field of view at rest, top to bottom. A phone held upright is tall and
+// narrow: there the view widens (up to 1.75 times the usual height) so that
+// it is not a slit from side to side.
+let restFov = BASE_FOV;
 function resize() {
   width = window.innerWidth;
   height = window.innerHeight;
   renderer.setSize(width, height, false);
   composer.setSize(width, height);
   camera.aspect = width / height;
+  const widen = THREE.MathUtils.clamp(1 / camera.aspect, 1, 1.75);
+  restFov = (2 * Math.atan(Math.tan((BASE_FOV * Math.PI) / 360) * widen) * 180) / Math.PI;
+  camera.fov = restFov;
   camera.updateProjectionMatrix();
   // Real screen pixels per radian in the resting view: decides how close the
   // ship may stop to a nebula before its photograph would start to blur.
-  const tanHalfFov = Math.tan((BASE_FOV * Math.PI) / 360);
+  const tanHalfFov = Math.tan((restFov * Math.PI) / 360);
   setViewScale((height * renderer.getPixelRatio()) / (2 * tanHalfFov), width / height, tanHalfFov);
 }
 window.addEventListener('resize', resize);
@@ -242,10 +249,11 @@ function frame(nowMs) {
 
   ship.worldPos(camPos);
   camera.quaternion.copy(ship.quat);
+  ship.fovDeg = camera.fov; // (so a finger drags the sky at its own pace)
 
   // Jump-drive feel: the view tightens while charging, opens wide at speed,
   // and the hull shudders a little.
-  const fov = BASE_FOV - 5 * drive.charge * (drive.state === 'charging' ? 1 : 0) + 28 * drive.warp;
+  const fov = Math.min(120, restFov - 5 * drive.charge * (drive.state === 'charging' ? 1 : 0) + 28 * drive.warp);
   if (Math.abs(fov - camera.fov) > 0.01) {
     camera.fov = fov;
     camera.updateProjectionMatrix();

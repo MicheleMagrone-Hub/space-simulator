@@ -431,8 +431,8 @@ export class Ship {
         p.y = e.clientY;
         if (fingers.size === 1) {
           // The point under the finger stays under it: one pixel is the angle
-          // a pixel spans at the normal field of view (55 degrees).
-          turn(dx, dy, (55 * Math.PI) / 180 / Math.max(1, canvas.clientHeight));
+          // a pixel spans in the current field of view.
+          turn(dx, dy, ((this.fovDeg ?? 55) * Math.PI) / 180 / Math.max(1, canvas.clientHeight));
         } else if (fingers.size === 2 && pair) {
           const now = measurePair();
           if (pair.spread > 0) this.setMaxSpeed(this.maxSpeed * Math.pow(now.spread / pair.spread, 2.5));

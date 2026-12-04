@@ -47,6 +47,7 @@
     <div id="topbar" class="panel">
       <div class="title">SPACE SIMULATOR</div>
       <div id="clock"></div>
+      <div id="rateNow"></div>
       <div id="rates" class="row"></div>
       <button id="mapBtn">Map &nbsp;<kbd>N</kbd></button>
     </div>
@@ -115,6 +116,26 @@
         Drag to look around · W/S forward and back · A/D sideways · R/F up and down ·
         Q/E roll · mouse wheel sets manual speed
       </div>
+    </div>
+
+    <!-- Phones: a row of large buttons instead of the panels, which open on demand -->
+    <div id="toolbar">
+      <button id="tbDest">Go to</button>
+      <button id="tbMap">Map</button>
+      <button id="tbHelp">Help</button>
+      <button id="tbCredits">Credits</button>
+    </div>
+    <div id="help" class="panel">
+      <div class="title">HOW TO FLY</div>
+      <ul>
+        <li><b>Go to</b> lists the planets, moons, stars, nebulae and galaxies. Tap one to lock it as your destination, then <b>Engage drive</b> at the top to jump there.</li>
+        <li>In the sky, tap a star to see its name and constellation and lock it; tap it again to jump.</li>
+        <li>Drag with one finger to look around. Pinch with two fingers to change the top speed; twist them to roll.</li>
+        <li>The stick in the corner flies the ship by hand: push it up to go forward.</li>
+        <li>Tap the clock to speed time up and watch the planets move.</li>
+        <li><b>Map</b> shows where everything is, from the planets out to other galaxies.</li>
+      </ul>
+      <button id="helpOk">Got it</button>
     </div>
 
     <!-- Credits: one small button; the text opens on a click. -->
