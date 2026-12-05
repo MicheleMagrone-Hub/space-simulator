@@ -109,7 +109,7 @@ export class Drive {
     let tunnelGoal = 0;
     switch (this.state) {
       case 'aligning':
-        ship.lookAtBody(target, 1 - Math.exp(-dt * 2.2));
+        ship.lookAtBody(target, 1 - Math.exp(-dt * 1.1)); // a slow, deliberate turn (was 2.2)
         if (this.alignAngle < ALIGN_TOLERANCE) this.state = 'charging';
         break;
 
