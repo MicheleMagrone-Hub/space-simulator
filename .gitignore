@@ -14,4 +14,4 @@ Thumbs.db
 
 # The standalone catalogue site: built by tools/build_catalog.py, published from
 # its own repository, not part of the game.
-catalogue/
+/catalogue/

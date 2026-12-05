@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Nearby Universe · A Catalogue</title>
+<meta name="description" content="A catalogue of the nearby universe: the Sun, its planets and moons, 109,400 stars, nebulae and galaxies, with real data and real photographs." />
+<!--
+  A read-only gallery: one static page, its data in catalog.json and its
+  pictures in img/. Only relative URLs, so it works from any folder.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070a11; --panel: #0f1520; --line: #222d42; --line2: #2c3a55;
+    --text: #dfe7f2; --dim: #9fb0cc; --faint: #7f90ad; --accent: #8fb0e6; --kind: #9fdcff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+  body { margin: 0; font: 14px/1.5 system-ui, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+  a { color: var(--accent); }
+
+  /* ---- header ---- */
+  header { position: sticky; top: 0; z-index: 5; background: rgba(7, 10, 17, 0.93); backdrop-filter: blur(8px);
+           border-bottom: 1px solid var(--line); }
+  .top { max-width: 1400px; margin: 0 auto; padding: 14px 20px 10px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+  .brand { flex: 1 1 360px; min-width: 0; }
+  .launch { flex: none; padding: 9px 16px; border-radius: 8px; text-decoration: none; color: #fff; font-weight: 600; letter-spacing: 0.03em;
+            background: rgba(90, 150, 255, 0.28); border: 1px solid rgba(140, 190, 255, 0.55); }
+  .launch:hover { background: rgba(90, 150, 255, 0.45); }
+  .fly { display: inline-block; margin: 2px 0 14px; padding: 8px 14px; border-radius: 7px; text-decoration: none; color: #fff; font-weight: 600;
+         background: rgba(90, 150, 255, 0.28); border: 1px solid rgba(140, 190, 255, 0.55); }
+  .fly:hover { background: rgba(90, 150, 255, 0.45); }
+  .eyebrow { font-size: 11px; letter-spacing: 0.3em; color: var(--accent); text-transform: uppercase; }
+  h1 { margin: 2px 0 2px; font-size: 22px; font-weight: 600; letter-spacing: 0.02em; }
+  .sub { color: var(--dim); font-size: 13.5px; }
+  .bar { max-width: 1400px; margin: 0 auto; padding: 0 20px 12px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav a { padding: 5px 11px; border-radius: 6px; text-decoration: none; color: var(--text); background: #141c2b;
+          border: 1px solid var(--line2); font-size: 13px; }
+  nav a:hover { background: #1e283c; }
+  nav a.on { background: #2b4a85; border-color: #5d8fe0; }
+  nav a span { color: var(--dim); margin-left: 4px; }
+  nav a.on span { color: #cfe0ff; }
+  #search { flex: 1 1 220px; max-width: 360px; font: inherit; color: var(--text); background: #0d131e;
+            border: 1px solid var(--line2); border-radius: 6px; padding: 6px 10px; }
+  #search:focus { outline: none; border-color: #5d8fe0; }
+  #found { color: var(--faint); font-size: 12.5px; }
+
+  /* ---- sections and cards ---- */
+  main { max-width: 1400px; margin: 0 auto; padding: 4px 20px 40px; }
+  section { padding-top: 22px; }
+  section h2 { margin: 0 0 4px; font-size: 18px; font-weight: 600; letter-spacing: 0.03em; }
+  section h2 small { color: var(--dim); font-weight: 400; font-size: 14px; margin-left: 6px; }
+  .intro { color: var(--dim); margin: 0 0 14px; max-width: 900px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  tr[data-star] { cursor: pointer; }
+  tr[data-star]:hover td { background: rgba(120, 150, 210, 0.12); }
+  [hidden] { display: none !important; } /* the search hides cards with the hidden attribute */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex;
+          flex-direction: column; cursor: pointer; transition: border-color 0.15s, transform 0.15s; text-align: left;
+          font: inherit; color: inherit; padding: 0; }
+  .card:hover, .card:focus-visible { border-color: #4d6fa8; transform: translateY(-2px); outline: none; }
+  .pic { background: #000; aspect-ratio: 4 / 3; display: block; width: 100%; overflow: hidden; /* keeps tall pictures inside the 4:3 frame */ }
+  .pic { position: relative; }
+  .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pic .turn { position: absolute; left: 8px; bottom: 5px; font-size: 11px; color: #93a4c2; text-shadow: 0 0 5px #000, 0 0 2px #000; pointer-events: none; }
+  .pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .name { font-size: 16px; font-weight: 600; }
+  .kind { color: var(--kind); font-size: 12.5px; }
+  .meta { color: var(--dim); font-size: 12.5px; }
+  .desc { color: #b9c6dc; font-size: 13px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical; overflow: hidden; }
+  /* The full credit stays visible on every card: attribution is a licence condition. */
+  .credit { color: var(--faint); font-size: 11px; line-height: 1.4; margin-top: auto; padding-top: 6px; }
+  .empty { color: var(--faint); padding: 6px 0 0; display: none; }
+
+  /* ---- stars ---- */
+  .starTops { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .box h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .tableWrap { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 6px 12px; text-align: left; border-bottom: 1px solid #1a2333; white-space: nowrap; }
+  th { position: sticky; top: 0; background: #131b2a; color: var(--dim); font-weight: 500; cursor: pointer; user-select: none; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.sorted::after { content: ' ▾'; color: var(--accent); }
+  td.kindCell { color: var(--dim); }
+  .box table td { border: 0; padding: 3px 4px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0;
+         box-shadow: 0 0 6px currentColor; }
+  .srcNote { color: var(--faint); font-size: 12px; margin-top: 8px; }
+
+  /* ---- detail view ---- */
+  dialog { border: 1px solid var(--line2); border-radius: 12px; padding: 0; background: var(--panel); color: var(--text);
+           width: min(1040px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+           overscroll-behavior: contain; }
+  /* While a card is open the page behind it stays still. */
+  html:has(dialog[open]) { overflow: hidden; }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.82); }
+  .detail { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .detail .big { background: #000; display: flex; align-items: center; justify-content: center; min-height: 300px; }
+  .detail .starView { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: calc(100vh - 40px); }
+  .detail .globeView { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: calc(100vh - 40px); }
+  .detail .globeView canvas { width: 100%; height: 100%; display: block; }
+  .detail .globeView .tag { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: #9fb0cc; text-shadow: 0 0 6px #000, 0 0 2px #000; pointer-events: none; }
+  .detail .starView canvas { width: 100%; height: 100%; display: block; }
+  .detail .starView .tag { position: absolute; transform: translateX(-50%); font-size: 12px; color: #c9d4ea; white-space: nowrap; text-shadow: 0 0 6px #000, 0 0 2px #000; pointer-events: none; }
+  .detail .starView svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .detail .starView svg circle { fill: none; stroke: rgba(170, 195, 240, 0.55); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+  .detail .starView svg text { font-size: 12px; fill: #c9d4ea; stroke: rgba(0, 0, 0, 0.75); stroke-width: 3px; paint-order: stroke; }
+  .detail .starView .sunTag { left: auto !important; right: 10px; transform: none; }
+  .detail .big img { width: 100%; height: auto; max-height: calc(100vh - 40px); object-fit: contain; display: block; }
+  .detail .info { padding: 18px 20px 20px; overflow: auto; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); overscroll-behavior: contain; }
+  .detail h2 { margin: 0; font-size: 22px; }
+  .detail .kind { font-size: 13.5px; margin-bottom: 10px; }
+  .detail p { margin: 0 0 12px; color: #c4d0e4; }
+  .facts { width: 100%; margin-bottom: 12px; }
+  .facts td { white-space: normal; vertical-align: top; padding: 5px 0; border-bottom: 1px solid #1a2333; }
+  .facts td:first-child { color: var(--dim); width: 42%; padding-right: 12px; }
+  .note { color: #e6cf98; font-size: 12.5px; }
+  .detail .credit { font-size: 12.5px; }
+  .close { position: absolute; top: 8px; right: 10px; font: inherit; font-size: 20px; line-height: 1; color: var(--text);
+           background: rgba(10, 14, 22, 0.75); border: 1px solid var(--line2); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .close:hover { background: #222d42; }
+
+  footer { max-width: 1400px; margin: 0 auto; padding: 20px 20px 40px; color: var(--faint); font-size: 12.5px; border-top: 1px solid var(--line); }
+  #error { max-width: 1400px; margin: 30px auto; padding: 0 20px; color: #ff9c9c; display: none; }
+
+  @media (max-width: 760px) {
+    html { scroll-padding-top: 10px; }
+    header { position: static; } /* a sticky header would cover half a phone screen */
+    h1 { font-size: 19px; }
+    .top { padding: 10px 14px 8px; }
+    .bar, main { padding-left: 14px; padding-right: 14px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .desc { display: none; }
+    .detail { grid-template-columns: 1fr; }
+    .detail .info { max-height: none; overflow: visible; }
+    /* On a phone the card's contents scroll inside it, so the close button,
+       which belongs to the card and not to the scrolling part, stays in reach. */
+    dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+    .detail { display: block; overflow-y: auto; overscroll-behavior: contain; min-height: 0; -webkit-overflow-scrolling: touch; }
+    .detail .big { min-height: 0; display: block; }
+    .detail .big img { margin: 0 auto; width: auto; max-width: 100%; }
+    .detail .big img { max-height: 55vh; max-height: 55dvh; }
+    .close { top: 8px; right: 8px; min-width: 44px; min-height: 44px; font-size: 24px; z-index: 2; }
+  }
+</style>
+<meta name="robots" content="noindex" />
+<!-- Anonymous visit log. When an address is written in ENDPOINT below, the page
+     sends a few short notes to a private spreadsheet of the site owner's: that a
+     visit began, what was opened, and how long the visit lasted. No cookies,
+     nothing stored in the browser, no name or account: only the device type,
+     language and screen size the browser reports. Empty ENDPOINT = nothing is
+     sent. It never runs on a developer's own machine. -->
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxZ5b1PHSGYLhrXeeiyxSHtSyuMHXQ8NNb-URtgrQzNnvXPM3vdlOGMIIAFHJ0LnWji/exec'; // address of the spreadsheet's web app (https://script.google.com/macros/s/.../exec)
+  var SITE = 'catalogue';
+  window.countEvent = function () {};
+  if (!ENDPOINT || /^(localhost|127[.]|[[]::1[]])/.test(location.hostname) || location.protocol === 'file:') return;
+  var visit = Math.random().toString(36).slice(2, 8); // tells one visit's lines apart; not kept anywhere
+  var seen = 0; // seconds the page has actually been on screen
+  function send(event, detail) {
+    var note = {
+      site: SITE, visit: visit, event: event, detail: detail || '', seconds: seen,
+      device: /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) ? 'phone or tablet' : 'computer',
+      lang: navigator.language || '', screen: screen.width + 'x' + screen.height,
+      from: document.referrer ? document.referrer.split('/')[2] : ''
+    };
+    try { navigator.sendBeacon(ENDPOINT, JSON.stringify(note)); } catch (err) { /* never get in the page's way */ }
+  }
+  window.countEvent = send;
+  send('visit began');
+  var marks = [30, 60, 180, 300, 600, 1200, 2400];
+  setInterval(function () {
+    if (document.hidden) return; // the clock stops while the tab is in the background
+    seen += 5;
+    if (marks.length && seen >= marks[0]) { marks.shift(); send('still here'); }
+  }, 5000);
+  window.addEventListener('pagehide', function () { send('left'); });
+})();
+</script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="eyebrow">A Catalogue</div>
+      <h1>The Nearby Universe</h1>
+      <div class="sub">The Sun and its worlds, the stars around us, nebulae and galaxies: real data and real photographs.</div>
+    </div>
+    <a class="launch" href="../index.html">Open the Space Simulator &#8599;</a>
+  </div>
+  <div class="bar">
+    <nav id="tabs">
+      <a href="#solar" data-s="solar">Solar System <span></span></a>
+      <a href="#stars" data-s="stars">Stars <span></span></a>
+      <a href="#nebulae" data-s="nebulae">Nebulae <span></span></a>
+      <a href="#galaxies" data-s="galaxies">Galaxies <span></span></a>
+    </nav>
+    <input id="search" type="search" placeholder="Search by name or catalogue number (e.g. M31, NGC 7000, Vega)" aria-label="Search the catalogue" />
+    <span id="found"></span>
+  </div>
+</header>
+
+<div id="error"></div>
+<main id="main" hidden>
+  <section id="solar">
+    <h2>Solar System <small></small></h2>
+    <p class="intro">The Sun, the eight planets, Pluto and thirty moons. Pictures are globes rendered from spacecraft maps of each surface, each turning at its true rate with time running at 7.5 minutes per second.</p>
+    <div class="grid"></div>
+    <div class="empty">No match in the solar system.</div>
+  </section>
+
+  <section id="stars">
+    <h2>Stars <small></small></h2>
+    <p class="intro" id="starIntro"></p>
+    <div class="starTops">
+      <div class="box"><h3>Nearest</h3><table id="nearest"></table></div>
+      <div class="box"><h3>Brightest in our sky</h3><table id="brightest"></table></div>
+      <div class="box"><h3>Largest (estimated size)</h3><table id="largest"></table></div>
+    </div>
+    <div class="tableWrap">
+      <table id="starTable">
+        <thead><tr>
+          <th data-k="name">Name</th><th data-k="ly" class="num sorted">Distance</th><th data-k="mag" class="num">Magnitude</th>
+          <th data-k="spect">Spectral type</th><th data-k="con">Constellation</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="empty">No named star matches.</div>
+    <div class="srcNote" id="starSource"></div>
+  </section>
+
+  <section id="nebulae">
+    <h2>Nebulae <small></small></h2>
+    <p class="intro">Clouds of gas and dust where stars are born, and the shells that dying stars leave behind, at their real place and distance.</p>
+    <div class="grid"></div>
+    <div class="empty">No nebula matches.</div>
+  </section>
+
+  <section id="galaxies">
+    <h2>Galaxies <small></small></h2>
+    <p class="intro">Our own Milky Way seen from outside, its satellites, and galaxies out to hundreds of millions of light-years.</p>
+    <div class="grid"></div>
+    <div class="empty">No galaxy matches.</div>
+  </section>
+</main>
+
+<footer id="footer" hidden>
+  Facts for the Sun, planets and moons: NASA and JPL. Planet, Sun and ring textures: Solar System Scope (CC BY 4.0); moon maps: NASA, JPL, USGS and the mission teams named on each card.
+  Stars: HYG database (CC BY-SA 4.0). Every photograph is credited on its card and in its detail view, with its licence and a link to the source.
+  Photographs are shown reduced in size with the sky background subtracted; galaxy pictures are faded out where the galaxy's own light ends, and the picture of M32 is cut from a wider frame.
+</footer>
+
+<dialog id="detail" aria-label="Details">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <div class="detail">
+    <div class="big"><img alt="" /><div class="globeView" hidden><canvas></canvas><span class="tag"></span></div><div class="starView" hidden><canvas></canvas><svg viewBox="-320 -240 640 480" aria-hidden="true"></svg><span class="tag sunTag" hidden></span><span class="tag starTag" hidden></span></div></div>
+    <div class="info"></div>
+  </div>
+</dialog>
+
+<script type="module">
+// The data file holds everything the page shows; this script only lays it out.
+const $ = (sel, root = document) => root.querySelector(sel);
+const nf = new Intl.NumberFormat('en-GB');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fold = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+/** "Credit · licence · source" with the link, for the cards and the detail view. */
+function creditHtml(c, withLink = true) {
+  if (!c) return '';
+  const parts = [esc(c.text)];
+  if (c.licence) parts.push(esc(c.licence));
+  if (withLink && c.url) parts.push(`<a href="${esc(c.url)}" target="_blank" rel="noopener">source</a>`);
+  return parts.join(' · ');
+}
+
+/** Light-years for the star table: "4.24 ly", "1,270 ly". */
+function ly(n) {
+  return n >= 100 ? `${nf.format(Number(n.toPrecision(3)))} ly` : `${new Intl.NumberFormat('en-GB', { maximumSignificantDigits: 3 }).format(n)} ly`;
+}
+
+// What the picture is: a render from a surface map, a photograph, or (Milky Way) an artwork.
+const KIND_LABEL = { render: 'Texture', photo: 'Photo', artwork: 'Artwork' };
+
+let entries = [];
+let stars = [];
+let starSort = 'ly';
+
+function card(e) {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'card';
+  el.dataset.id = `${e.section}/${e.id}`;
+  el.innerHTML = `
+    <span class="pic"><img src="${esc(e.image)}" alt="${esc(e.name)}" loading="lazy" decoding="async" width="640" height="480" /></span>
+    <span class="body">
+      <span class="name">${esc(e.name)}</span>
+      <span class="kind">${esc(e.type)}</span>
+      <span class="meta">${esc(e.distance)}${e.distance && e.size ? ' · ' : ''}${esc(e.size)}</span>
+      <span class="desc">${esc(e.summary)}</span>
+      ${e.credit ? `<span class="credit" title="${esc(`${e.credit.text} · ${e.credit.licence}`)}">${KIND_LABEL[e.imageKind]}: ${creditHtml(e.credit, false)}</span>` : ''}
+    </span>`;
+  el.addEventListener('click', () => open(e));
+  if (e.globe) liveThumb(e, el.querySelector('.pic'));
+  e.el = el;
+  // Text the search box looks through: name, catalogue numbers, type, parent system.
+  e.haystack = fold([e.name, ...(e.catalog ?? []), e.type, e.group].join(' '));
+  return el;
+}
+
+function open(e) {
+  window.countEvent('opened a card', e.name);
+  const dlg = $('#detail');
+  const img = $('.big img', dlg);
+  const view = $('.starView', dlg);
+  img.src = e.image;
+  img.alt = e.name;
+  stopStarPicture();
+  stopGlobe();
+  $('.globeView', dlg).hidden = true;
+  view.hidden = !e.star;
+  img.hidden = !!e.star;
+  const rows = e.facts.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
+  let credit = '';
+  if (e.credit) credit = `<div class="credit">${KIND_LABEL[e.imageKind]}: ${creditHtml(e.credit)}</div>`;
+  // The same place in the simulator: it opens with this destination locked.
+  const fly = e.section === 'stars' ? `star=${encodeURIComponent(e.name)}` : `go=${encodeURIComponent(e.id)}`;
+  $('.info', dlg).innerHTML = `
+    <h2>${esc(e.name)}</h2>
+    <div class="kind">${esc(e.type)}</div>
+    <p>${esc(e.summary)}</p>
+    <a class="fly" href="../index.html?${fly}">Fly there in the Space Simulator &#8599;</a>
+    <table class="facts">${rows}</table>
+    ${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}
+    ${credit}`;
+  history.replaceState(null, '', `#${e.section}/${e.id}`);
+  if (!dlg.open) dlg.showModal();
+  $('.info', dlg).scrollTop = 0;
+  $('.detail', dlg).scrollTop = 0; // on a phone it is the whole card that scrolls
+  // A star is drawn live; if the browser cannot, its plain coloured disc stays.
+  if (e.star && !showStarPicture(e.star, view)) { view.hidden = true; img.hidden = false; }
+  if (e.globe) showGlobe(e, $('.globeView', dlg), img);
+}
+
+// ---- turning globe: a world drawn live from its surface map, turning on its axis ----
+// Time runs 450 times faster than real (7.5 minutes every second), so each world
+// turns at its true rate relative to the others.
+
+const TIME_RATE = 450;
+
+const GLOBE_FRAG = `
+precision highp float;
+uniform vec2 uRes;
+uniform vec2 uHalf;      // half-size of the picture, in body radii
+uniform vec3 uD, uUp, uRight, uL; // towards the viewer, up, right, towards the light: in the body's own frame
+uniform vec3 uRadii;
+uniform sampler2D uTex, uNight, uClouds, uRing, uShape;
+uniform float uHasTex, uEarth, uSun, uShaped, uShapeMin;
+uniform vec3 uColour, uTint;
+uniform float uSat, uSoft;
+uniform vec4 uAtmo;      // colour, strength
+uniform vec3 uRingSpan;  // inner, outer radius (body radii), 1 if there are rings
+const float PI = 3.14159265;
+vec2 mapAt(vec3 q) { return vec2(fract(atan(q.z, -q.x) / (2.0 * PI) + 1.0), acos(clamp(q.y, -1.0, 1.0)) / PI); }
+vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
+float surfaceR(vec3 q) { return uShapeMin + texture2D(uShape, mapAt(q)).r * (1.0 - uShapeMin); }
+float outside(vec3 p) { float r = max(length(p), 1e-4); return r - surfaceR(p / r); }
+// Every map is read unconditionally (never inside an "if" or a loop that can
+// stop early): graphics drivers on Windows choke on anything else.
+vec4 ringAt(float r) {
+  float u = (r - uRingSpan.x) / max(uRingSpan.y - uRingSpan.x, 1e-4);
+  vec4 px = texture2D(uRing, vec2(clamp(u, 0.0, 1.0), 0.5));
+  return vec4(lin(px.rgb), px.a * step(0.0, u) * step(u, 1.0) * uRingSpan.z);
+}
+vec3 shade(vec2 s) {
+  vec3 O = s.x * uHalf.x * uRight + s.y * uHalf.y * uUp + 10.0 * uD;
+  vec3 d = -uD;
+#ifdef SHAPED
+  // A measured shape: walk along the ray through the sphere that contains it.
+  float b = dot(O, d);
+  float disc = b * b - (dot(O, O) - 1.0);
+  float root = sqrt(max(disc, 0.0));
+  float t0 = -b - root;
+  float stride = 2.0 * root / 32.0;
+  float found = -1.0;
+  for (int i = 0; i < 32; i++) {
+    float t = t0 + stride * float(i);
+    float f = outside(O + (t + stride) * d);
+    if (found < 0.0 && f < 0.0) found = t;
+  }
+  bool hit = disc > 0.0 && found >= 0.0;
+  float lo = found, hi = found + stride;
+  for (int i = 0; i < 6; i++) {
+    float m = 0.5 * (lo + hi);
+    float f = outside(O + m * d);
+    if (f < 0.0) hi = m; else lo = m;
+  }
+  float tHit = hi;
+  vec3 P = O + tHit * d;
+  vec3 Q = normalize(P);
+  float f0 = outside(P);
+  vec3 N = normalize(vec3(outside(P + vec3(0.012, 0.0, 0.0)) - f0, outside(P + vec3(0.0, 0.012, 0.0)) - f0, outside(P + vec3(0.0, 0.0, 0.012)) - f0) + 1e-6);
+#else
+  vec3 o = O / uRadii, dd = d / uRadii;
+  float a = dot(dd, dd), b = dot(o, dd), c = dot(o, o) - 1.0;
+  float disc = b * b - a * c;
+  bool hit = disc > 0.0;
+  float tHit = (-b - sqrt(max(disc, 0.0))) / a;
+  vec3 P = O + tHit * d;
+  vec3 Q = normalize(P / uRadii);
+  vec3 N = normalize(P / (uRadii * uRadii));
+#endif
+  float ndl = dot(N, uL), ndv = dot(N, uD);
+  vec2 uv = mapAt(Q);
+  vec3 texel = lin(texture2D(uTex, uv).rgb);
+  vec3 night = lin(texture2D(uNight, uv).rgb);
+  float cloud = texture2D(uClouds, uv).r;
+  // The rings: their shadow on the globe, and the rings themselves along the view ray.
+  float k = -P.y / (abs(uL.y) > 1e-6 ? uL.y : 1e-6);
+  float ringShade = ringAt(length((P + k * uL).xz)).a * step(0.0, k);
+  float tr = -O.y / (abs(d.y) > 1e-6 ? d.y : 1e-6);
+  vec3 R = O + tr * d;
+  vec4 ring = ringAt(length(R.xz));
+
+  float mu = clamp(ndv, 0.0, 1.0);
+  if (uSun > 0.5) {
+    float r = length(s * uHalf);
+    return hit ? texel * (1.0 - 0.6 * (1.0 - mu)) * 1.4 : uColour * 0.55 * exp(-(r - 1.0) * 5.5);
+  }
+  vec3 col = vec3(0.0);
+  if (hit) {
+    vec3 albedo = uHasTex > 0.5 ? texel * uTint : uColour;
+    float grey = dot(albedo, vec3(0.2126, 0.7152, 0.0722));
+    albedo = max(vec3(grey) + (albedo - grey) * uSat, 0.0);
+    float diff = clamp((ndl + uSoft) / (1.0 + uSoft), 0.0, 1.0);
+    col = albedo * diff * (1.0 - 0.85 * ringShade);
+    if (uEarth > 0.5) {
+      float cmask = cloud * 0.95;
+      float dark = 1.0 - smoothstep(-0.12, 0.08, ndl);
+      col += night * dark * 1.3 * (1.0 - cmask);
+      float day = smoothstep(0.0, 0.3, ndl);
+      vec3 warm = vec3(1.0, 0.62 + 0.38 * day, 0.42 + 0.58 * day);
+      col = col * (1.0 - cmask) + warm * clamp((ndl + 0.1) / 1.1, 0.0, 1.0) * cmask;
+    }
+    float fres = pow(1.0 - mu, 3.0);
+    float lit = smoothstep(-0.15, 0.35, ndl);
+    float w = fres * uAtmo.a * 0.6;
+    col = col * (1.0 - w) + uAtmo.rgb * lit * w;
+    col += uAtmo.rgb * fres * lit * uAtmo.a * 0.3;
+  }
+  // The planet's shadow on the rings.
+  vec3 ro = R / uRadii, ld = uL / uRadii;
+  float b2 = dot(ro, ld);
+  bool inShadow = b2 < 0.0 && b2 * b2 - dot(ld, ld) * (dot(ro, ro) - 1.0) > 0.0;
+  float side = uD.y * uL.y >= 0.0 ? 1.0 : 0.4;
+  float ra = hit && tr > tHit ? 0.0 : ring.a;
+  return ring.rgb * side * (inShadow ? 0.0 : 1.0) * ra + col * (1.0 - ra);
+}
+void main() {
+  // (The picture is drawn at twice the size it is shown, which smooths the edges.)
+  vec3 col = shade(gl_FragCoord.xy / uRes * 2.0 - 1.0);
+  gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+}`;
+
+// One drawing surface, never shown, serves every turning world on the page:
+// each picture is drawn on it and then copied to its own place. (A page may
+// only have a handful of WebGL surfaces, and maps cannot be shared between them.)
+const globeView = {
+  gl: null, failed: false, canvas: null, programs: {}, textures: new Map(), blank: null,
+  thumbs: [], card: null, raf: 0, lastThumbs: 0, lastCard: 0, epoch: performance.now(),
+};
+const GLOBE_UNIFORMS = ['uRes', 'uHalf', 'uD', 'uUp', 'uRight', 'uL', 'uRadii', 'uTex', 'uNight', 'uClouds', 'uRing', 'uShape',
+  'uHasTex', 'uEarth', 'uSun', 'uShapeMin', 'uColour', 'uTint', 'uSat', 'uSoft', 'uAtmo', 'uRingSpan'];
+const GLOBE_MAX = [1600, 1200]; // size of the drawing surface
+
+/** Put the still pictures back (the browser cannot, or can no longer, draw live). */
+function globesOff() {
+  globeView.failed = true;
+  globeView.gl = null;
+  for (const t of globeView.thumbs) { t.canvas.hidden = true; t.img.hidden = false; t.label.hidden = true; }
+  const c = globeView.card;
+  if (c) { c.box.hidden = true; c.still.hidden = false; }
+  globeView.card = null;
+}
+
+function globeGl() {
+  if (globeView.gl || globeView.failed) return globeView.gl;
+  const canvas = document.createElement('canvas');
+  [canvas.width, canvas.height] = GLOBE_MAX;
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true });
+  if (!gl) {
+    globeView.failed = true;
+    return null;
+  }
+  canvas.addEventListener('webglcontextlost', globesOff);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  globeView.blank = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, globeView.blank);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
+  globeView.canvas = canvas;
+  globeView.gl = gl;
+  return gl;
+}
+
+/**
+ * The drawing program: one for globes, one for moons with a measured shape
+ * (kept apart so that neither is slow to prepare). Returns its uniforms, or
+ * null if the browser cannot make it.
+ */
+function globeProgram(gl, shaped) {
+  const key = shaped ? 'shaped' : 'globe';
+  if (key in globeView.programs) return globeView.programs[key];
+  const compile = (type, src) => {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+  };
+  const vs = compile(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }');
+  const fs = compile(gl.FRAGMENT_SHADER, (shaped ? '#define SHAPED' : '') + GLOBE_FRAG);
+  const prog = vs && fs && gl.createProgram();
+  if (prog) {
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.bindAttribLocation(prog, 0, 'a');
+    gl.linkProgram(prog);
+  }
+  if (!prog || !gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.warn('turning globe: cannot be drawn here', prog ? gl.getProgramInfoLog(prog) : '');
+    return (globeView.programs[key] = null);
+  }
+  const u = { program: prog };
+  for (const name of GLOBE_UNIFORMS) u[name] = gl.getUniformLocation(prog, name);
+  return (globeView.programs[key] = u);
+}
+
+/** A surface map as a texture that wraps round the globe; kept once loaded. */
+function globeTexture(gl, url) {
+  if (!url) return Promise.resolve(globeView.blank);
+  if (!globeView.textures.has(url)) {
+    globeView.textures.set(url, new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        if (globeView.gl !== gl) { reject(new Error('drawing surface lost')); return; }
+        const tex = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        resolve(tex);
+      };
+      img.onerror = () => { globeView.textures.delete(url); reject(new Error(url)); };
+      img.src = url;
+    }));
+  }
+  return globeView.textures.get(url);
+}
+
+/** The maps of one world: the small ones for the list, the full ones for its card. */
+function globeMaps(gl, g, small) {
+  const pick = (k) => (small && g.small?.[k]) || g[k];
+  return Promise.all([pick('tex'), pick('night'), pick('clouds'), g.ring?.tex, g.shape?.tex].map((url) => globeTexture(gl, url)));
+}
+
+/** How long one turn takes on the page, in words. */
+function turnTime(hours) {
+  const s = (Math.abs(hours) * 3600) / TIME_RATE;
+  const n = (v) => new Intl.NumberFormat('en-GB', { maximumSignificantDigits: 2 }).format(v);
+  const of = (v, unit) => `${n(v)} ${unit}${n(v) === '1' ? '' : 's'}`;
+  if (s < 90) return of(s, 'second');
+  if (s < 5400) return of(s / 60, 'minute');
+  if (s < 129600) return of(s / 3600, 'hour');
+  return of(s / 86400, 'day');
+}
+
+// The view, as in the still pictures: from a little above the equator, lit
+// from the upper left.
+function globeViewOf(g) {
+  if (g.view) return g.view;
+  const radii = g.shape ? [1, 1, 1] : g.radii;
+  const t = (g.tiltDeg * Math.PI) / 180;
+  const D = [Math.cos(t), Math.sin(t), 0];
+  const up = [-Math.sin(t), Math.cos(t), 0];
+  const right = [0, 0, -1];
+  const len = (v) => Math.hypot(...v);
+  let L = [0, 1, 2].map((i) => -0.62 * right[i] + 0.34 * up[i] + 0.71 * D[i]);
+  L = L.map((v) => v / len(L));
+  const scaled = (v) => len(v.map((x, i) => x * radii[i]));
+  let halfW;
+  let halfH;
+  if (g.ring) {
+    halfW = g.ring.outer * 1.04;
+    halfH = halfW * 0.75;
+  } else {
+    halfH = Math.max(scaled(up), scaled(right) * 0.75) / g.fill;
+    halfW = halfH / 0.75;
+  }
+  return (g.view = { radii, D, up, right, L, halfW, halfH });
+}
+
+const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Which way the world faces at page time `now` (its longitude under the
+ * viewer, in radians). Seen from the north a world turns anticlockwise, so
+ * the longitude under a viewer who stays put goes down.
+ */
+function globeAngle(g, now) {
+  const simHours = stillMotion ? 0 : ((now - globeView.epoch) / 1000) * (TIME_RATE / 3600);
+  return (g.lonDeg * Math.PI) / 180 - (g.turnHours ? (2 * Math.PI * simHours) / g.turnHours : 0);
+}
+
+/** Draw world g, facing `angle`, onto an ordinary canvas at its shown size. */
+function drawGlobe(g, maps, target, angle) {
+  const gl = globeView.gl;
+  const u = gl && globeProgram(gl, !!g.shape);
+  if (!u) return false;
+  const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2); // drawn larger than shown: smoother edges
+  const frame = target.hidden ? target.parentElement : target; // (a picture not shown yet has no size of its own)
+  let w = Math.round(frame.clientWidth * dpr);
+  let h = Math.round(frame.clientHeight * dpr);
+  if (w < 2 || h < 2) return false;
+  const fit = Math.min(1, GLOBE_MAX[0] / w, GLOBE_MAX[1] / h);
+  w = Math.floor(w * fit);
+  h = Math.floor(h * fit);
+  if (target.width !== w || target.height !== h) { target.width = w; target.height = h; }
+
+  gl.useProgram(u.program);
+  maps.forEach((tex, i) => {
+    gl.activeTexture(gl.TEXTURE0 + i);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+  });
+  ['uTex', 'uNight', 'uClouds', 'uRing', 'uShape'].forEach((name, i) => gl.uniform1i(u[name], i));
+  const v = globeViewOf(g);
+  gl.uniform3fv(u.uRadii, v.radii);
+  gl.uniform1f(u.uHasTex, g.tex ? 1 : 0);
+  gl.uniform1f(u.uEarth, g.night ? 1 : 0);
+  gl.uniform1f(u.uSun, g.sun ? 1 : 0);
+  gl.uniform1f(u.uShapeMin, g.shape?.min ?? 1);
+  gl.uniform3fv(u.uColour, g.colour);
+  gl.uniform3fv(u.uTint, g.tint);
+  gl.uniform1f(u.uSat, g.saturation);
+  gl.uniform1f(u.uSoft, g.soft);
+  gl.uniform4fv(u.uAtmo, g.atmo ?? [0, 0, 0, 0]);
+  gl.uniform3f(u.uRingSpan, g.ring?.inner ?? 0, g.ring?.outer ?? 0, g.ring ? 1 : 0);
+  gl.uniform2f(u.uHalf, v.halfW, v.halfH);
+  // The viewer is turned round the world, not the world itself: everything
+  // is worked out in the world's own frame.
+  const turned = (p) => [p[0] * Math.cos(angle) + p[2] * Math.sin(angle), p[1], -p[0] * Math.sin(angle) + p[2] * Math.cos(angle)];
+  gl.uniform3fv(u.uD, turned(v.D));
+  gl.uniform3fv(u.uUp, turned(v.up));
+  gl.uniform3fv(u.uRight, turned(v.right));
+  gl.uniform3fv(u.uL, turned(v.L));
+  gl.viewport(0, 0, w, h);
+  gl.uniform2f(u.uRes, w, h);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  target.getContext('2d').drawImage(globeView.canvas, 0, GLOBE_MAX[1] - h, w, h, 0, 0, w, h);
+  return true;
+}
+
+function globeTick(now) {
+  globeView.raf = requestAnimationFrame(globeTick);
+  if (globeView.failed || document.hidden) return;
+  const card = globeView.card;
+  if (card?.maps && now - globeView.lastCard >= 30) {
+    globeView.lastCard = now;
+    const angle = globeAngle(card.g, now);
+    if (angle !== card.angle || card.fresh) {
+      if (!drawGlobe(card.g, card.maps, card.canvas, angle)) return;
+      card.angle = angle;
+      card.fresh = false;
+    }
+  }
+  // The list: only the pictures in view, and only once they have turned by
+  // half a pixel, so the slow worlds cost nothing. Not while a card covers it.
+  if ($('#detail').open || now - globeView.lastThumbs < 50) return;
+  globeView.lastThumbs = now;
+  for (const t of globeView.thumbs) {
+    if (!t.seen || !t.maps) continue;
+    const angle = globeAngle(t.g, now);
+    const width = t.pic.clientWidth;
+    if (t.angle !== null && width === t.width && Math.abs(angle - t.angle) * width < 1.2) continue;
+    if (!drawGlobe(t.g, t.maps, t.canvas, angle)) continue;
+    t.angle = angle;
+    t.width = width;
+    if (t.canvas.hidden) { t.canvas.hidden = false; t.img.hidden = true; t.label.hidden = false; }
+  }
+}
+
+const globeWatch = 'IntersectionObserver' in window ? new IntersectionObserver((seen) => {
+  for (const s of seen) {
+    const t = globeView.thumbs.find((x) => x.pic === s.target);
+    if (!t) continue;
+    t.seen = s.isIntersecting;
+    if (t.seen && !t.asked) {
+      // First time in view: fetch its small maps.
+      t.asked = true;
+      const gl = globeGl();
+      if (gl) globeMaps(gl, t.g, true).then((maps) => { t.maps = maps; }, () => {});
+    }
+  }
+}, { rootMargin: '200px' }) : null;
+
+/** Make a world's picture in the list a live, turning one. */
+function liveThumb(e, pic) {
+  if (!globeWatch || globeView.failed) return;
+  const canvas = document.createElement('canvas');
+  canvas.hidden = true;
+  const label = document.createElement('span');
+  label.className = 'turn';
+  label.hidden = true;
+  label.textContent = e.globe.turnHours ? `one turn: ${turnTime(e.globe.turnHours)}` : '';
+  pic.append(canvas, label);
+  globeView.thumbs.push({ g: e.globe, pic, img: pic.querySelector('img'), canvas, label, maps: null, seen: false, asked: false, angle: null, width: 0 });
+  globeWatch.observe(pic);
+  if (!globeView.raf) globeView.raf = requestAnimationFrame(globeTick);
+}
+
+function stopGlobe() {
+  globeView.card = null;
+}
+
+/**
+ * Draw entry e's world turning in its card. The still picture stays until the
+ * maps have arrived, and for good if the browser cannot draw the live one.
+ */
+async function showGlobe(e, box, still) {
+  stopGlobe();
+  const g = e.globe;
+  const gl = globeGl();
+  if (!gl) return;
+  const card = { g, box, still, canvas: box.querySelector('canvas'), maps: null, angle: null, fresh: true };
+  globeView.card = card;
+  box.querySelector('.tag').textContent = g.turnHours ? `Turning at 7.5 minutes per second · one turn every ${turnTime(g.turnHours)}` : '';
+  if (!globeView.raf) globeView.raf = requestAnimationFrame(globeTick);
+  const use = (maps) => {
+    if (globeView.card !== card) return; // another card was opened meanwhile
+    card.maps = maps;
+    card.fresh = true;
+    still.hidden = true;
+    box.hidden = false;
+  };
+  // The small maps first (usually already here, from the list), then the full ones.
+  try {
+    use(await globeMaps(gl, g, true));
+    use(await globeMaps(gl, g, false));
+  } catch (err) {
+    console.warn('turning globe: a map did not load', err);
+  }
+}
+
+// ---- star picture: a drawn, living star with the Sun beside it at the same scale ----
+
+const STAR_FRAG = `
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime;
+uniform vec4 uA;        // star: centre x, y, radius (in picture heights), seed
+uniform vec4 uB;        // Sun: the same; radius 0 = not drawn
+uniform vec3 uPalA[7];  // cool, mid, hot, spark, limb, glow, flame
+uniform vec3 uPalB[7];
+float hash3(vec3 p) {
+  p = fract(p * 0.3183099 + 0.1);
+  p *= 17.0;
+  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+float vnoise(vec3 x) {
+  vec3 i = floor(x);
+  vec3 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x),
+        mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x),
+        mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y),
+    f.z);
+}
+float fbm3(vec3 p) {
+  float a = 0.5, s = 0.0;
+  for (int i = 0; i < 3; i++) { s += a * vnoise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; }
+  return s / 0.875;
+}
+float fbm5(vec3 p) {
+  float a = 0.5, s = 0.0;
+  for (int i = 0; i < 5; i++) { s += a * vnoise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; }
+  return s / 0.96875;
+}
+vec3 surface(vec3 n, float t, vec3 pal[7]) {
+  float a = t * 0.012; // the star turns slowly
+  vec3 p = vec3(n.x * cos(a) + n.z * sin(a), n.y, n.z * cos(a) - n.x * sin(a));
+  vec3 q = p * 2.6;
+  vec3 warp = vec3(
+    fbm3(q + vec3(0.0, 0.0, t * 0.045)),
+    fbm3(q + vec3(5.2, 1.3, -t * 0.038)),
+    fbm3(q + vec3(-3.1, 7.7, t * 0.03))) - 0.5;
+  float cells = fbm5(p * 4.5 + warp * 2.2 + vec3(t * 0.018));
+  float gran = fbm5(p * 19.0 + warp * 3.5 + vec3(0.0, t * 0.11, t * 0.2));
+  float lanes = smoothstep(0.0, 0.13, abs(fbm5(p * 46.0 + warp * 5.0 + vec3(t * 0.3, 0.0, t * 0.17)) - 0.5));
+  float heat = smoothstep(0.28, 0.74, 0.55 * cells + 0.45 * gran) * (0.62 + 0.38 * lanes);
+  float hotspot = smoothstep(0.55, 0.85, fbm3(p * 1.7 + warp * 0.8 - vec3(t * 0.01)));
+  vec3 col = mix(pal[0], pal[1], smoothstep(0.0, 0.5, heat));
+  col = mix(col, pal[2], smoothstep(0.4, 1.0, heat));
+  col += pal[2] * hotspot * 0.5;
+  float specks = smoothstep(0.74, 0.86, fbm5(p * 9.0 + warp * 1.5 + vec3(t * 0.05, -t * 0.03, 0.0)));
+  col += pal[3] * specks * smoothstep(0.35, 0.9, heat);
+  return mix(pal[4] * (0.7 + 0.6 * gran), col, smoothstep(0.0, 0.5, n.z));
+}
+vec3 corona(vec2 q, float r, float t, vec3 pal[7]) {
+  float h = max(r - 1.0, 0.0);
+  vec2 d = q / max(r, 1e-4);
+  float halo = exp(-h * 1.5) * 0.15 + exp(-h * 5.0) * 0.24 + exp(-h * 16.0) * 0.45;
+  halo *= 0.85 + 0.3 * fbm3(vec3(d * 2.8, t * 0.03 + h * 0.5));
+  vec3 morph = vec3(sin(t * 0.07), cos(t * 0.05), 0.0) * 0.7;
+  float swell = fbm5(vec3(d * 7.0, t * 0.04) + morph);
+  float spikes = fbm5(vec3(d * 46.0, t * 0.16));
+  float top = 0.005 + 0.03 * swell * swell + 0.014 * spikes;
+  float fringe = 1.0 - smoothstep(0.0, top, h);
+  float flames = fringe * fringe * (0.55 + 0.9 * fbm5(vec3(d * 60.0, h * 90.0 + t * 0.25)));
+  float site = fbm3(vec3(d * 2.3 + 11.0, t * 0.03));
+  float reach = 0.08 * smoothstep(0.66, 0.82, site) * (0.6 + 0.8 * fbm3(vec3(d * 20.0, t * 0.1)));
+  float strands = 0.5 + 0.8 * fbm5(vec3(d * 30.0, h * 40.0 + t * 0.1) + morph);
+  float prominences = reach > 1e-4 ? (1.0 - smoothstep(0.0, reach, h)) * strands : 0.0;
+  vec3 col = pal[5] * halo + pal[6] * (flames * 1.1 + prominences * 0.9);
+  return col * (1.0 - smoothstep(0.7, 1.0, r / 4.5));
+}
+vec3 star(vec2 p, vec4 s, vec3 pal[7]) {
+  if (s.z <= 0.0) return vec3(0.0);
+  vec2 q = (p - s.xy) / s.z;
+  float r = length(q);
+  if (r > 4.5) return vec3(0.0);
+  float t = uTime + s.w * 37.0;
+  float px = 1.5 / (uRes.y * s.z); // width of the soft edge, in star radii
+  vec3 col = vec3(0.0);
+  float disc = 1.0 - smoothstep(1.0 - px, 1.0, r);
+  if (disc < 1.0) col += corona(q, r, t, pal) * (1.0 - disc);
+  if (disc > 0.0) {
+    float rr = min(r, 0.9999);
+    col += surface(vec3(q / max(r, 1e-5) * rr, sqrt(1.0 - rr * rr)), t, pal) * disc;
+  }
+  return col;
+}
+void main() {
+  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 col = star(p, uA, uPalA) + star(p, uB, uPalB);
+  // Bright parts roll off to white without changing hue, then to the screen's gamma.
+  float m = max(col.r, max(col.g, col.b));
+  if (m > 0.8) {
+    float k = (0.8 + 0.2 * (1.0 - exp(-(m - 0.8) / 0.2))) / m;
+    col = mix(col * k, vec3(1.0), 0.6 * (1.0 - exp(-(m - 0.8) * 0.5)));
+  }
+  gl_FragColor = vec4(pow(max(col, 0.0), vec3(1.0 / 2.2)), 1.0);
+}`;
+
+const starView = { gl: null, failed: false, raf: 0, uniforms: {} };
+
+function starPalette(rgb) {
+  // rgb: the star's colour, linear, 0-1.
+  const [r, g, b] = rgb;
+  const warm = r >= b; // Sun-like and cooler, or blue-white
+  const mul = (k) => [r * k, g * k, b * k];
+  const toWhite = (f, k) => [(r + (1 - r) * f) * k, (g + (1 - g) * f) * k, (b + (1 - b) * f) * k];
+  return [
+    warm ? [r * 0.8, g * 0.38, b * 0.14] : mul(0.42),
+    mul(1.05),
+    toWhite(0.25, 1.5),
+    toWhite(0.8, 2.6),
+    warm ? [r, g * 0.55, b * 0.2] : mul(0.6),
+    warm ? [r * 0.95, g * 0.45, b * 0.14] : mul(0.65),
+    warm ? [r * 1.8, g * 0.75, b * 0.22] : toWhite(0.3, 1.5),
+  ].flat();
+}
+
+function hexToLinear(hex) {
+  return [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+}
+
+const SUN_COLOUR = [1.0, 0.76, 0.3];
+// Layout, in picture heights from the centre (the picture is 4:3).
+const STAR_AT = [-0.13, -0.05];
+const SUN_AT = [0.47, 0.3];
+const STAR_MAX = 0.26;
+const SUN_MAX = 0.1;
+const SMALLEST = 0.004; // about two pixels: nothing is drawn smaller than this
+
+// Orbits of the Sun's planets: name, radius in astronomical units, and the
+// direction (degrees) in which its name is written so the names do not pile up.
+const ORBITS = [['Mercury', 0.387, 200], ['Venus', 0.723, 340], ['Earth', 1, 90], ['Mars', 1.524, 250], ['Jupiter', 5.203, 60], ['Saturn', 9.58, 120]];
+const SUN_RADII_PER_AU = 215.03;
+
+/** A star's estimated radius in Sun radii, read from its facts; null if not known. */
+function starRadius(s) {
+  const fact = (s.facts ?? []).find(([k]) => k === 'Radius');
+  const r = fact ? Number(fact[1].replace(/[^0-9.]/g, '')) : NaN;
+  return Number.isFinite(r) && r > 0 ? r : null;
+}
+
+function starGl(canvas) {
+  if (starView.gl || starView.failed) return starView.gl;
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+  const compile = (type, src) => {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+  };
+  const vs = gl && compile(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }');
+  const fs = gl && compile(gl.FRAGMENT_SHADER, STAR_FRAG);
+  const prog = vs && fs && gl.createProgram();
+  if (prog) {
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+  }
+  if (!prog || !gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    starView.failed = true;
+    return null;
+  }
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'a');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  for (const name of ['uRes', 'uTime', 'uA', 'uB', 'uPalA', 'uPalB']) starView.uniforms[name] = gl.getUniformLocation(prog, name);
+  starView.gl = gl;
+  return gl;
+}
+
+function stopStarPicture() {
+  cancelAnimationFrame(starView.raf);
+  starView.raf = 0;
+}
+
+/**
+ * Draw star s in the card, with the Sun in the top right corner at the same
+ * scale when the star's radius is known. Returns false when the browser cannot
+ * draw it (the card then falls back to a plain coloured disc).
+ */
+function showStarPicture(s, box) {
+  stopStarPicture();
+  const canvas = box.querySelector('canvas');
+  const gl = starGl(canvas);
+  if (!gl) return false;
+
+  const radius = starRadius(s); // in Sun radii
+  const known = radius !== null;
+  let scale = known ? Math.min(STAR_MAX / radius, SUN_MAX) : 0; // picture heights per Sun radius
+  // A star so large that the Sun would be a speck beside it is shown instead
+  // in the middle of the Sun's planets' orbits, at the same scale.
+  const orbits = known && scale < SMALLEST;
+  const svg = box.querySelector('svg');
+  let starAt = STAR_AT;
+  let starR = known ? Math.max(radius * scale, SMALLEST) : STAR_MAX;
+  let sunR = known ? Math.max(scale, SMALLEST) : 0;
+  svg.innerHTML = '';
+  if (orbits) {
+    const au = radius / SUN_RADII_PER_AU;
+    const reach = (ORBITS.find(([, a]) => a > au) ?? [null, au])[1];
+    const perAu = 0.44 / reach; // picture heights per astronomical unit
+    starAt = [0, 0];
+    starR = au * perAu;
+    sunR = 0;
+    scale = 1; // (only so the labels below read as "to scale")
+    svg.innerHTML = ORBITS.filter(([, a]) => a <= reach).map(([name, a, deg]) => {
+      const r = a * perAu * 480;
+      const x = r * Math.cos((deg * Math.PI) / 180);
+      const y = -r * Math.sin((deg * Math.PI) / 180);
+      const anchor = x > 4 ? 'start' : x < -4 ? 'end' : 'middle';
+      return `<circle r="${r.toFixed(1)}"/><text x="${(x + Math.sign(x) * 4).toFixed(1)}" y="${(y + (y > 0 ? 13 : -5)).toFixed(1)}" text-anchor="${anchor}">${name}</text>`;
+    }).join('');
+  }
+
+  const times = (n) => `${new Intl.NumberFormat('en-GB', { maximumSignificantDigits: 2 }).format(n)}×`;
+  const place = (el, at, r, text) => {
+    el.textContent = text;
+    el.hidden = !text;
+    el.style.left = `${((at[0] + 2 / 3) / (4 / 3)) * 100}%`;
+    el.style.top = `calc(${(0.5 - at[1] + r) * 100}% + 8px)`;
+  };
+  place(box.querySelector('.sunTag'), SUN_AT, sunR,
+    !known ? '' : orbits ? 'Orbits of the Sun’s planets, to scale' : scale < SMALLEST ? `Sun · really ${times(SMALLEST / scale)} smaller than this dot` : 'Sun, to scale');
+  if (orbits) box.querySelector('.sunTag').style.top = '10px';
+  place(box.querySelector('.starTag'), STAR_AT, starR,
+    known && !orbits && radius * scale < SMALLEST ? `${s.name} · really ${times(SMALLEST / (radius * scale))} smaller than this dot` : '');
+
+  const u = starView.uniforms;
+  gl.uniform3fv(u.uPalA, new Float32Array(starPalette(hexToLinear(s.colour))));
+  gl.uniform3fv(u.uPalB, new Float32Array(starPalette(SUN_COLOUR)));
+  gl.uniform4f(u.uA, starAt[0], starAt[1], starR, (s.i % 97) / 97);
+  gl.uniform4f(u.uB, SUN_AT[0], SUN_AT[1], sunR, 0.31);
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last = 0;
+  const draw = (now) => {
+    starView.raf = still ? 0 : requestAnimationFrame(draw);
+    if (now - last < 30 && last) return; // about 30 pictures a second is plenty
+    last = now;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = Math.max(2, Math.round(canvas.clientWidth * dpr));
+    const h = Math.max(2, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(u.uRes, w, h);
+    gl.uniform1f(u.uTime, 40 + now / 1000);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  starView.raf = requestAnimationFrame(draw);
+  return true;
+}
+
+// Fallback picture of a star, where it cannot be drawn live: a glowing disc in its colour.
+function starPicture(colour) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><defs><radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset="0.16" stop-color="#fff"/><stop offset="0.24" stop-color="${colour}"/><stop offset="0.5" stop-color="${colour}" stop-opacity="0.25"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient></defs><rect width="640" height="480" fill="#000"/><circle cx="320" cy="240" r="230" fill="url(#g)"/></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+function openStar(s) {
+  open({
+    section: 'stars', id: `star-${s.i}`, name: s.name, type: s.kind ? `Star · ${s.kind}` : 'Star',
+    summary: `${s.name}${s.con ? `, in ${s.con},` : ''} lies ${ly(s.ly).replace(' ly', ' light-years')} from the Sun.`,
+    image: starPicture(s.colour), imageKind: 'artwork', credit: null, facts: s.facts ?? [], star: s,
+    note: 'Position and brightness are from the HYG star catalogue (CC BY-SA 4.0). Temperature and radius are estimated from the star’s colour and brightness. The picture is a drawing in the star’s own colour, not a photograph; where the star’s radius is known, the Sun is drawn beside it at the same scale or, for the largest stars, the orbits of the Sun’s planets.',
+  });
+}
+
+function closeDetail() {
+  $('#detail').close();
+}
+
+// ---- stars ----
+
+function starRow(s) {
+  return `<td><span class="dot" style="color:${s.colour};background:${s.colour}"></span>${esc(s.name)}</td>`;
+}
+
+function renderStarTable() {
+  const q = fold($('#search').value.trim());
+  const key = starSort;
+  const list = stars
+    .filter((s) => !q || s.haystack.includes(q))
+    .sort((a, b) => (key === 'ly' || key === 'mag' ? (a[key] ?? 99) - (b[key] ?? 99) : String(a[key]).localeCompare(String(b[key]))));
+  $('#starTable tbody').innerHTML = list.map((s) => `<tr data-star="${s.i}">${starRow(s)}<td class="num">${ly(s.ly)}</td>
+    <td class="num">${s.mag == null ? '' : s.mag.toFixed(2)}</td>
+    <td title="${esc(s.kind)}">${esc(s.spect)}${s.kind ? ` <span class="kindCell">· ${esc(s.kind)}</span>` : ''}</td>
+    <td>${esc(s.con)}</td></tr>`).join('');
+  $('#stars .tableWrap').style.display = list.length ? '' : 'none';
+  $('#stars .empty').style.display = list.length ? 'none' : 'block';
+  for (const th of document.querySelectorAll('#starTable th')) th.classList.toggle('sorted', th.dataset.k === key);
+  return list.length;
+}
+
+function renderStars(data) {
+  stars = data.list.map((s, i) => ({ ...s, i, radius: starRadius(s), haystack: fold(`${s.name} ${s.con} ${s.spect}`) }));
+  $('#starIntro').textContent = `${nf.format(data.total)} real stars from the HYG catalogue, each at its measured position in three dimensions. ${nf.format(data.named)} of them have proper names, listed below.`;
+  const mini = (list, value) => list.map((s) => `<tr data-star="${s.i}">${starRow(s)}<td class="num" style="color:var(--dim)">${value(s)}</td><td style="color:var(--faint)">${esc(s.con)}</td></tr>`).join('');
+  $('#nearest').innerHTML = mini([...stars].sort((a, b) => a.ly - b.ly).slice(0, 8), (s) => ly(s.ly));
+  $('#largest').innerHTML = mini([...stars].filter((s) => s.radius).sort((a, b) => b.radius - a.radius).slice(0, 8), (s) => `${nf.format(s.radius)} × Sun`);
+  $('#brightest').innerHTML = mini([...stars].filter((s) => s.mag != null).sort((a, b) => a.mag - b.mag).slice(0, 8), (s) => `mag ${s.mag.toFixed(2)}`);
+  $('#starSource').innerHTML = `Star data: ${creditHtml(data.source)}. Distance in light-years from the Sun; magnitude as seen from Earth (smaller is brighter).`;
+  for (const th of document.querySelectorAll('#starTable th')) {
+    th.addEventListener('click', () => { starSort = th.dataset.k; renderStarTable(); });
+  }
+}
+
+// ---- search ----
+
+function applySearch() {
+  const q = fold($('#search').value.trim());
+  let shown = 0;
+  for (const id of ['solar', 'nebulae', 'galaxies']) {
+    let n = 0;
+    for (const e of entries) {
+      if (e.section !== id) continue;
+      const hit = !q || e.haystack.includes(q);
+      e.el.hidden = !hit;
+      if (hit) n++;
+    }
+    $(`#${id} .empty`).style.display = n ? 'none' : 'block';
+    shown += n;
+  }
+  const starHits = renderStarTable();
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  $('#found').textContent = q ? `Matches: ${plural(shown, 'object')}, ${plural(starHits, 'named star')}` : '';
+}
+
+// Highlight the tab of the section in view.
+function watchSections() {
+  const tabs = [...document.querySelectorAll('#tabs a')];
+  const io = new IntersectionObserver((list) => {
+    for (const it of list) {
+      if (it.isIntersecting) for (const t of tabs) t.classList.toggle('on', t.dataset.s === it.target.id);
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (const s of document.querySelectorAll('main section')) io.observe(s);
+}
+
+try {
+  const res = await fetch('./catalog.json');
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  entries = data.entries;
+  for (const e of entries) $(`#${e.section} .grid`).appendChild(card(e));
+
+  const counts = data.counts;
+  for (const [id, n] of Object.entries(counts)) {
+    $(`#tabs a[data-s="${id}"] span`).textContent = nf.format(n);
+    $(`#${id} h2 small`).textContent = nf.format(n);
+  }
+  renderStars(data.stars);
+  renderStarTable();
+
+  $('#main').hidden = false;
+  $('#footer').hidden = false;
+  $('#search').addEventListener('input', applySearch);
+  $('#stars').addEventListener('click', (ev) => {
+    const row = ev.target.closest('tr[data-star]');
+    if (row) openStar(stars[Number(row.dataset.star)]);
+  });
+  $('#detail .close').addEventListener('click', closeDetail);
+  $('#detail').addEventListener('click', (ev) => { if (ev.target === ev.currentTarget) closeDetail(); }); // click on the backdrop
+  $('#detail').addEventListener('close', stopStarPicture);
+  $('#detail').addEventListener('close', stopGlobe);
+  $('#detail').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+  watchSections();
+
+  // A link straight to one entry: index.html#galaxies/andromeda
+  const openFromHash = () => {
+    const want = decodeURIComponent(location.hash.slice(1));
+    const hit = entries.find((e) => `${e.section}/${e.id}` === want);
+    if (hit) open(hit);
+  };
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+} catch (err) {
+  $('#error').style.display = 'block';
+  $('#error').textContent = `The catalogue could not be loaded (${err.message}).`;
+}
+</script>
+</body>
+</html>
