@@ -85,6 +85,11 @@ for (const entry of GALAXY_CATALOG) bodies.push(makeGalaxyBody(entry));
 // the farthest their surface reaches from the centre, not their mean radius.
 for (const b of bodies) if (MOON_SHAPES[b.id]) b.radius = MOON_SHAPES[b.id].maxKm;
 const byId = Object.fromEntries(bodies.map((b) => [b.id, b]));
+// Close-ups inside a bigger photograph (see the frame loop), with that photograph's body.
+const closeUps = bodies
+  .filter((b) => b.photo && (b.entry?.within || b.entry?.host))
+  .map((b) => ({ body: b, host: byId[b.entry.within ?? b.entry.host] }))
+  .filter((d) => d.host && d.host.photo);
 
 // Starts at the real date and time, with time running at 5 minutes per second
 // so that moons and planets are visibly on the move.
@@ -319,6 +324,16 @@ function frame(nowMs) {
   const home = 1 - THREE.MathUtils.smoothstep(camPos.length() / LY_KM, 2e4, 7e4);
   sky.material.uniforms.uFade.value = home;
 
+  // A photograph that holds a sharper close-up of one of its parts (the Carina
+  // Nebula and Eta Carinae, the Eagle and its Pillars, a galaxy and a nebula
+  // in it): near the close-up the big picture, enlarged far past its
+  // sharpness, fades to a faint backdrop so the close-up is seen clearly.
+  for (const d of closeUps) d.host.closeFade = 1;
+  for (const d of closeUps) {
+    const near = THREE.MathUtils.smoothstep(camPos.distanceTo(d.body.pos) / d.body.photoW, 1.2, 4);
+    d.host.closeFade = Math.min(d.host.closeFade, 0.2 + 0.8 * near);
+  }
+
   for (const b of bodies) {
     b.rel.copy(b.pos).sub(camPos);
     const dist = b.rel.length();
@@ -327,6 +342,7 @@ function frame(nowMs) {
     // A small galaxy that also appears in its big neighbour's photograph shows
     // its own picture only when it is the destination or the ship is close.
     else if (b.companionOf) b.fade = ship.target === b || dist < b.radius * 8 ? 1 : 0;
+    if (b.closeFade !== undefined) b.fade = (b.isMilkyWay || b.inPanorama || b.companionOf ? b.fade : 1) * b.closeFade;
     const compress = dist > FAR_SHELL ? FAR_SHELL / dist : 1;
     if (b.kind === 'star') sunDir.set(0, 1, 0);
     else sunDir.copy(b.pos).negate().normalize();

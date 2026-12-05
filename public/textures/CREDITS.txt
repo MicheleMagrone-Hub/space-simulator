@@ -99,6 +99,23 @@ rosette.webp | Rosette Nebula | CTIO/NOIRLab/DOE/NSF/AURA Image Processing: T.A.
 north-america.webp | North America Nebula | KPNO/NOIRLab/NSF/AURA/Adam Block | CC BY 4.0 | https://noirlab.edu/public/images/noao-n7000mosblock/
 tarantula.webp | Tarantula Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1816a/
 ngc604.webp | NGC 604 | NASA, ESA, CSA, STScI | CC BY 4.0 | https://esawebb.org/images/weic2407a/
+ngc3324.webp | NGC 3324 | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1207a/
+eta-carinae.webp | Eta Carinae and the Homunculus | ESA/Hubble & NASA | CC BY 4.0 | https://esahubble.org/images/potw1208a/
+cone.webp | Cone Nebula and Christmas Tree Cluster | T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA) and B.A. Wolpa (NOIRLab/NSF/AURA) | CC BY 4.0 | https://noirlab.edu/public/images/noao-04493/
+soul.webp | Soul Nebula | NASA/JPL-Caltech/WISE Team | Public domain | https://www.astropix.org/image/wise/WISE2010-010
+westerlund2.webp | Westerlund 2 and Gum 29 | NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team | CC BY 4.0 | https://esahubble.org/images/heic1509a/
+thors-helmet.webp | Thor's Helmet | T.A. Rector (University of Alaska Anchorage) and NOIRLab/NSF/AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-ic468/
+pelican.webp | Pelican Nebula | NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage) | CC BY 4.0 | https://noirlab.edu/public/images/noao-ic5070/
+crescent.webp | Crescent Nebula | T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA) | CC BY 4.0 | https://noirlab.edu/public/images/noao-04494/
+pacman.webp | Pacman Nebula | T.A. Rector/University of Alaska Anchorage and WIYN/AURA/NSF | CC BY 4.0 | https://noirlab.edu/public/images/noao-ngc281/
+ngc346.webp | NGC 346 | NASA, ESA, CSA, STScI, A. Pagan (STScI) | CC BY 4.0 | https://esawebb.org/images/weic2301a/
+medusa.webp | Medusa Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1520a/
+prawn.webp | Prawn Nebula | ESO. Acknowledgement: Martin Pugh | CC BY 4.0 | https://www.eso.org/public/images/eso1340a/
+jellyfish.webp | Jellyfish Nebula | KPNO/NOIRLab/NSF/AURA/Tom Bash and John Fox/Adam Block | CC BY 4.0 | https://noirlab.edu/public/images/noao-ic443block2/
+monkey-head.webp | Monkey Head Nebula | NASA/JPL-Caltech/UCLA | Public domain | https://www.astropix.org/image/wise/WISE2011-017
+ghost-cas.webp | Ghost of Cassiopeia | ESA/Hubble, NASA | CC BY 4.0 | https://esahubble.org/images/heic1818a/
+cocoon.webp | Cocoon Nebula | KPNO/NOIRLab/NSF/AURA/Adam Block | CC BY 4.0 | https://noirlab.edu/public/images/noao-ic5146wideblock/
+pillars.webp | Pillars of Creation | NASA, ESA/Hubble and the Hubble Heritage Team | CC BY 4.0 | https://esahubble.org/images/heic1501a/
 heart.webp | Heart Nebula | Ram samudrala (Wikimedia Commons) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Heart_Nebula_(2020-08-11).jpg
 cats-paw.webp | Cat's Paw Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1003a/
 lobster.webp | Lobster / War and Peace Nebula | CTIO/NOIRLab/DOE/NSF/AURA T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), J. Miller (Gemini Observatory/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2221a/
@@ -175,6 +192,17 @@ whale.webp | Whale Galaxy | KPNO/NOIRLab/NSF/AURA/John Vickery and Jim Matthes/A
 antennae.webp | Antennae Galaxies | Credit: NASA , ESA , and the Hubble Heritage Team ( STScI / AURA )- ESA / Hubble Collaboration. Acknowledgement: B. Whitmore ( Space Telescope Science Institute ) and James Long (ESA/Hubble). | CC BY 4.0 | https://esahubble.org/images/heic0615a/
 cartwheel.webp | Cartwheel Galaxy | ESA/Hubble & NASA | CC BY 4.0 | https://esahubble.org/images/potw1036a/
 hoags-object.webp | Hoag's Object | NASA / ESA and The Hubble Heritage Team ( STScI / AURA ) | CC BY 4.0 | https://esahubble.org/images/opo0221a/
+stephans-quintet.webp | Stephan's Quintet | NASA, ESA, CSA, and STScI | CC BY 4.0 | https://esawebb.org/images/weic2208a/
+fireworks.webp | Fireworks Galaxy | KPNO/NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage)/H. Schweiker (WIYN) | CC BY 4.0 | https://noirlab.edu/public/images/noao-ngc6946kpno/
+hamburger.webp | Hamburger Galaxy | T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA) | CC BY 4.0 | https://noirlab.edu/public/images/noao-ngc3628/
+m65.webp | M65 | NOIRLab/NSF/AURA | CC BY 4.0 | https://noirlab.edu/public/images/noao-m65/
+mice.webp | The Mice | NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M. Clampin (STScI), G. Hartig (STScI), the ACS Science Team, and ESA | CC BY 4.0 | https://esahubble.org/images/heic0206h/
+ngc2207.webp | NGC 2207 and IC 2163 | NASA/ESA and The Hubble Heritage Team (STScI) | CC BY 4.0 | https://esahubble.org/images/opo9941a/
+arp273.webp | Arp 273 | NASA, ESA and the Hubble Heritage Team (STScI/AURA) | CC BY 4.0 | https://esahubble.org/images/heic1107a/
+spindle.webp | Spindle Galaxy | NASA, ESA, and The Hubble Heritage Team (STScI/AURA) | CC BY 4.0 | https://esahubble.org/images/opo0624b/
+ngc4945.webp | NGC 4945 | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso0931a/
+wlm.webp | Wolf-Lundmark-Melotte | ESO. Acknowledgement: VST/Omegacam Local Group Survey | CC BY 4.0 | https://www.eso.org/public/images/eso1610a/
+ic1613.webp | IC 1613 | ESO. Acknowledgement: VST/Omegacam Local Group Survey | CC BY 4.0 | https://www.eso.org/public/images/eso1603a/
 barnards.webp | Barnard's Galaxy | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso0938a/
 ngc2403.webp | NGC 2403 | KPNO/NOIRLab/NSF/AURA/M. T. Patterson (New Mexico State University) Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/iotw2221a/
 tadpole.webp | Tadpole Galaxy | NASA , Holland Ford (JHU), the ACS Science Team and ESA | CC BY 4.0 | https://esahubble.org/images/heic0206a/

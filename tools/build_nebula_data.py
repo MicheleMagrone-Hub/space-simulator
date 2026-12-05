@@ -34,6 +34,8 @@ for n in data['nebulae']:
         'thumbRect': tex.get('thumbRect'),
         # A nebula in another galaxy: that galaxy's id (the Tarantula, NGC 604).
         **({'host': n['host']} if n.get('host') else {}),
+        # A close-up inside a bigger nebula's photograph: that nebula's id.
+        **({'within': n['within']} if n.get('within') else {}),
         # The photograph as a flat picture on the sky.
         'frame': {k: tex[k] for k in ('fovArcmin', 'centreRaDeg', 'centreDecDeg', 'northAngleDeg', 'texW', 'texH', 'detailPx', 'dark', 'edgeLight')} if tex.get('file') else None,
         'photo': {

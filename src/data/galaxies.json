@@ -21,9 +21,9 @@
    "image": "lmc.webp",
    "thumbRect": [
     0.00049,
-    0.83398,
+    0.8577,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -67,9 +67,9 @@
    "image": "smc.webp",
    "thumbRect": [
     0.12549,
-    0.83398,
+    0.8577,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -112,9 +112,9 @@
    "image": "barnards.webp",
    "thumbRect": [
     0.50049,
-    0.16732,
+    0.28627,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -138,6 +138,53 @@
    }
   },
   {
+   "id": "ic1613",
+   "name": "IC 1613",
+   "catalog": [
+    "IC 1613",
+    "Caldwell 51",
+    "DDO 8"
+   ],
+   "type": "irregular",
+   "morphology": "IB(s)m",
+   "raDeg": 16.193396,
+   "decDeg": 2.124802,
+   "distanceLy": 2338000,
+   "distanceUncertaintyLy": 33000,
+   "sizeLy": 11017.6,
+   "inclinationDeg": 38,
+   "notes": "Discovered by Max Wolf in 1906. It holds unusually little dust, so its stars are seen almost undimmed: a clean benchmark for measuring distances with variable stars.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ic1613.webp",
+   "thumbRect": [
+    0.75049,
+    0.00056,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     25.3368,
+     17.2326
+    ],
+    "centreRaDeg": 16.193396,
+    "centreDecDeg": 2.124802,
+    "northAngleDeg": 0.0,
+    "texW": 4000,
+    "texH": 2721,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO. Acknowledgement: VST/Omegacam Local Group Survey",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso1603a/",
+    "colourNote": "sparse blue-white haze of single stars with pink hydrogen bubbles on one side"
+   }
+  },
+  {
    "id": "andromeda",
    "name": "Andromeda Galaxy",
    "catalog": [
@@ -158,9 +205,9 @@
    "image": "andromeda.webp",
    "thumbRect": [
     0.25049,
-    0.83398,
+    0.8577,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -204,9 +251,9 @@
    "image": "m32.webp",
    "thumbRect": [
     0.37549,
-    0.83398,
+    0.8577,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -250,9 +297,9 @@
    "image": "m110.webp",
    "thumbRect": [
     0.50049,
-    0.83398,
+    0.8577,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -296,9 +343,9 @@
    "image": "triangulum.webp",
    "thumbRect": [
     0.62549,
-    0.83398,
+    0.8577,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -322,6 +369,53 @@
    }
   },
   {
+   "id": "wlm",
+   "name": "Wolf-Lundmark-Melotte",
+   "catalog": [
+    "WLM",
+    "DDO 221",
+    "UGCA 444"
+   ],
+   "type": "irregular",
+   "morphology": "IB(s)m",
+   "raDeg": 0.482396,
+   "decDeg": -15.450057,
+   "distanceLy": 3118000,
+   "distanceUncertaintyLy": 45000,
+   "sizeLy": 10430.4,
+   "inclinationDeg": 74,
+   "notes": "Discovered by Max Wolf in 1909 and recognised as a galaxy in 1926. It sits alone at the edge of the Local Group and may never have met another galaxy.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "wlm.webp",
+   "thumbRect": [
+    0.62549,
+    0.00056,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     29.4752,
+     21.8703
+    ],
+    "centreRaDeg": 0.482396,
+    "centreDecDeg": -15.450057,
+    "northAngleDeg": 90.0,
+    "texW": 4000,
+    "texH": 2968,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "ESO. Acknowledgement: VST/Omegacam Local Group Survey",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso1610a/",
+    "colourNote": "elongated grey-blue haze of single stars with small pink hydrogen knots"
+   }
+  },
+  {
    "id": "ngc300",
    "name": "NGC 300",
    "catalog": [
@@ -341,9 +435,9 @@
    "image": "ngc300.webp",
    "thumbRect": [
     0.25049,
-    0.00065,
+    0.14342,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -386,9 +480,9 @@
    "image": "ngc2403.webp",
    "thumbRect": [
     0.62549,
-    0.16732,
+    0.28627,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -431,9 +525,9 @@
    "image": "ic342.webp",
    "thumbRect": [
     0.75049,
-    0.33398,
+    0.42913,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -476,9 +570,9 @@
    "image": "sculptor.webp",
    "thumbRect": [
     0.62549,
-    0.66732,
+    0.71484,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -522,9 +616,9 @@
    "image": "cigar.webp",
    "thumbRect": [
     0.87549,
-    0.83398,
+    0.8577,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -568,9 +662,9 @@
    "image": "bodes.webp",
    "thumbRect": [
     0.75049,
-    0.83398,
+    0.8577,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -613,9 +707,9 @@
    "image": "centaurus-a.webp",
    "thumbRect": [
     0.50049,
-    0.66732,
+    0.71484,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -639,6 +733,52 @@
    }
   },
   {
+   "id": "ngc4945",
+   "name": "NGC 4945",
+   "catalog": [
+    "NGC 4945",
+    "Caldwell 83"
+   ],
+   "type": "barred spiral",
+   "morphology": "SB(s)cd: sp",
+   "raDeg": 196.338858,
+   "decDeg": -49.482276,
+   "distanceLy": 12390000,
+   "distanceUncertaintyLy": null,
+   "sizeLy": 72082.1,
+   "inclinationDeg": 78,
+   "notes": "A Milky Way-like barred spiral in the Centaurus group, hiding an active supermassive black hole behind thick dust, with a vigorous burst of star formation in its core.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc4945.webp",
+   "thumbRect": [
+    0.50049,
+    0.00056,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     21.9581,
+     21.9581
+    ],
+    "centreRaDeg": 196.338858,
+    "centreDecDeg": -49.482276,
+    "northAngleDeg": -0.0,
+    "texW": 4000,
+    "texH": 4000,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.111
+   },
+   "photo": {
+    "credit": "ESO",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://www.eso.org/public/images/eso0931a/",
+    "colourNote": "tan-pink edge-on disc with dark dust patches and bright pink star-forming regions"
+   }
+  },
+  {
    "id": "southern-pinwheel",
    "name": "Southern Pinwheel Galaxy",
    "catalog": [
@@ -659,9 +799,9 @@
    "image": "southern-pinwheel.webp",
    "thumbRect": [
     0.75049,
-    0.66732,
+    0.71484,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -705,9 +845,9 @@
    "image": "cats-eye.webp",
    "thumbRect": [
     0.37549,
-    0.50065,
+    0.57199,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -751,9 +891,9 @@
    "image": "black-eye.webp",
    "thumbRect": [
     0.00049,
-    0.50065,
+    0.57199,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -797,9 +937,9 @@
    "image": "pinwheel.webp",
    "thumbRect": [
     0.12549,
-    0.66732,
+    0.71484,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -842,9 +982,9 @@
    "image": "whale.webp",
    "thumbRect": [
     0.00049,
-    0.16732,
+    0.28627,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -888,9 +1028,9 @@
    "image": "m106.webp",
    "thumbRect": [
     0.50049,
-    0.50065,
+    0.57199,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -914,6 +1054,53 @@
    }
   },
   {
+   "id": "fireworks",
+   "name": "Fireworks Galaxy",
+   "catalog": [
+    "NGC 6946",
+    "Caldwell 12",
+    "Arp 29"
+   ],
+   "type": "spiral",
+   "morphology": "SAB(rs)cd",
+   "raDeg": 308.736529,
+   "decDeg": 60.140702,
+   "distanceLy": 25180000,
+   "distanceUncertaintyLy": 1040000,
+   "sizeLy": 84232.5,
+   "inclinationDeg": 33,
+   "notes": "Ten supernovae have been seen in it since 1917, more than in any other known galaxy. It lies close to the Milky Way's plane, so foreground dust dims it.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "fireworks.webp",
+   "thumbRect": [
+    0.62549,
+    0.14342,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     23.5599,
+     16.301
+    ],
+    "centreRaDeg": 308.736529,
+    "centreDecDeg": 60.140702,
+    "northAngleDeg": -90.0,
+    "texW": 4000,
+    "texH": 2768,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "KPNO/NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage)/H. Schweiker (WIYN)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-ngc6946kpno/",
+    "colourNote": "grey-white disc with pink star-forming knots and blue clusters along the arms, in a dense star field"
+   }
+  },
+  {
    "id": "ngc6744",
    "name": "NGC 6744",
    "catalog": [
@@ -933,9 +1120,9 @@
    "image": "ngc6744.webp",
    "thumbRect": [
     0.50049,
-    0.33398,
+    0.42913,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -978,9 +1165,9 @@
    "image": "ngc2903.webp",
    "thumbRect": [
     0.62549,
-    0.33398,
+    0.42913,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1025,9 +1212,9 @@
    "image": "whirlpool.webp",
    "thumbRect": [
     0.00049,
-    0.66732,
+    0.71484,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1071,9 +1258,9 @@
    "image": "sunflower.webp",
    "thumbRect": [
     0.87549,
-    0.66732,
+    0.71484,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1116,9 +1303,9 @@
    "image": "ngc891.webp",
    "thumbRect": [
     0.25049,
-    0.33398,
+    0.42913,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1162,9 +1349,9 @@
    "image": "sombrero.webp",
    "thumbRect": [
     0.25049,
-    0.66732,
+    0.71484,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1208,9 +1395,9 @@
    "image": "phantom.webp",
    "thumbRect": [
     0.12549,
-    0.50065,
+    0.57199,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1254,9 +1441,9 @@
    "image": "m77.webp",
    "thumbRect": [
     0.25049,
-    0.50065,
+    0.57199,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1280,6 +1467,51 @@
    }
   },
   {
+   "id": "hamburger",
+   "name": "Hamburger Galaxy",
+   "catalog": [
+    "NGC 3628"
+   ],
+   "type": "spiral",
+   "morphology": "Sb pec sp",
+   "raDeg": 170.064611,
+   "decDeg": 13.583888,
+   "distanceLy": 34710000,
+   "distanceUncertaintyLy": 6900000,
+   "sizeLy": 149431.6,
+   "inclinationDeg": 88,
+   "notes": "An edge-on member of the Leo Triplet with a warped disc and a long, faint tail of stars and gas pulled out by encounters with M65 and M66.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "hamburger.webp",
+   "thumbRect": [
+    0.75049,
+    0.14342,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     26.8609,
+     22.2183
+    ],
+    "centreRaDeg": 170.064611,
+    "centreDecDeg": 13.583888,
+    "northAngleDeg": 37.0,
+    "texW": 4000,
+    "texH": 3318,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.056
+   },
+   "photo": {
+    "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-ngc3628/",
+    "colourNote": "cream-white edge-on disc split by a dark dust lane, with a faint blue tidal tail"
+   }
+  },
+  {
    "id": "m66",
    "name": "M66",
    "catalog": [
@@ -1300,9 +1532,9 @@
    "image": "m66.webp",
    "thumbRect": [
     0.87549,
-    0.50065,
+    0.57199,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1345,9 +1577,9 @@
    "image": "needle.webp",
    "thumbRect": [
     0.37549,
-    0.33398,
+    0.42913,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1391,9 +1623,9 @@
    "image": "m61.webp",
    "thumbRect": [
     0.75049,
-    0.50065,
+    0.57199,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1417,6 +1649,52 @@
    }
   },
   {
+   "id": "m65",
+   "name": "M65",
+   "catalog": [
+    "M65",
+    "NGC 3623"
+   ],
+   "type": "spiral",
+   "morphology": "SAB(rs)a",
+   "raDeg": 169.731761,
+   "decDeg": 13.092192,
+   "distanceLy": 41540000,
+   "distanceUncertaintyLy": 8300000,
+   "sizeLy": 118418.3,
+   "inclinationDeg": 75,
+   "notes": "Discovered by Charles Messier in 1780. Unlike its Leo Triplet neighbours it looks undisturbed and is made mostly of old stars.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "m65.webp",
+   "thumbRect": [
+    0.87549,
+    0.14342,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     6.972,
+     10.4076
+    ],
+    "centreRaDeg": 169.731761,
+    "centreDecDeg": 13.092192,
+    "northAngleDeg": 0.2,
+    "texW": 1400,
+    "texH": 2100,
+    "detailPx": 1400,
+    "dark": false,
+    "edgeLight": 0.371
+   },
+   "photo": {
+    "credit": "NOIRLab/NSF/AURA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://noirlab.edu/public/images/noao-m65/",
+    "colourNote": "pale grey-white inclined disc with a bright cream core and thin dark dust lanes"
+   }
+  },
+  {
    "id": "ngc1300",
    "name": "NGC 1300",
    "catalog": [
@@ -1436,9 +1714,9 @@
    "image": "ngc1300.webp",
    "thumbRect": [
     0.00049,
-    0.33398,
+    0.42913,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1481,9 +1759,9 @@
    "image": "ngc1232.webp",
    "thumbRect": [
     0.87549,
-    0.33398,
+    0.42913,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1526,9 +1804,9 @@
    "image": "ngc7331.webp",
    "thumbRect": [
     0.37549,
-    0.00065,
+    0.14342,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1552,6 +1830,51 @@
    }
   },
   {
+   "id": "spindle",
+   "name": "Spindle Galaxy",
+   "catalog": [
+    "NGC 5866"
+   ],
+   "type": "lenticular",
+   "morphology": "SA0+ sp",
+   "raDeg": 226.630824,
+   "decDeg": 55.762109,
+   "distanceLy": 48780000,
+   "distanceUncertaintyLy": 2900000,
+   "sizeLy": 66690.8,
+   "inclinationDeg": 89,
+   "notes": "A lenticular galaxy seen almost exactly edge-on: a flat disc and a big bulge but no spiral arms. It may be the 'missing' Messier object M102.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "spindle.webp",
+   "thumbRect": [
+    0.37549,
+    0.00056,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     3.2185,
+     3.3385
+    ],
+    "centreRaDeg": 226.630824,
+    "centreDecDeg": 55.762109,
+    "northAngleDeg": -79.9,
+    "texW": 3858,
+    "texH": 4000,
+    "detailPx": 3858,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/opo0624b/",
+    "colourNote": "smooth white-cream glow cut by a razor-thin dark dust lane"
+   }
+  },
+  {
    "id": "m100",
    "name": "M100",
    "catalog": [
@@ -1572,9 +1895,9 @@
    "image": "m100.webp",
    "thumbRect": [
     0.62549,
-    0.50065,
+    0.57199,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1617,9 +1940,9 @@
    "image": "ngc1097.webp",
    "thumbRect": [
     0.87549,
-    0.16732,
+    0.28627,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1663,9 +1986,9 @@
    "image": "m87.webp",
    "thumbRect": [
     0.37549,
-    0.66732,
+    0.71484,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1709,9 +2032,9 @@
    "image": "m49.webp",
    "thumbRect": [
     0.00049,
-    0.00065,
+    0.14342,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1755,9 +2078,9 @@
    "image": "m60.webp",
    "thumbRect": [
     0.12549,
-    0.00065,
+    0.14342,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1800,9 +2123,9 @@
    "image": "ngc1365.webp",
    "thumbRect": [
     0.12549,
-    0.33398,
+    0.42913,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1846,9 +2169,9 @@
    "image": "antennae.webp",
    "thumbRect": [
     0.12549,
-    0.16732,
+    0.28627,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1872,6 +2195,196 @@
    }
   },
   {
+   "id": "ngc2207",
+   "name": "NGC 2207 and IC 2163",
+   "catalog": [
+    "NGC 2207",
+    "IC 2163"
+   ],
+   "type": "interacting",
+   "morphology": "SAB(rs)bc pec + SB(rs)c pec",
+   "raDeg": 94.10459,
+   "decDeg": -21.376272,
+   "distanceLy": 110000000,
+   "distanceUncertaintyLy": null,
+   "sizeLy": 150389.2,
+   "inclinationDeg": 35,
+   "notes": "IC 2163 is grazing past behind the larger NGC 2207, which is stretching it into an eye-like shape. The two are expected to merge in billions of years.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "ngc2207.webp",
+   "thumbRect": [
+    0.12549,
+    0.00056,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     4.8151,
+     2.4675
+    ],
+    "centreRaDeg": 94.10459,
+    "centreDecDeg": -21.376272,
+    "northAngleDeg": 191.2,
+    "texW": 2907,
+    "texH": 1486,
+    "detailPx": 2907,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NASA/ESA and The Hubble Heritage Team (STScI)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/opo9941a/",
+    "colourNote": "golden cores and blue-white arms threaded with brown dust and pink star-forming knots"
+   }
+  },
+  {
+   "id": "stephans-quintet",
+   "name": "Stephan's Quintet",
+   "catalog": [
+    "HCG 92",
+    "Arp 319",
+    "NGC 7317",
+    "NGC 7318A/B",
+    "NGC 7319",
+    "NGC 7320"
+   ],
+   "type": "interacting",
+   "morphology": "compact group of five galaxies",
+   "raDeg": 338.997632,
+   "decDeg": 33.960497,
+   "distanceLy": 287000000,
+   "distanceUncertaintyLy": 52000000,
+   "sizeLy": 358985.1,
+   "inclinationDeg": null,
+   "notes": "Found by Edouard Stephan in 1877, the first compact group of galaxies known. Only four are really together, about 290 million light-years away; NGC 7320 is a nearer galaxy in front, about 40 million light-years away. NGC 7318B is smashing through the group and driving a huge shock wave.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "stephans-quintet.webp",
+   "thumbRect": [
+    0.50049,
+    0.14342,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     6.3365,
+     6.0751
+    ],
+    "centreRaDeg": 338.997632,
+    "centreDecDeg": 33.960497,
+    "northAngleDeg": 62.0,
+    "texW": 4000,
+    "texH": 3835,
+    "detailPx": 4000,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NASA, ESA, CSA, and STScI",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esawebb.org/images/weic2208a/",
+    "colourNote": "infrared (Webb): blue-white galaxies with orange-red dust, star-forming clumps and shock fronts"
+   }
+  },
+  {
+   "id": "mice",
+   "name": "The Mice",
+   "catalog": [
+    "NGC 4676A",
+    "NGC 4676B",
+    "Arp 242"
+   ],
+   "type": "interacting",
+   "morphology": "S0 pec + SB(s)0/a pec",
+   "raDeg": 191.54552,
+   "decDeg": 30.729106,
+   "distanceLy": 300000000,
+   "distanceUncertaintyLy": null,
+   "sizeLy": 235619.4,
+   "inclinationDeg": null,
+   "notes": "We see the pair about 160 million years after their closest pass; tides drew out the long 'mouse tails' of stars and gas. The two will merge into a single galaxy.",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "mice.webp",
+   "thumbRect": [
+    0.00049,
+    0.00056,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     3.6781,
+     3.5426
+    ],
+    "centreRaDeg": 191.54552,
+    "centreDecDeg": 30.729106,
+    "northAngleDeg": 63.0,
+    "texW": 4096,
+    "texH": 3938,
+    "detailPx": 4096,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M. Clampin (STScI), G. Hartig (STScI), the ACS Science Team, and ESA",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/heic0206h/",
+    "colourNote": "two yellow-white cores with blue star-forming knots and long pale-blue tidal tails"
+   }
+  },
+  {
+   "id": "arp273",
+   "name": "Arp 273",
+   "catalog": [
+    "Arp 273",
+    "UGC 1810",
+    "UGC 1813"
+   ],
+   "type": "interacting",
+   "morphology": "SA(s)b pec + SB(s)a pec",
+   "raDeg": 35.376551,
+   "decDeg": 39.364432,
+   "distanceLy": 339000000,
+   "distanceUncertaintyLy": 85000000,
+   "sizeLy": 256388.9,
+   "inclinationDeg": null,
+   "notes": "The larger galaxy has been pulled into a rose-like shape by the smaller UGC 1813, which may have passed right through it. Hubble's 21st-anniversary image (2011).",
+   "inPanorama": false,
+   "companionOf": null,
+   "image": "arp273.webp",
+   "thumbRect": [
+    0.25049,
+    0.00056,
+    0.12402,
+    0.14174
+   ],
+   "frame": {
+    "fovArcmin": [
+     2.6287,
+     2.6644
+    ],
+    "centreRaDeg": 35.376551,
+    "centreDecDeg": 39.364432,
+    "northAngleDeg": -33.8,
+    "texW": 3946,
+    "texH": 4000,
+    "detailPx": 3946,
+    "dark": false,
+    "edgeLight": 0.0
+   },
+   "photo": {
+    "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+    "licence": "CC BY 4.0",
+    "pageUrl": "https://esahubble.org/images/heic1107a/",
+    "colourNote": "peach-orange spiral wrapped in a ring of blue star clusters, with a smaller edge-on companion below"
+   }
+  },
+  {
    "id": "cartwheel",
    "name": "Cartwheel Galaxy",
    "catalog": [
@@ -1892,9 +2405,9 @@
    "image": "cartwheel.webp",
    "thumbRect": [
     0.25049,
-    0.16732,
+    0.28627,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1938,9 +2451,9 @@
    "image": "tadpole.webp",
    "thumbRect": [
     0.75049,
-    0.16732,
+    0.28627,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -1983,9 +2496,9 @@
    "image": "hoags-object.webp",
    "thumbRect": [
     0.37549,
-    0.16732,
+    0.28627,
     0.12402,
-    0.16536
+    0.14174
    ],
    "frame": {
     "fovArcmin": [
@@ -2019,10 +2532,10 @@
   "spanLy": 180762,
   "image": "milky-way.jpg",
   "thumbRect": [
-   0.50049,
-   0.00065,
+   0.87549,
+   0.00056,
    0.12402,
-   0.16536
+   0.14174
   ],
   "detailPx": 4096,
   "extent": 0.769,

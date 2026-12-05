@@ -740,6 +740,8 @@ def nebulae():
             rows.append(['Also known as', ', '.join(aka)])
         if host:
             rows.append(['In the galaxy', host])
+        if n.get('within'):
+            rows.append(['Part of', next(x['name'] for x in data if x['id'] == n['within'])])
         rows.append(['Distance from the Sun', light_years(n['distanceLy'], n.get('distanceUncertaintyLy'))])
         rows.append(['Size', f'{sig(n["sizeLy"])} light-years across'])
         if n.get('photo', {}).get('colourNote'):
@@ -748,6 +750,8 @@ def nebulae():
         summary = (f'{NEBULA_TYPES.get(n["type"], "Nebula")}, about {sig(n["sizeLy"])} light-years '
                    f'across and {light_years(n["distanceLy"])} from the Sun'
                    + (f', in the {host}.' if host else '.'))
+        if n.get('notes'):
+            summary = n['notes']
         entries.append({
             'section': 'nebulae', 'id': n['id'], 'name': n['name'], 'catalog': n.get('catalog', []),
             'type': kind,

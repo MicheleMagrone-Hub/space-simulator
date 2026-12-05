@@ -15,9 +15,9 @@
   "image": "barnard-68.webp",
   "thumbRect": [
    0.87549,
-   0.16732,
+   0.37549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -58,9 +58,9 @@
   "image": "pleiades.webp",
   "thumbRect": [
    0.12549,
-   0.50065,
+   0.62549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -99,9 +99,9 @@
   "image": "rho-oph.webp",
   "thumbRect": [
    0.62549,
-   0.50065,
+   0.62549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -126,6 +126,48 @@
   }
  },
  {
+  "id": "ghost-cas",
+  "name": "Ghost of Cassiopeia",
+  "catalog": [
+   "IC 63"
+  ],
+  "type": "emission",
+  "raDeg": 14.782273,
+  "decDeg": 60.899812,
+  "distanceLy": 549,
+  "distanceUncertaintyLy": 11,
+  "sizeLy": 1.6,
+  "image": "ghost-cas.webp",
+  "thumbRect": [
+   0.87549,
+   0.12549,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    2.6895,
+    2.7298
+   ],
+   "centreRaDeg": 14.782273,
+   "centreDecDeg": 60.899812,
+   "northAngleDeg": -97.9,
+   "texW": 3941,
+   "texH": 4000,
+   "detailPx": 3941,
+   "dark": false,
+   "edgeLight": 0.901
+  },
+  "photo": {
+   "credit": "ESA/Hubble, NASA",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esahubble.org/images/heic1818a/",
+   "colourNote": "violet and lavender-blue wisps with a brighter sculpted rim",
+   "placement": "published"
+  },
+  "notes": "Both a reflection and an emission nebula, lit and slowly worn away by the nearby star Gamma Cassiopeiae, which spins so fast that it sheds gas into a disc."
+ },
+ {
   "id": "pipe",
   "name": "Pipe Nebula",
   "catalog": [
@@ -142,9 +184,9 @@
   "image": "pipe.webp",
   "thumbRect": [
    0.75049,
-   0.16732,
+   0.37549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -183,9 +225,9 @@
   "image": "coalsack.webp",
   "thumbRect": [
    0.62549,
-   0.16732,
+   0.37549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -225,9 +267,9 @@
   "image": "helix.webp",
   "thumbRect": [
    0.87549,
-   0.50065,
+   0.62549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -267,9 +309,9 @@
   "image": "witch-head.webp",
   "thumbRect": [
    0.25049,
-   0.50065,
+   0.62549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -308,9 +350,9 @@
   "image": "vela.webp",
   "thumbRect": [
    0.12549,
-   0.16732,
+   0.37549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -350,9 +392,9 @@
   "image": "iris.webp",
   "thumbRect": [
    0.50049,
-   0.50065,
+   0.62549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -392,9 +434,9 @@
   "image": "dumbbell.webp",
   "thumbRect": [
    0.00049,
-   0.33398,
+   0.50049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -434,9 +476,9 @@
   "image": "orion.webp",
   "thumbRect": [
    0.00049,
-   0.83398,
+   0.87549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -476,9 +518,9 @@
   "image": "m78.webp",
   "thumbRect": [
    0.37549,
-   0.50065,
+   0.62549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -517,9 +559,9 @@
   "image": "flame.webp",
   "thumbRect": [
    0.50049,
-   0.66732,
+   0.75049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -559,9 +601,9 @@
   "image": "horsehead.webp",
   "thumbRect": [
    0.50049,
-   0.16732,
+   0.37549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -601,9 +643,9 @@
   "image": "california.webp",
   "thumbRect": [
    0.62549,
-   0.66732,
+   0.75049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -628,6 +670,93 @@
   }
  },
  {
+  "id": "medusa",
+  "name": "Medusa Nebula",
+  "catalog": [
+   "Abell 21",
+   "Sh2-274"
+  ],
+  "type": "planetary",
+  "raDeg": 112.297156,
+  "decDeg": 13.265855,
+  "distanceLy": 1906,
+  "distanceUncertaintyLy": 80,
+  "sizeLy": 5.7,
+  "image": "medusa.webp",
+  "thumbRect": [
+   0.37549,
+   0.12549,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    6.9149,
+    7.2026
+   ],
+   "centreRaDeg": 112.297156,
+   "centreDecDeg": 13.265855,
+   "northAngleDeg": -0.1,
+   "texW": 3293,
+   "texH": 3430,
+   "detailPx": 3293,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1520a/",
+   "colourNote": "orange-red and gold filaments curling around a teal-blue oxygen interior",
+   "placement": "published"
+  },
+  "notes": "A large, old planetary nebula: the outer layers cast off by a dying Sun-like star. Its snake-like filaments recall the Gorgon Medusa. It is about four light-years across and very faint for its size."
+ },
+ {
+  "id": "cone",
+  "name": "Cone Nebula and Christmas Tree Cluster",
+  "catalog": [
+   "NGC 2264",
+   "Sh2-273",
+   "Fox Fur Nebula"
+  ],
+  "type": "emission",
+  "raDeg": 100.267347,
+  "decDeg": 9.726539,
+  "distanceLy": 2284,
+  "distanceUncertaintyLy": 10,
+  "sizeLy": 29.9,
+  "image": "cone.webp",
+  "thumbRect": [
+   0.37549,
+   0.25049,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    55.7441,
+    57.2589
+   ],
+   "centreRaDeg": 100.267347,
+   "centreDecDeg": 9.726539,
+   "northAngleDeg": 0.2,
+   "texW": 3894,
+   "texH": 4000,
+   "detailPx": 3894,
+   "dark": false,
+   "edgeLight": 0.716
+  },
+  "photo": {
+   "credit": "T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA) and B.A. Wolpa (NOIRLab/NSF/AURA)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-04493/",
+   "colourNote": "amber-orange hydrogen glow streaked with dark dust, bright blue-white S Mon near the top, the dark Cone at the bottom",
+   "placement": "published"
+  },
+  "notes": "The Christmas Tree Cluster is a young cluster still inside its birth cloud; its brightest star is the massive S Monocerotis. The Cone Nebula is a dark pillar of dust about 7 light-years long."
+ },
+ {
   "id": "veil",
   "name": "Veil Nebula / Cygnus Loop",
   "catalog": [
@@ -645,9 +774,9 @@
   "image": "veil.webp",
   "thumbRect": [
    0.00049,
-   0.16732,
+   0.37549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -672,6 +801,50 @@
   }
  },
  {
+  "id": "cocoon",
+  "name": "Cocoon Nebula",
+  "catalog": [
+   "IC 5146",
+   "Caldwell 19",
+   "Sh2-125"
+  ],
+  "type": "emission",
+  "raDeg": 327.819173,
+  "decDeg": 47.340395,
+  "distanceLy": 2444,
+  "distanceUncertaintyLy": 10,
+  "sizeLy": 7.1,
+  "image": "cocoon.webp",
+  "thumbRect": [
+   0.00049,
+   0.00049,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    96.4601,
+    65.0025
+   ],
+   "centreRaDeg": 327.819173,
+   "centreDecDeg": 47.340395,
+   "northAngleDeg": 6.7,
+   "texW": 2184,
+   "texH": 1472,
+   "detailPx": 2184,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-ic5146wideblock/",
+   "colourNote": "small pink-red glow with a faint blue centre at the end of a long dark dust lane",
+   "placement": "published"
+  },
+  "notes": "A glowing cocoon about 15 light-years across, lit by young stars at its heart, at the end of the long dark nebula Barnard 168."
+ },
+ {
   "id": "southern-ring",
   "name": "Southern Ring Nebula",
   "catalog": [
@@ -687,9 +860,9 @@
   "image": "southern-ring.webp",
   "thumbRect": [
    0.50049,
-   0.33398,
+   0.50049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -729,9 +902,9 @@
   "image": "ring.webp",
   "thumbRect": [
    0.75049,
-   0.50065,
+   0.62549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -771,9 +944,9 @@
   "image": "north-america.webp",
   "thumbRect": [
    0.87549,
-   0.83398,
+   0.87549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -798,6 +971,50 @@
   }
  },
  {
+  "id": "pelican",
+  "name": "Pelican Nebula",
+  "catalog": [
+   "IC 5070",
+   "IC 5067"
+  ],
+  "type": "emission",
+  "raDeg": 312.730081,
+  "decDeg": 44.379389,
+  "distanceLy": 2593,
+  "distanceUncertaintyLy": 82,
+  "sizeLy": 45.3,
+  "image": "pelican.webp",
+  "thumbRect": [
+   0.87549,
+   0.25049,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    31.9874,
+    49.6025
+   ],
+   "centreRaDeg": 312.730081,
+   "centreDecDeg": 44.379389,
+   "northAngleDeg": 135.1,
+   "texW": 2580,
+   "texH": 4000,
+   "detailPx": 2580,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-ic5070/",
+   "colourNote": "blue-violet cloud above a glowing gold-orange front, red-orange ridge and dark pillars below (narrowband colours)",
+   "placement": "published"
+  },
+  "notes": "The Pelican and the North America Nebula are one glowing hydrogen cloud, split in our view by a foreground cloud of dark dust. The hot star that lights them, hidden behind that dust, was identified only in 2016.",
+  "within": "north-america"
+ },
+ {
   "id": "owl",
   "name": "Owl Nebula",
   "catalog": [
@@ -813,9 +1030,9 @@
   "image": "owl.webp",
   "thumbRect": [
    0.25049,
-   0.33398,
+   0.50049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -856,9 +1073,9 @@
   "image": "elephant-trunk.webp",
   "thumbRect": [
    0.87549,
-   0.66732,
+   0.75049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -897,9 +1114,9 @@
   "image": "butterfly.webp",
   "thumbRect": [
    0.37549,
-   0.33398,
+   0.50049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -939,9 +1156,9 @@
   "image": "trifid.webp",
   "thumbRect": [
    0.50049,
-   0.83398,
+   0.87549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -982,9 +1199,9 @@
   "image": "lagoon.webp",
   "thumbRect": [
    0.12549,
-   0.83398,
+   0.87549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1024,9 +1241,9 @@
   "image": "simeis-147.webp",
   "thumbRect": [
    0.37549,
-   0.16732,
+   0.37549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1069,9 +1286,9 @@
   "image": "rosette.webp",
   "thumbRect": [
    0.75049,
-   0.83398,
+   0.87549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1110,9 +1327,9 @@
   "image": "cats-eye.webp",
   "thumbRect": [
    0.12549,
-   0.33398,
+   0.50049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1137,6 +1354,93 @@
   }
  },
  {
+  "id": "prawn",
+  "name": "Prawn Nebula",
+  "catalog": [
+   "IC 4628",
+   "Gum 56"
+  ],
+  "type": "emission",
+  "raDeg": 254.30523,
+  "decDeg": -40.412426,
+  "distanceLy": 5066,
+  "distanceUncertaintyLy": 800,
+  "sizeLy": 131.2,
+  "image": "prawn.webp",
+  "thumbRect": [
+   0.50049,
+   0.12549,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    63.1026,
+    45.6025
+   ],
+   "centreRaDeg": 254.30523,
+   "centreDecDeg": -40.412426,
+   "northAngleDeg": 0.2,
+   "texW": 4000,
+   "texH": 2891,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.426
+  },
+  "photo": {
+   "credit": "ESO. Acknowledgement: Martin Pugh",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1340a/",
+   "colourNote": "red-pink hydrogen clouds with a blue-violet central region and dark dust lanes",
+   "placement": "published"
+  },
+  "notes": "A stellar nursery in Scorpius about 250 light-years across, covering a patch of sky about four full Moons in area; clumps of hot newborn stars are scattered among its clouds."
+ },
+ {
+  "id": "crescent",
+  "name": "Crescent Nebula",
+  "catalog": [
+   "NGC 6888",
+   "Sh2-105",
+   "Caldwell 27"
+  ],
+  "type": "emission",
+  "raDeg": 303.121888,
+  "decDeg": 38.806793,
+  "distanceLy": 5443,
+  "distanceUncertaintyLy": 130,
+  "sizeLy": 31.7,
+  "image": "crescent.webp",
+  "thumbRect": [
+   0.00049,
+   0.12549,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    60.7322,
+    58.0914
+   ],
+   "centreRaDeg": 303.121888,
+   "centreDecDeg": 38.806793,
+   "northAngleDeg": 89.8,
+   "texW": 4000,
+   "texH": 3826,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-04494/",
+   "colourNote": "lavender-blue oxygen shell with pink edges on an orange-brown hydrogen haze",
+   "placement": "published"
+  },
+  "notes": "The shell formed as the fast wind of the Wolf-Rayet star WR 136 slammed into material the star had shed earlier as a red supergiant. WR 136 is likely to end as a supernova."
+ },
+ {
   "id": "cats-paw",
   "name": "Cat's Paw Nebula",
   "catalog": [
@@ -1151,9 +1455,9 @@
   "image": "cats-paw.webp",
   "thumbRect": [
    0.25049,
-   0.66732,
+   0.75049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1192,9 +1496,9 @@
   "image": "lobster.webp",
   "thumbRect": [
    0.37549,
-   0.66732,
+   0.75049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1234,9 +1538,9 @@
   "image": "omega.webp",
   "thumbRect": [
    0.37549,
-   0.83398,
+   0.87549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1277,9 +1581,9 @@
   "image": "eagle.webp",
   "thumbRect": [
    0.25049,
-   0.83398,
+   0.87549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1304,6 +1608,134 @@
   }
  },
  {
+  "id": "pillars",
+  "name": "Pillars of Creation",
+  "catalog": [],
+  "type": "emission",
+  "raDeg": 274.719646,
+  "decDeg": -13.839431,
+  "distanceLy": 5564,
+  "distanceUncertaintyLy": 23,
+  "sizeLy": 4.0,
+  "image": "pillars.webp",
+  "thumbRect": [
+   0.12549,
+   0.00049,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    4.529,
+    4.7234
+   ],
+   "centreRaDeg": 274.719646,
+   "centreDecDeg": -13.839431,
+   "northAngleDeg": -35.0,
+   "texW": 3835,
+   "texH": 4000,
+   "detailPx": 3835,
+   "dark": false,
+   "edgeLight": 1.0
+  },
+  "photo": {
+   "credit": "NASA, ESA/Hubble and the Hubble Heritage Team",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esahubble.org/images/heic1501a/",
+   "colourNote": "visible light: brown-red dust pillars against blue-green glowing gas",
+   "placement": "published"
+  },
+  "notes": "Towers of cold gas and dust in the heart of the Eagle Nebula, worn away by the light of nearby young stars; new stars are forming inside them. Hubble first photographed them in 1995 and again, sharper, in 2014.",
+  "within": "eagle"
+ },
+ {
+  "id": "monkey-head",
+  "name": "Monkey Head Nebula",
+  "catalog": [
+   "NGC 2174",
+   "NGC 2175",
+   "Sh2-252"
+  ],
+  "type": "emission",
+  "raDeg": 92.470673,
+  "decDeg": 20.767333,
+  "distanceLy": 5769,
+  "distanceUncertaintyLy": 60,
+  "sizeLy": 67.1,
+  "image": "monkey-head.webp",
+  "thumbRect": [
+   0.75049,
+   0.12549,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    123.75,
+    146.67
+   ],
+   "centreRaDeg": 92.4706731,
+   "centreDecDeg": 20.7673331,
+   "northAngleDeg": -0.2,
+   "texW": 3456,
+   "texH": 4096,
+   "detailPx": 3456,
+   "dark": false,
+   "edgeLight": 0.534
+  },
+  "photo": {
+   "credit": "NASA/JPL-Caltech/UCLA",
+   "licence": "Public domain",
+   "pageUrl": "https://www.astropix.org/image/wise/WISE2011-017",
+   "colourNote": "infrared (NASA WISE): green and red glowing dust shell with blue stars",
+   "placement": "published"
+  },
+  "notes": "A star-forming cloud on the Orion-Gemini border round the young cluster NGC 2175. Hubble photographed one of its dusty pillars for its 24th anniversary in 2014."
+ },
+ {
+  "id": "jellyfish",
+  "name": "Jellyfish Nebula",
+  "catalog": [
+   "IC 443",
+   "Sh2-248"
+  ],
+  "type": "remnant",
+  "raDeg": 94.390596,
+  "decDeg": 22.914015,
+  "distanceLy": 5871,
+  "distanceUncertaintyLy": 160,
+  "sizeLy": 85.4,
+  "image": "jellyfish.webp",
+  "thumbRect": [
+   0.62549,
+   0.12549,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    121.1626,
+    78.845
+   ],
+   "centreRaDeg": 94.390596,
+   "centreDecDeg": 22.914015,
+   "northAngleDeg": 111.1,
+   "texW": 1331,
+   "texH": 866,
+   "detailPx": 1331,
+   "dark": false,
+   "edgeLight": 0.711
+  },
+  "photo": {
+   "credit": "KPNO/NOIRLab/NSF/AURA/Tom Bash and John Fox/Adam Block",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-ic443block2/",
+   "colourNote": "faint red filamentary shell in a dense star field, with a bright yellow-orange star nearby",
+   "placement": "published"
+  },
+  "notes": "The expanding wreck of a supernova that exploded between about 3,000 and 30,000 years ago, now ploughing into a cloud of cold gas. Gamma-ray data showed it accelerates protons to cosmic-ray energies."
+ },
+ {
   "id": "eskimo",
   "name": "Eskimo / Clown-face Nebula",
   "catalog": [
@@ -1319,9 +1751,9 @@
   "image": "eskimo.webp",
   "thumbRect": [
    0.62549,
-   0.33398,
+   0.50049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1361,9 +1793,9 @@
   "image": "crab.webp",
   "thumbRect": [
    0.87549,
-   0.33398,
+   0.50049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1388,6 +1820,50 @@
   }
  },
  {
+  "id": "soul",
+  "name": "Soul Nebula",
+  "catalog": [
+   "IC 1848",
+   "Sh2-199",
+   "W5"
+  ],
+  "type": "emission",
+  "raDeg": 43.063785,
+  "decDeg": 60.397911,
+  "distanceLy": 6713,
+  "distanceUncertaintyLy": 25,
+  "sizeLy": 234.3,
+  "image": "soul.webp",
+  "thumbRect": [
+   0.50049,
+   0.25049,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    177.57,
+    92.84
+   ],
+   "centreRaDeg": 43.0637851,
+   "centreDecDeg": 60.3979115,
+   "northAngleDeg": -112.8,
+   "texW": 4096,
+   "texH": 2142,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 0.643
+  },
+  "photo": {
+   "credit": "NASA/JPL-Caltech/WISE Team",
+   "licence": "Public domain",
+   "pageUrl": "https://www.astropix.org/image/wise/WISE2010-010",
+   "colourNote": "infrared (NASA WISE): green dust ring with red-orange warm dust inside, blue-white stars",
+   "placement": "published"
+  },
+  "notes": "This huge star-forming cloud lies next to the Heart Nebula. Its stars get steadily younger the farther they are from the centres of its hollow cavities: winds and light from the first stars triggered the later births. Its dust pillars are about 10 light-years tall."
+ },
+ {
   "id": "heart",
   "name": "Heart Nebula",
   "catalog": [
@@ -1403,9 +1879,9 @@
   "image": "heart.webp",
   "thumbRect": [
    0.12549,
-   0.66732,
+   0.75049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1446,9 +1922,9 @@
   "image": "running-chicken.webp",
   "thumbRect": [
    0.75049,
-   0.66732,
+   0.75049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1473,6 +1949,51 @@
   }
  },
  {
+  "id": "eta-carinae",
+  "name": "Eta Carinae and the Homunculus",
+  "catalog": [
+   "Eta Carinae",
+   "HD 93308",
+   "Homunculus Nebula"
+  ],
+  "type": "reflection",
+  "raDeg": 161.265241,
+  "decDeg": -59.683007,
+  "distanceLy": 7665,
+  "distanceUncertaintyLy": 165,
+  "sizeLy": 0.7,
+  "image": "eta-carinae.webp",
+  "thumbRect": [
+   0.25049,
+   0.25049,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    0.4505,
+    0.4274
+   ],
+   "centreRaDeg": 161.265241,
+   "centreDecDeg": -59.683007,
+   "northAngleDeg": -35.0,
+   "texW": 1089,
+   "texH": 1033,
+   "detailPx": 1089,
+   "dark": false,
+   "edgeLight": 0.288
+  },
+  "photo": {
+   "credit": "ESA/Hubble & NASA",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esahubble.org/images/potw1208a/",
+   "colourNote": "cream-white and tan twin lobes mottled with brown dust around a brilliant white star",
+   "placement": "published"
+  },
+  "notes": "These two lobes were thrown off in Eta Carinae's 'Great Eruption'. At its peak in April 1843 the star was the second-brightest in the sky after Sirius. More than ten times the Sun's mass was ejected, yet the star survived.",
+  "within": "carina"
+ },
+ {
   "id": "carina",
   "name": "Carina Nebula",
   "catalog": [
@@ -1487,9 +2008,9 @@
   "image": "carina.webp",
   "thumbRect": [
    0.62549,
-   0.83398,
+   0.87549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1514,6 +2035,51 @@
   }
  },
  {
+  "id": "ngc3324",
+  "name": "NGC 3324",
+  "catalog": [
+   "NGC 3324",
+   "IC 2599",
+   "Gabriela Mistral Nebula"
+  ],
+  "type": "emission",
+  "raDeg": 159.491232,
+  "decDeg": -58.664317,
+  "distanceLy": 7890,
+  "distanceUncertaintyLy": 60,
+  "sizeLy": 34.4,
+  "image": "ngc3324.webp",
+  "thumbRect": [
+   0.12549,
+   0.25049,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    26.428,
+    26.428
+   ],
+   "centreRaDeg": 159.491232,
+   "centreDecDeg": -58.664317,
+   "northAngleDeg": 0.1,
+   "texW": 4000,
+   "texH": 4000,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.75
+  },
+  "photo": {
+   "credit": "ESO",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://www.eso.org/public/images/eso1207a/",
+   "colourNote": "deep red hydrogen glow around a bright cream-yellow cavity wall, with blue-white stars and dark dust",
+   "placement": "published"
+  },
+  "notes": "Radiation from a few massive blue-white stars has carved a cavity in this cloud. The rim's profile is said to look like the Chilean poet Gabriela Mistral. The edge of the same cavity is the 'Cosmic Cliffs' of one of the James Webb Space Telescope's first images (July 2022).",
+  "within": "carina"
+ },
+ {
   "id": "bubble",
   "name": "Bubble Nebula",
   "catalog": [
@@ -1529,9 +2095,9 @@
   "image": "bubble.webp",
   "thumbRect": [
    0.00049,
-   0.50065,
+   0.62549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1572,9 +2138,9 @@
   "image": "ant.webp",
   "thumbRect": [
    0.75049,
-   0.33398,
+   0.50049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1599,6 +2165,50 @@
   }
  },
  {
+  "id": "pacman",
+  "name": "Pacman Nebula",
+  "catalog": [
+   "NGC 281",
+   "IC 11",
+   "Sh2-184"
+  ],
+  "type": "emission",
+  "raDeg": 13.174757,
+  "decDeg": 56.623679,
+  "distanceLy": 9198,
+  "distanceUncertaintyLy": 780,
+  "sizeLy": 93.6,
+  "image": "pacman.webp",
+  "thumbRect": [
+   0.12549,
+   0.12549,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    38.8475,
+    49.68
+   ],
+   "centreRaDeg": 13.174757,
+   "centreDecDeg": 56.623679,
+   "northAngleDeg": 0.8,
+   "texW": 3143,
+   "texH": 4000,
+   "detailPx": 3143,
+   "dark": false,
+   "edgeLight": 0.049
+  },
+  "photo": {
+   "credit": "T.A. Rector/University of Alaska Anchorage and WIYN/AURA/NSF",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-ngc281/",
+   "colourNote": "orange-red and rose hydrogen glow with dark dust lanes and small dark globules forming the 'mouth'",
+   "placement": "published"
+  },
+  "notes": "The cloud is lit by the young cluster IC 1590. Dark lanes and small dark globules give it the gaping mouth of the video-game character."
+ },
+ {
   "id": "cas-a",
   "name": "Cassiopeia A",
   "catalog": [
@@ -1615,9 +2225,9 @@
   "image": "cas-a.webp",
   "thumbRect": [
    0.25049,
-   0.16732,
+   0.37549,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1642,6 +2252,93 @@
   }
  },
  {
+  "id": "thors-helmet",
+  "name": "Thor's Helmet",
+  "catalog": [
+   "NGC 2359",
+   "Sh2-298"
+  ],
+  "type": "emission",
+  "raDeg": 109.664137,
+  "decDeg": -13.225854,
+  "distanceLy": 13430,
+  "distanceUncertaintyLy": 1600,
+  "sizeLy": 39.1,
+  "image": "thors-helmet.webp",
+  "thumbRect": [
+   0.75049,
+   0.25049,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    16.638,
+    19.0804
+   ],
+   "centreRaDeg": 109.664137,
+   "centreDecDeg": -13.225854,
+   "northAngleDeg": -89.8,
+   "texW": 2350,
+   "texH": 2718,
+   "detailPx": 2350,
+   "dark": false,
+   "edgeLight": 0.343
+  },
+  "photo": {
+   "credit": "T.A. Rector (University of Alaska Anchorage) and NOIRLab/NSF/AURA",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://noirlab.edu/public/images/noao-ic468/",
+   "colourNote": "pale green oxygen-lit bubble edged by pink-red hydrogen filaments that form the helmet's 'wings'",
+   "placement": "published"
+  },
+  "notes": "This bubble is blown by the fierce wind of the Wolf-Rayet star HD 56925 as it sweeps through the surrounding cloud; it is over 30 light-years across."
+ },
+ {
+  "id": "westerlund2",
+  "name": "Westerlund 2 and Gum 29",
+  "catalog": [
+   "Westerlund 2",
+   "Gum 29",
+   "RCW 49"
+  ],
+  "type": "emission",
+  "raDeg": 156.027086,
+  "decDeg": -57.763444,
+  "distanceLy": 14784,
+  "distanceUncertaintyLy": 1500,
+  "sizeLy": 387.0,
+  "image": "westerlund2.webp",
+  "thumbRect": [
+   0.62549,
+   0.25049,
+   0.12402,
+   0.12402
+  ],
+  "frame": {
+   "fovArcmin": [
+    7.4352,
+    5.5712
+   ],
+   "centreRaDeg": 156.027086,
+   "centreDecDeg": -57.763444,
+   "northAngleDeg": -8.8,
+   "texW": 4000,
+   "texH": 2997,
+   "detailPx": 4000,
+   "dark": false,
+   "edgeLight": 0.47
+  },
+  "photo": {
+   "credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esahubble.org/images/heic1509a/",
+   "colourNote": "blue-violet glowing gas with rusty-orange dust pillars around a dense knot of blue-white and red stars",
+   "placement": "published"
+  },
+  "notes": "Westerlund 2 is a giant cluster of about 3,000 stars, only about 2 million years old, holding some of the hottest and most massive stars known in the Milky Way. This view was Hubble's 25th-anniversary image (2015)."
+ },
+ {
   "id": "tarantula",
   "name": "Tarantula Nebula",
   "catalog": [
@@ -1657,9 +2354,9 @@
   "image": "tarantula.webp",
   "thumbRect": [
    0.00049,
-   0.66732,
+   0.75049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [
@@ -1685,6 +2382,50 @@
   "host": "lmc"
  },
  {
+  "id": "ngc346",
+  "name": "NGC 346",
+  "catalog": [
+   "NGC 346",
+   "LHA 115-N66"
+  ],
+  "type": "emission",
+  "raDeg": 14.767971,
+  "decDeg": -72.1738,
+  "distanceLy": 203000,
+  "distanceUncertaintyLy": 3100,
+  "sizeLy": 501.9,
+  "image": "ngc346.webp",
+  "thumbRect": [
+   0.25049,
+   0.12549,
+   0.12402,
+   0.12402
+  ],
+  "host": "smc",
+  "frame": {
+   "fovArcmin": [
+    4.1063,
+    5.9641
+   ],
+   "centreRaDeg": 14.767971,
+   "centreDecDeg": -72.1738,
+   "northAngleDeg": 5.4,
+   "texW": 2754,
+   "texH": 4000,
+   "detailPx": 2754,
+   "dark": false,
+   "edgeLight": 0.05
+  },
+  "photo": {
+   "credit": "NASA, ESA, CSA, STScI, A. Pagan (STScI)",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esawebb.org/images/weic2301a/",
+   "colourNote": "infrared (Webb): pink-purple gas filaments with orange-yellow dusty edges and blue-white stars",
+   "placement": "published"
+  },
+  "notes": "The brightest star-forming region of the Small Magellanic Cloud. Its gas holds only about a fifth of the Sun's share of heavy elements, like galaxies some 10 billion years ago; Webb found many young stars still forming in its dusty filaments."
+ },
+ {
   "id": "ngc604",
   "name": "NGC 604",
   "catalog": [
@@ -1699,9 +2440,9 @@
   "image": "ngc604.webp",
   "thumbRect": [
    0.00049,
-   0.00065,
+   0.25049,
    0.12402,
-   0.16536
+   0.12402
   ],
   "frame": {
    "fovArcmin": [

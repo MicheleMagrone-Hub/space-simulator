@@ -142,11 +142,13 @@ export function describeBody(body, { ship, byId }) {
     if (aka.length) rows.push(['Also known as', aka.join(', ')]);
     // A nebula in another galaxy (the Tarantula, NGC 604).
     if (e.host && byId[e.host]) rows.push(['In the galaxy', byId[e.host].name]);
+    // A close-up of part of a bigger nebula (the Pillars of Creation, Eta Carinae).
+    if (e.within && byId[e.within]) rows.push(['Part of', byId[e.within].name]);
     rows.push(['Distance from the Sun', lightYears(body.distanceLy, e.distanceUncertaintyLy)]);
     const across = sig(body.sizeLy);
     rows.push(['Size', `${across} light-year${across === '1' ? '' : 's'} across`]);
     pictureRows(e.photo, rows);
-    note = 'Position, distance and size are real. It is shown as its photograph, taken from Earth: flying round it does not reveal other sides.';
+    note = `${e.notes ? `${e.notes} ` : ''}Position, distance and size are real. It is shown as its photograph, taken from Earth: flying round it does not reveal other sides.`;
   } else if (body.kind === 'star' && body.id !== 'sun') {
     const s = body.star ?? {};
     subtitle = spectralClass(body.spect) ?? 'Star';
