@@ -145,7 +145,7 @@ document.getElementById('mapBtn').addEventListener('click', () => map.toggle());
 const touch = setupTouch(ship, map);
 
 // Opened from the catalogue ("Fly there"): the chosen destination is locked
-// and, after a moment to take in the view, the drive jumps there by itself.
+// and, after five seconds to take in the view, the drive jumps there by itself.
 // ?go=<body id>, or ?star=<name> once the stars have loaded. (Browsers keep
 // the sound off until the page is first touched or clicked.)
 const arrival = new URLSearchParams(window.location.search);
@@ -158,7 +158,7 @@ function flyOnArrival(pickIt, body) {
     setTimeout(() => {
       const target = body ?? null;
       if (!drive.busy && ship.target && (!target || ship.target === target)) drive.engage();
-    }, 1800);
+    }, 5000);
   }));
 }
 const goTo = byId[arrival.get('go')];

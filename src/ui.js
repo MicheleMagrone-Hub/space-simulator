@@ -208,6 +208,8 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
   for (const b of bodies) addBody(b);
 
   // --- stars: point at one in the sky to pick it, or search by name ---
+  // (The same goes for the nebulae and galaxies too small on screen to carry
+  // a name of their own.)
   // With a mouse, a named star lights up as the pointer passes over it and a
   // click locks it as the destination. With a finger there is no "passing
   // over": a tap on a star lights it up and locks it, and it stays lit (with its
@@ -255,14 +257,16 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
       return;
     }
     // A click without dragging on a highlighted star locks it as the destination.
-    if (e.button === 0 && !pointer.moved && hovered && !drive.busy) pickStar?.(hovered);
+    if (e.button === 0 && !pointer.moved && hovered && !drive.busy) pickObject(hovered);
   });
+  /** Lock a star or a nebula/galaxy as the destination (on the locked one: jump). */
+  const pickObject = (o) => (o.cloud ? pick(o) : pickStar?.(o));
 
   const camPc = new THREE.Vector3();
   const starDir = new THREE.Vector3();
   const starView = new THREE.Vector3();
   const LY_PER_PC = 3.26156;
-  const seenAt = { x: 0, y: 0, d: 0 };
+  const seenAt = { x: 0, y: 0, d: 0, km: 0 };
 
   /** Where star s is on screen (into seenAt); false if it is behind, too faint or hidden by a body. */
   function placeStar(s, camera, width, height, f) {
@@ -275,12 +279,31 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
     seenAt.x = ((((starView.x / -starView.z) * f) / camera.aspect) * 0.5 + 0.5) * width;
     seenAt.y = (1 - ((starView.y / -starView.z) * f * 0.5 + 0.5)) * height;
     seenAt.d = d;
+    seenAt.km = d * PC_KM;
     return true;
   }
 
+  /**
+   * Where a nebula or galaxy is on screen (into seenAt); false if it is
+   * behind, not being drawn, or already big enough to show its own name.
+   */
+  function placeCloud(b, camera, width, height, f) {
+    // (The locked destination always counts, so a second tap on it starts the jump.)
+    if ((b.fade ?? 1) < 0.3 || (b._label?.style.display === 'block' && b !== ship.target)) return false;
+    starView.copy(b.rel).applyQuaternion(invQ);
+    if (starView.z >= 0) return false;
+    seenAt.x = ((((starView.x / -starView.z) * f) / camera.aspect) * 0.5 + 0.5) * width;
+    seenAt.y = (1 - ((starView.y / -starView.z) * f * 0.5 + 0.5)) * height;
+    seenAt.d = 0;
+    seenAt.km = b.rel.length();
+    return true;
+  }
+  const place = (o, camera, width, height, f) => (o.cloud ? placeCloud(o, camera, width, height, f) : placeStar(o, camera, width, height, f));
+
   /** Not if a planet or the Sun is in the way. */
   function inPlainView(s) {
-    starDir.copy(s._pc).sub(camPc);
+    if (s.cloud) starDir.copy(s.rel);
+    else starDir.copy(s._pc).sub(camPc);
     for (const b of bodies) {
       if (b.cloud || b.star === s) continue; // (a locked star is also a body: it does not hide itself)
       const bd = b.rel.length();
@@ -302,6 +325,11 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
       const score = dist2 + Math.max(0, mag) * 8;
       if (score < best) { best = score; found = s; }
     }
+    for (const b of bodies) {
+      if (!b.cloud || !placeCloud(b, camera, width, height, f)) continue;
+      const dist2 = (seenAt.x - px) ** 2 + (seenAt.y - py) ** 2;
+      if (dist2 < reach * reach && dist2 < best) { best = dist2; found = b; }
+    }
     return found && inPlainView(found) ? found : null;
   }
 
@@ -315,22 +343,22 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
         // A fingertip is broad: look a little farther round the tap.
         tapped = starAt(tapAt.x, tapAt.y, 30, camera, width, height, f);
         tapAt = null;
-        if (tapped) pickStar?.(tapped); // locks it; on the locked star, starts the jump
+        if (tapped) pickObject(tapped); // locks it; on the locked one, starts the jump
       }
       if (usingTouch) hovered = tapped;
       else if (pointer.inside) hovered = starAt(pointer.x, pointer.y, 18, camera, width, height, f);
-      if (hovered && !placeStar(hovered, camera, width, height, f)) hovered = null;
+      if (hovered && !place(hovered, camera, width, height, f)) hovered = null;
     }
     // The locked destination already has its name under its brackets (and the
     // constellation's beside it there): no second label for it here.
-    if (hovered && ship.target?.star !== hovered) {
+    if (hovered && ship.target?.star !== hovered && ship.target !== hovered) {
       hoverEl.style.display = 'block';
       hoverEl.style.transform = `translate(${seenAt.x.toFixed(1)}px, ${seenAt.y.toFixed(1)}px)`;
       const figure = constellationName?.(hovered);
       // The constellation's name in the colour of its lines.
       const label = hoverEl.lastElementChild;
       // Rounded as everywhere else (the drive panel, the HUD): three figures.
-      const main = `${hovered.name} · ${formatDistance(seenAt.d * PC_KM).replace(' light-years', ' ly')}`;
+      const main = `${hovered.name} · ${formatDistance(seenAt.km).replace(' light-years', ' ly')}`;
       if (label.dataset.main !== main || label.dataset.figure !== (figure ?? '')) {
         label.dataset.main = main;
         label.dataset.figure = figure ?? '';
