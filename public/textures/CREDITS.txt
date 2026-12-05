@@ -98,6 +98,7 @@ carina.webp | Carina Nebula | ESO/Digitized Sky Survey 2. Acknowledgment: Davide
 rosette.webp | Rosette Nebula | CTIO/NOIRLab/DOE/NSF/AURA Image Processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M. Zamani (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2424a/
 north-america.webp | North America Nebula | KPNO/NOIRLab/NSF/AURA/Adam Block | CC BY 4.0 | https://noirlab.edu/public/images/noao-n7000mosblock/
 tarantula.webp | Tarantula Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1816a/
+ngc604.webp | NGC 604 | NASA, ESA, CSA, STScI | CC BY 4.0 | https://esawebb.org/images/weic2407a/
 heart.webp | Heart Nebula | Ram samudrala (Wikimedia Commons) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Heart_Nebula_(2020-08-11).jpg
 cats-paw.webp | Cat's Paw Nebula | ESO | CC BY 4.0 | https://www.eso.org/public/images/eso1003a/
 lobster.webp | Lobster / War and Peace Nebula | CTIO/NOIRLab/DOE/NSF/AURA T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), J. Miller (Gemini Observatory/NSF NOIRLab), M. Zamani & D. de Martin (NSF NOIRLab) | CC BY 4.0 | https://noirlab.edu/public/images/noirlab2221a/

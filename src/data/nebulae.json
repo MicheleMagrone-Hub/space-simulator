@@ -15,9 +15,9 @@
   "image": "barnard-68.webp",
   "thumbRect": [
    0.87549,
-   0.00078,
+   0.16732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -58,9 +58,9 @@
   "image": "pleiades.webp",
   "thumbRect": [
    0.12549,
-   0.40078,
+   0.50065,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -99,9 +99,9 @@
   "image": "rho-oph.webp",
   "thumbRect": [
    0.62549,
-   0.40078,
+   0.50065,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -142,9 +142,9 @@
   "image": "pipe.webp",
   "thumbRect": [
    0.75049,
-   0.00078,
+   0.16732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -183,9 +183,9 @@
   "image": "coalsack.webp",
   "thumbRect": [
    0.62549,
-   0.00078,
+   0.16732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -225,9 +225,9 @@
   "image": "helix.webp",
   "thumbRect": [
    0.87549,
-   0.40078,
+   0.50065,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -267,9 +267,9 @@
   "image": "witch-head.webp",
   "thumbRect": [
    0.25049,
-   0.40078,
+   0.50065,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -308,9 +308,9 @@
   "image": "vela.webp",
   "thumbRect": [
    0.12549,
-   0.00078,
+   0.16732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -350,9 +350,9 @@
   "image": "iris.webp",
   "thumbRect": [
    0.50049,
-   0.40078,
+   0.50065,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -392,9 +392,9 @@
   "image": "dumbbell.webp",
   "thumbRect": [
    0.00049,
-   0.20078,
+   0.33398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -434,9 +434,9 @@
   "image": "orion.webp",
   "thumbRect": [
    0.00049,
-   0.80078,
+   0.83398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -476,9 +476,9 @@
   "image": "m78.webp",
   "thumbRect": [
    0.37549,
-   0.40078,
+   0.50065,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -517,9 +517,9 @@
   "image": "flame.webp",
   "thumbRect": [
    0.50049,
-   0.60078,
+   0.66732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -559,9 +559,9 @@
   "image": "horsehead.webp",
   "thumbRect": [
    0.50049,
-   0.00078,
+   0.16732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -601,9 +601,9 @@
   "image": "california.webp",
   "thumbRect": [
    0.62549,
-   0.60078,
+   0.66732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -645,9 +645,9 @@
   "image": "veil.webp",
   "thumbRect": [
    0.00049,
-   0.00078,
+   0.16732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -687,9 +687,9 @@
   "image": "southern-ring.webp",
   "thumbRect": [
    0.50049,
-   0.20078,
+   0.33398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -729,9 +729,9 @@
   "image": "ring.webp",
   "thumbRect": [
    0.75049,
-   0.40078,
+   0.50065,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -771,9 +771,9 @@
   "image": "north-america.webp",
   "thumbRect": [
    0.87549,
-   0.80078,
+   0.83398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -813,9 +813,9 @@
   "image": "owl.webp",
   "thumbRect": [
    0.25049,
-   0.20078,
+   0.33398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -856,9 +856,9 @@
   "image": "elephant-trunk.webp",
   "thumbRect": [
    0.87549,
-   0.60078,
+   0.66732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -897,9 +897,9 @@
   "image": "butterfly.webp",
   "thumbRect": [
    0.37549,
-   0.20078,
+   0.33398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -939,9 +939,9 @@
   "image": "trifid.webp",
   "thumbRect": [
    0.50049,
-   0.80078,
+   0.83398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -982,9 +982,9 @@
   "image": "lagoon.webp",
   "thumbRect": [
    0.12549,
-   0.80078,
+   0.83398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1024,9 +1024,9 @@
   "image": "simeis-147.webp",
   "thumbRect": [
    0.37549,
-   0.00078,
+   0.16732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1069,9 +1069,9 @@
   "image": "rosette.webp",
   "thumbRect": [
    0.75049,
-   0.80078,
+   0.83398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1110,9 +1110,9 @@
   "image": "cats-eye.webp",
   "thumbRect": [
    0.12549,
-   0.20078,
+   0.33398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1151,9 +1151,9 @@
   "image": "cats-paw.webp",
   "thumbRect": [
    0.25049,
-   0.60078,
+   0.66732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1192,9 +1192,9 @@
   "image": "lobster.webp",
   "thumbRect": [
    0.37549,
-   0.60078,
+   0.66732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1234,9 +1234,9 @@
   "image": "omega.webp",
   "thumbRect": [
    0.37549,
-   0.80078,
+   0.83398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1277,9 +1277,9 @@
   "image": "eagle.webp",
   "thumbRect": [
    0.25049,
-   0.80078,
+   0.83398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1319,9 +1319,9 @@
   "image": "eskimo.webp",
   "thumbRect": [
    0.62549,
-   0.20078,
+   0.33398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1361,9 +1361,9 @@
   "image": "crab.webp",
   "thumbRect": [
    0.87549,
-   0.20078,
+   0.33398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1403,9 +1403,9 @@
   "image": "heart.webp",
   "thumbRect": [
    0.12549,
-   0.60078,
+   0.66732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1446,9 +1446,9 @@
   "image": "running-chicken.webp",
   "thumbRect": [
    0.75049,
-   0.60078,
+   0.66732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1487,9 +1487,9 @@
   "image": "carina.webp",
   "thumbRect": [
    0.62549,
-   0.80078,
+   0.83398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1529,9 +1529,9 @@
   "image": "bubble.webp",
   "thumbRect": [
    0.00049,
-   0.40078,
+   0.50065,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1572,9 +1572,9 @@
   "image": "ant.webp",
   "thumbRect": [
    0.75049,
-   0.20078,
+   0.33398,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1615,9 +1615,9 @@
   "image": "cas-a.webp",
   "thumbRect": [
    0.25049,
-   0.00078,
+   0.16732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1657,9 +1657,9 @@
   "image": "tarantula.webp",
   "thumbRect": [
    0.00049,
-   0.60078,
+   0.66732,
    0.12402,
-   0.19844
+   0.16536
   ],
   "frame": {
    "fovArcmin": [
@@ -1681,6 +1681,49 @@
    "pageUrl": "https://www.eso.org/public/images/eso1816a/",
    "colourNote": "near-natural colour (g, r + H-alpha)",
    "placement": "published"
-  }
+  },
+  "host": "lmc"
+ },
+ {
+  "id": "ngc604",
+  "name": "NGC 604",
+  "catalog": [
+   "NGC 604"
+  ],
+  "type": "emission",
+  "raDeg": 23.641402,
+  "decDeg": 30.782534,
+  "distanceLy": 2802000,
+  "distanceUncertaintyLy": 172000,
+  "sizeLy": 1304.1,
+  "image": "ngc604.webp",
+  "thumbRect": [
+   0.00049,
+   0.00065,
+   0.12402,
+   0.16536
+  ],
+  "frame": {
+   "fovArcmin": [
+    2.164,
+    1.756
+   ],
+   "centreRaDeg": 23.641402467,
+   "centreDecDeg": 30.782534113,
+   "northAngleDeg": 65.3,
+   "texW": 4096,
+   "texH": 3323,
+   "detailPx": 4096,
+   "dark": false,
+   "edgeLight": 0.63
+  },
+  "photo": {
+   "credit": "NASA, ESA, CSA, STScI",
+   "licence": "CC BY 4.0",
+   "pageUrl": "https://esawebb.org/images/weic2407a/",
+   "colourNote": "infrared (James Webb Space Telescope, NIRCam), colours assigned to infrared light",
+   "placement": "published"
+  },
+  "host": "triangulum"
  }
 ]

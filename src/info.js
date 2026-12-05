@@ -140,6 +140,8 @@ export function describeBody(body, { ship, byId }) {
     subtitle = NEBULA_TYPES[body.nebulaType] ?? 'Nebula';
     const aka = (e.catalog ?? []).filter((c) => c !== body.name); // not the name already in the title
     if (aka.length) rows.push(['Also known as', aka.join(', ')]);
+    // A nebula in another galaxy (the Tarantula, NGC 604).
+    if (e.host && byId[e.host]) rows.push(['In the galaxy', byId[e.host].name]);
     rows.push(['Distance from the Sun', lightYears(body.distanceLy, e.distanceUncertaintyLy)]);
     const across = sig(body.sizeLy);
     rows.push(['Size', `${across} light-year${across === '1' ? '' : 's'} across`]);

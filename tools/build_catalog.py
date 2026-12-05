@@ -727,20 +727,27 @@ def photo_credit(photo):
 def nebulae():
     with open(os.path.join(ROOT, 'src', 'data', 'nebulae.json'), encoding='utf-8') as fh:
         data = json.load(fh)
+    with open(os.path.join(ROOT, 'src', 'data', 'galaxies.json'), encoding='utf-8') as fh:
+        galaxy_names = {g['id']: g['name'] for g in json.load(fh)['galaxies']}
     entries = []
     for n in data:
+        host = galaxy_names.get(n.get('host'))  # a nebula in another galaxy
         image = photo_thumb(os.path.join(TEX, 'nebulae', n['image']), f'nebula-{n["id"]}.webp')
         kind = NEBULA_SHORT.get(n['type'], 'Nebula')
         rows = [['Type', NEBULA_TYPES.get(n['type'], 'Nebula')]]
-        if n.get('catalog'):
-            rows.append(['Also known as', ', '.join(n['catalog'])])
+        aka = [c for c in n.get('catalog', []) if c != n['name']]  # not the name already in the title
+        if aka:
+            rows.append(['Also known as', ', '.join(aka)])
+        if host:
+            rows.append(['In the galaxy', host])
         rows.append(['Distance from the Sun', light_years(n['distanceLy'], n.get('distanceUncertaintyLy'))])
         rows.append(['Size', f'{sig(n["sizeLy"])} light-years across'])
         if n.get('photo', {}).get('colourNote'):
             rows.append(['Colours', capital(n['photo']['colourNote'])])
         # The nebula files carry no description: a neutral sentence from the data.
         summary = (f'{NEBULA_TYPES.get(n["type"], "Nebula")}, about {sig(n["sizeLy"])} light-years '
-                   f'across and {light_years(n["distanceLy"])} from the Sun.')
+                   f'across and {light_years(n["distanceLy"])} from the Sun'
+                   + (f', in the {host}.' if host else '.'))
         entries.append({
             'section': 'nebulae', 'id': n['id'], 'name': n['name'], 'catalog': n.get('catalog', []),
             'type': kind,
