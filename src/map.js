@@ -457,5 +457,7 @@ export function createGalaxyMap({ renderer, bodies, ship, drive, orbitGroup, onP
     setNamedStars,
     update,
     render,
+    /** Follow a change in the drawing resolution (the stars keep their size). */
+    setPixelRatio(pr) { if (starPoints) starPoints.material.uniforms.uPixelRatio.value = pr; },
   };
 }

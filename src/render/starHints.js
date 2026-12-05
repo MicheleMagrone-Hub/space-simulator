@@ -86,6 +86,7 @@ export function createStarHints(scene, stars, pixelRatio, glareUniforms) {
   points.visible = false;
   scene.add(points);
   return {
+    setPixelRatio(pr) { mat.uniforms.uPixelRatio.value = pr; },
     /**
      * @param on whether the hints should show (a touch screen, nothing else going on)
      * @param strength 0..1, how strongly (they fade out far from the Sun)

@@ -12,6 +12,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# The standalone catalogue site: built by tools/build_catalog.py, published from
-# its own repository, not part of the game.
+# The old standalone catalogue site (its own repository, nearby-universe). The
+# catalogue the game publishes is public/catalogue/.
 /catalogue/

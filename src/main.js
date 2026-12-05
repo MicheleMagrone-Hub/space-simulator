@@ -42,9 +42,12 @@ const renderer = new THREE.WebGLRenderer({
   logarithmicDepthBuffer: true,
   powerPreference: 'high-performance',
 });
-// A phone's screen has up to three pixels per point; drawing every one of them
-// would heat it and drain the battery for little gain.
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, LOW_MEMORY ? 1.5 : 2));
+// Drawn at up to two pixels per point (a phone's screen has up to three;
+// drawing every one would heat it for little gain). If the device cannot keep
+// up, the drawing resolution steps down by itself (see keepUp below).
+const DRAW_SCALES = [2, 1.5, 1.25, 1];
+let drawScale = Math.min(window.devicePixelRatio, 2);
+renderer.setPixelRatio(drawScale);
 // Neutral tone mapping keeps the colours of the source maps (ACES washes them out).
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -351,9 +354,35 @@ function frame(nowMs) {
   map.update(width, height);
   if (map.open) map.render();
   else composer.render();
+  keepUp(nowMs);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// If the device cannot keep up (under about 26 pictures a second for 3 seconds
+// running, once the first seconds of loading are over), draw with fewer
+// pixels: 2 -> 1.5 -> 1.25 -> 1 per point. It never steps back up, so the
+// picture does not keep changing.
+let pace = { start: 0, frames: 0, since: performance.now() + 6000 };
+function keepUp(nowMs) {
+  if (document.hidden || nowMs < pace.since) { pace.start = 0; return; }
+  if (!pace.start) { pace.start = nowMs; pace.frames = 0; return; }
+  pace.frames++;
+  const span = nowMs - pace.start;
+  if (span < 3000) return;
+  const fps = (pace.frames * 1000) / span;
+  pace.start = 0;
+  const next = DRAW_SCALES.find((s) => s < drawScale - 0.01);
+  if (fps >= 26 || !next) return;
+  drawScale = next;
+  renderer.setPixelRatio(drawScale);
+  composer.setPixelRatio(drawScale);
+  if (stars) stars.uniforms.uPixelRatio.value = drawScale;
+  starHints?.setPixelRatio(drawScale);
+  map.setPixelRatio(drawScale);
+  resize();
+  console.info(`Drawing at ${drawScale} pixels per point to keep up (${fps.toFixed(0)} pictures a second).`);
+}
 
 // Handy for debugging from the browser console.
 window.__sim = { sim, ship, drive, audio, map, bodies, byId, camera, renderer, scene, bloom, toggles };
