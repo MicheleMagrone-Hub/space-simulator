@@ -44,7 +44,7 @@ void main() {
   // still shows round the bigger, brighter stars, whose own light fills the
   // middle.
   float glow = exp(-r * r * 5.0);
-  float a = 1.0 * glow * vAlpha * uOpacity * (1.0 - smoothstep(0.85, 1.0, r));
+  float a = 0.8 * glow * vAlpha * uOpacity * (1.0 - smoothstep(0.85, 1.0, r));
   gl_FragColor = vec4(vec3(1.0, 0.91, 0.72) * a, a);
 }`;
 
@@ -86,10 +86,13 @@ export function createStarHints(scene, stars, pixelRatio, glareUniforms) {
   points.visible = false;
   scene.add(points);
   return {
-    /** @param on whether the hints should show (a touch screen, nothing else going on) */
-    update(on, camKm, pcKm, timeSec, dt) {
+    /**
+     * @param on whether the hints should show (a touch screen, nothing else going on)
+     * @param strength 0..1, how strongly (they fade out far from the Sun)
+     */
+    update(on, camKm, pcKm, timeSec, dt, strength = 1) {
       const u = mat.uniforms;
-      u.uOpacity.value += ((on ? 1 : 0) - u.uOpacity.value) * Math.min(1, dt * 3);
+      u.uOpacity.value += ((on ? strength : 0) - u.uOpacity.value) * Math.min(1, dt * 3);
       points.visible = u.uOpacity.value > 0.01;
       if (!points.visible) return;
       u.uTime.value = timeSec;

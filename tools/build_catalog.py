@@ -39,7 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX = os.path.join(ROOT, 'public', 'textures')
 # A standalone site of its own, deliberately outside the game's public/ folder
 # and build: it is published separately and never mentions the game.
-OUT = os.path.join(ROOT, 'catalogue')
+OUT = os.path.join(ROOT, 'public', 'catalogue')  # part of the game's site (catalogue/index.html is kept by hand)
 IMG = os.path.join(OUT, 'img')
 
 PHOTO_PX = 640          # longest side of a nebula / galaxy picture

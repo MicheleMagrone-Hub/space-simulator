@@ -157,6 +157,12 @@ export function createUI({ bodies, byId, ship, drive, sim, toggles, audio }) {
         $('infoTitle').textContent = card.title;
         $('infoSub').textContent = card.subtitle;
         $('infoNote').textContent = card.note;
+        // Its page in the catalogue (the catalogue lists the Sun's worlds, the
+        // nebulae and the galaxies; a star's page is found by its name there).
+        const section = body.cloud ? (body.kind === 'galaxy' ? 'galaxies' : 'nebulae') : body.catalogStar ? null : 'solar';
+        const more = $('infoMore');
+        more.hidden = !section;
+        if (section) more.href = `./catalogue/index.html#${section}/${encodeURIComponent(body.id)}`;
         const box = $('infoRows');
         box.textContent = '';
         const addRow = (label, value) => {

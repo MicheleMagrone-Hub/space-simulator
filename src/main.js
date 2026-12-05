@@ -141,6 +141,15 @@ const map = createGalaxyMap({
 document.getElementById('mapBtn').addEventListener('click', () => map.toggle());
 const touch = setupTouch(ship, map);
 
+// Opened from the catalogue ("Fly there"): the chosen destination is locked,
+// ready for the jump. ?go=<body id>, or ?star=<name> once the stars have loaded.
+const arrival = new URLSearchParams(window.location.search);
+if (arrival.has('go') || arrival.has('star')) {
+  window.history.replaceState(null, '', window.location.pathname); // a reload starts afresh
+}
+const goTo = byId[arrival.get('go')];
+if (goTo) requestAnimationFrame(() => requestAnimationFrame(() => ui.pick(goTo)));
+
 window.addEventListener('keydown', (e) => {
   if (typingInField(e)) return;
   if (e.code === 'KeyJ') drive.engage();
@@ -206,6 +215,10 @@ fetch(`${import.meta.env.BASE_URL}data/stars-named.json`)
     // Touch screens: the stars a finger can tap glow now and then.
     const named = list.filter((s) => s.name && Number.isFinite(s.dist) && s.dist > 0 && s.dist < 50000);
     starHints = createStarHints(scene, named, renderer.getPixelRatio(), glare.uniforms);
+    // Opened from the catalogue on a star's page: lock that star.
+    const starName = arrival.get('star');
+    const star = starName && named.find((s) => s.name === starName);
+    if (star) selectStar(star);
   })
   .catch((err) => console.error('Star list failed to load:', err));
 
@@ -318,7 +331,12 @@ function frame(nowMs) {
   orbitGroup.scale.setScalar(sunCompress);
 
   if (stars) setStarCamera(stars.uniforms, camPos, PC_KM);
-  starHints?.update(document.body.classList.contains('touch') && !map.open && !drive.busy, camPos, PC_KM, nowMs / 1000, dt);
+  // The named stars lie within a few thousand light-years of the Sun. Farther
+  // out they huddle into a small patch of sky, where a crowd of glowing points
+  // side by side would mean nothing: the hints fade away between 1,500 and
+  // 4,000 light-years from the Sun.
+  const hintStrength = 1 - THREE.MathUtils.smoothstep(camPos.distanceTo(byId.sun.pos) / LY_KM, 1500, 4000);
+  starHints?.update(document.body.classList.contains('touch') && !map.open && !drive.busy, camPos, PC_KM, nowMs / 1000, dt, hintStrength);
   nearHome = camPos.length() < CONSTELLATION_RANGE_KM;
   constellations?.update(nearHome && !map.open ? ui.hoveredStar?.con : null, camPos, PC_KM, dt);
 
