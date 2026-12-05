@@ -144,14 +144,25 @@ const map = createGalaxyMap({
 document.getElementById('mapBtn').addEventListener('click', () => map.toggle());
 const touch = setupTouch(ship, map);
 
-// Opened from the catalogue ("Fly there"): the chosen destination is locked,
-// ready for the jump. ?go=<body id>, or ?star=<name> once the stars have loaded.
+// Opened from the catalogue ("Fly there"): the chosen destination is locked
+// and, after a moment to take in the view, the drive jumps there by itself.
+// ?go=<body id>, or ?star=<name> once the stars have loaded. (Browsers keep
+// the sound off until the page is first touched or clicked.)
 const arrival = new URLSearchParams(window.location.search);
 if (arrival.has('go') || arrival.has('star')) {
   window.history.replaceState(null, '', window.location.pathname); // a reload starts afresh
 }
+function flyOnArrival(pickIt, body) {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    pickIt();
+    setTimeout(() => {
+      const target = body ?? null;
+      if (!drive.busy && ship.target && (!target || ship.target === target)) drive.engage();
+    }, 1800);
+  }));
+}
 const goTo = byId[arrival.get('go')];
-if (goTo) requestAnimationFrame(() => requestAnimationFrame(() => ui.pick(goTo)));
+if (goTo) flyOnArrival(() => ui.pick(goTo), goTo);
 
 window.addEventListener('keydown', (e) => {
   if (typingInField(e)) return;
@@ -221,7 +232,7 @@ fetch(`${import.meta.env.BASE_URL}data/stars-named.json`)
     // Opened from the catalogue on a star's page: lock that star.
     const starName = arrival.get('star');
     const star = starName && named.find((s) => s.name === starName);
-    if (star) selectStar(star);
+    if (star) flyOnArrival(() => selectStar(star));
   })
   .catch((err) => console.error('Star list failed to load:', err));
 
