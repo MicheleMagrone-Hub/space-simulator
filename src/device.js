@@ -8,8 +8,11 @@ import * as THREE from 'three';
 /** A finger is the main pointer: a phone or a tablet. */
 export const TOUCH = window.matchMedia('(pointer: coarse)').matches;
 
-/** Keep graphics memory low (phones and tablets). */
-export const LOW_MEMORY = TOUCH;
+/** A VR headset's own browser (Meta Quest, Pico, Wolvic): a phone's graphics chip. */
+export const HEADSET = /OculusBrowser|Quest|Pico|Wolvic/i.test(navigator.userAgent);
+
+/** Keep graphics memory low (phones, tablets and headsets). */
+export const LOW_MEMORY = TOUCH || HEADSET;
 
 /** Largest side of a photograph (nebula, galaxy) on a low-memory device. */
 const PHOTO_MAX = 2048;

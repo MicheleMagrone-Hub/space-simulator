@@ -18,6 +18,7 @@ import { createStars, setStarCamera } from './render/stars.js';
 import { LOW_MEMORY } from './device.js';
 import { setupTouch } from './touch.js';
 import { createStarHints } from './render/starHints.js';
+import { createVR } from './vr.js';
 import { createConstellations } from './render/constellations.js';
 import { createSky } from './render/sky.js';
 import { createGlare } from './render/glare.js';
@@ -148,6 +149,7 @@ const map = createGalaxyMap({
 });
 document.getElementById('mapBtn').addEventListener('click', () => map.toggle());
 const touch = setupTouch(ship, map);
+const vr = createVR({ renderer, scene, camera, ship, drive, bodies, ui, selectStar });
 
 // Opened from the catalogue ("Fly there"): the chosen destination is locked
 // and, after five seconds to take in the view, the drive jumps there by itself.
@@ -238,6 +240,7 @@ fetch(`${import.meta.env.BASE_URL}data/stars-named.json`)
     const starName = arrival.get('star');
     const star = starName && named.find((s) => s.name === starName);
     if (star) flyOnArrival(() => selectStar(star));
+    vr.setStars(named);
   })
   .catch((err) => console.error('Star list failed to load:', err));
 
@@ -250,6 +253,7 @@ let height = 1;
 // it is not a slit from side to side.
 let restFov = BASE_FOV;
 function resize() {
+  if (renderer.xr.isPresenting) return; // the headset sets the size
   width = window.innerWidth;
   height = window.innerHeight;
   renderer.setSize(width, height, false);
@@ -288,7 +292,13 @@ function frame(nowMs) {
   ship.update(dt);
 
   ship.worldPos(camPos);
-  camera.quaternion.copy(ship.quat);
+  // In VR the headset turns the camera; the ship's turn is applied to the rig around it.
+  if (vr.presenting) {
+    if (map.open) map.close();
+    vr.update(dt, camPos);
+  } else {
+    camera.quaternion.copy(ship.quat);
+  }
   ship.fovDeg = camera.fov; // (so a finger drags the sky at its own pace)
 
   // Jump-drive feel: the view tightens while charging, opens wide at speed,
@@ -299,7 +309,7 @@ function frame(nowMs) {
     camera.updateProjectionMatrix();
   }
   const shake = 0.0016 * (drive.state === 'charging' ? drive.charge : 0) + 0.0012 * drive.warp;
-  if (shake > 0) {
+  if (shake > 0 && !vr.presenting) { // shaking someone's own head is not done
     // Random shudder plus a slow roll from side to side while under way.
     const sway = 0.035 * drive.warp * Math.sin(nowMs / 1000 * 0.8);
     shakeEuler.set((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake + sway);
@@ -380,11 +390,12 @@ function frame(nowMs) {
   ship.suspended = map.open;
   map.update(width, height);
   if (map.open) map.render();
+  else if (vr.presenting) renderer.render(scene, camera); // (the glow and warp effects work on the flat screen only)
   else composer.render();
   keepUp(nowMs);
-  requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+// The renderer drives the loop: in VR the headset sets the pace, not the page.
+renderer.setAnimationLoop(frame);
 
 // If the device cannot keep up (under about 26 pictures a second for 3 seconds
 // running, once the first seconds of loading are over), draw with fewer
@@ -392,7 +403,7 @@ requestAnimationFrame(frame);
 // picture does not keep changing.
 let pace = { start: 0, frames: 0, since: performance.now() + 6000 };
 function keepUp(nowMs) {
-  if (document.hidden || nowMs < pace.since) { pace.start = 0; return; }
+  if (document.hidden || nowMs < pace.since || vr.presenting) { pace.start = 0; return; }
   if (!pace.start) { pace.start = nowMs; pace.frames = 0; return; }
   pace.frames++;
   const span = nowMs - pace.start;

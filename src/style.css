@@ -143,6 +143,8 @@ a.btn { display: inline-block; font: inherit; color: #dfe7f2; text-decoration: n
   background: rgba(120, 150, 210, 0.12); border: 1px solid rgba(140, 170, 220, 0.2); }
 a.btn:hover { background: rgba(120, 150, 210, 0.28); }
 #catalogueBtn { margin: 6px 0 0 4px; letter-spacing: 0.08em; }
+#vrBtn { margin: 6px 0 0 4px; letter-spacing: 0.08em; background: rgba(90, 150, 255, 0.35); border-color: rgba(140, 190, 255, 0.7); }
+#vrBtn[hidden] { display: none; }
 #infoMore { display: inline-block; margin-top: 8px; font-size: 12px; color: #8fb0e6; }
 #infoMore[hidden] { display: none; }
 #mapLayer { position: fixed; inset: 0; display: none; cursor: grab; touch-action: none; }

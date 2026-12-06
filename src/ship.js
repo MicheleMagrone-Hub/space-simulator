@@ -125,6 +125,8 @@ export class Ship {
     this.keys = new Set();
     // The on-screen stick of touch devices: x to the right, y forward, each -1..1.
     this.stick = { x: 0, y: 0 };
+    // In VR, flying goes where the head looks (set by vr.js), not where the ship points.
+    this.moveQuat = null;
     this.onSpeedChange = null;
     this._prev = new THREE.Vector3();
     this._bindInput(canvas);
@@ -314,11 +316,11 @@ export class Ship {
     const limit = Math.max(this.altitude * 1.2, 0.5);
     const speed = Math.min(this.maxSpeed, limit);
     if (move.lengthSq() > 0) {
-      move.normalize().applyQuaternion(this.quat).multiplyScalar(speed);
+      move.normalize().applyQuaternion(this.moveQuat ?? this.quat).multiplyScalar(speed);
     } else if (!hold && (this.stick.x || this.stick.y)) {
       // The stick is gradual: pushed halfway, half the top speed.
       const push = Math.min(1, Math.hypot(this.stick.x, this.stick.y));
-      move.set(this.stick.x, 0, -this.stick.y).normalize().applyQuaternion(this.quat).multiplyScalar(speed * push);
+      move.set(this.stick.x, 0, -this.stick.y).normalize().applyQuaternion(this.moveQuat ?? this.quat).multiplyScalar(speed * push);
     }
     const coasting = move.lengthSq() === 0;
     this.vel.lerp(move, 1 - Math.exp(-dt * 6));
