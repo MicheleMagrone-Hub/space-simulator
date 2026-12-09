@@ -281,7 +281,7 @@ const shakeQuat = new THREE.Quaternion();
 let last = performance.now();
 let hudClock = 0;
 
-function frame(nowMs) {
+function step(nowMs) {
   const dt = Math.min(0.1, Math.max(0, (nowMs - last) / 1000));
   last = nowMs;
 
@@ -389,10 +389,31 @@ function frame(nowMs) {
   // The map replaces the flight view while it is open.
   ship.suspended = map.open;
   map.update(width, height);
-  if (map.open) map.render();
-  else if (vr.presenting) renderer.render(scene, camera); // (the glow and warp effects work on the flat screen only)
-  else composer.render();
   keepUp(nowMs);
+}
+
+// One picture: the simulation step, then the drawing. A failure in the step
+// is reported but never stops the drawing, which in VR would leave the
+// headset with no picture at all (the user sees only their room).
+let stepErrors = 0;
+let drawFailures = 0;
+function frame(nowMs) {
+  try {
+    step(nowMs);
+  } catch (err) {
+    if (stepErrors++ < 5) console.error('Frame step failed:', err);
+  }
+  try {
+    if (vr.presenting) renderer.render(scene, camera); // (the glow and warp effects work on the flat screen only)
+    else if (map.open) map.render();
+    else composer.render();
+    drawFailures = 0;
+  } catch (err) {
+    if (drawFailures++ < 5) console.error('Drawing failed:', err);
+    // In the headset, a picture that cannot be drawn leaves the user in an
+    // empty room: give them the browser back.
+    if (vr.presenting && drawFailures >= 3) renderer.xr.getSession()?.end().catch(() => {});
+  }
 }
 // The renderer drives the loop: in VR the headset sets the pace, not the page.
 renderer.setAnimationLoop(frame);
@@ -423,4 +444,4 @@ function keepUp(nowMs) {
 }
 
 // Handy for debugging from the browser console.
-window.__sim = { sim, ship, drive, audio, map, bodies, byId, camera, renderer, scene, bloom, toggles };
+window.__sim = { sim, ship, drive, audio, map, bodies, byId, camera, renderer, scene, bloom, toggles, vr };
